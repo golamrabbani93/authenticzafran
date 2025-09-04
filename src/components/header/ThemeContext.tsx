@@ -91,10 +91,12 @@ const themes: Record<string, Theme> = {
 		'--color-twitch': '#6441A3',
 		'--color-discord': '#7289da',
 	},
+	// fe702f
+	// fc5781
 	red: {
-		'--color-primary': '#D32F2F',
+		'--color-primary': 'linear-gradient(135deg, #fe702f 0%, #fc5781 100%)',
 		'--color-secondary': '#2C0B0B',
-		'--color-body': '#8B6F47',
+		'--color-body': '#fc5781',
 		'--color-heading-1': '#3F1C1C',
 		'--color-white': '#FFF5F5',
 		'--color-success': '#3EB75E',
