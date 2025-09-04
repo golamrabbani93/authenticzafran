@@ -1,6 +1,25 @@
-import React from 'react';
+'use client';
 
+import React from 'react';
+import {Swiper, SwiperSlide} from 'swiper/react';
+import {Autoplay, Navigation} from 'swiper/modules';
+import Link from 'next/link';
 function BannerFive() {
+	const bannerSliders = [
+		{
+			img: '/assets/images/banner/slider/3.png',
+		},
+		{
+			img: '/assets/images/banner/slider/2.png',
+		},
+		{
+			img: '/assets/images/banner/slider/4.png',
+		},
+		{
+			img: '/assets/images/banner/slider/1.png',
+		},
+	];
+
 	return (
 		<div>
 			<>
@@ -9,8 +28,7 @@ function BannerFive() {
 					<div className="container">
 						<div className="row g-5 g-sm-4">
 							<div className="col-lg-10">
-								<div className="banner-left-five-area-start bg_image">
-									<div className="inner-content-banner-five">
+								{/* <div className="inner-content-banner-five">
 										<span>Get up to 30% off on your first $150 purchase</span>
 										<h1 className="title">
 											Do not miss our amazing <br />
@@ -29,7 +47,32 @@ function BannerFive() {
 												<i className="fa-light fa-arrow-right" />
 											</div>
 										</a>
-									</div>
+									</div> */}
+								<div>
+									<Swiper
+										modules={[Navigation, Autoplay]}
+										navigation={{
+											nextEl: '.swiper-button-next',
+											prevEl: '.swiper-button-prev',
+										}}
+										loop={true}
+										autoplay={{
+											delay: 3000,
+											disableOnInteraction: false,
+										}}
+										speed={2000}
+									>
+										{bannerSliders?.map((slider, index) => (
+											<SwiperSlide key={index}>
+												<Link href={'/shop'}>
+													<div
+														className="banner-left-five-area-start bg_image"
+														style={{backgroundImage: `url(${slider.img})`}}
+													></div>
+												</Link>
+											</SwiperSlide>
+										))}
+									</Swiper>
 								</div>
 							</div>
 							<div className="col-lg-2">

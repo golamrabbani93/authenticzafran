@@ -12,6 +12,7 @@ import BestSellingWrap from '@/components/product/BestSellingWrap';
 import RecentlyAddedTwo from '@/components/product/RecentlyAddedTwo';
 import ShortService from '@/components/service/ShortService';
 import BackToTop from '@/components/common/BackToTop';
+import FeatureCard from '@/components/FeatureCard/FeatureCard';
 export default function Home() {
 	return (
 		<ThemeProvider>
@@ -22,6 +23,7 @@ export default function Home() {
 
 						<HeaderFive />
 						<BannerFive />
+						<FeatureCard />
 						<FeatureCategory />
 						<BestDiscount />
 
