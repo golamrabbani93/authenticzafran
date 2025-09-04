@@ -269,7 +269,7 @@
 
 .banner-left-five-area-start {
 	background-image: url(../images/banner/05.jpg);
-	height: 550px;
+	height: 344px;
 	display: flex;
 	align-items: center;
 	border-radius: 4px;
@@ -288,7 +288,7 @@
 			margin-left: 30px;
 		}
 		span {
-			color: #629d23;
+			color: var(--color-primary);
 			font-size: 16px;
 			font-weight: 600;
 		}
@@ -315,7 +315,7 @@
 }
 .banner-five-right-content {
 	background-image: url(../images/banner/06.jpg);
-	height: 550px;
+	height: 344px;
 	border-radius: 4px;
 	position: relative;
 	.content-area {

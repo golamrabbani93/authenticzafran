@@ -604,7 +604,7 @@ ol ul {
     Section Separation 
 ==========================*/
 .rts-section-gap {
-  padding: 60px 0;
+  padding: 20px 0;
 }
 @media only screen and (min-width: 768px) and (max-width: 991px) {
   .rts-section-gap {
@@ -13414,7 +13414,7 @@ a.over_link {
 }
 
 .rts-header-nav-area-one {
-  background: #f3f4f6;
+  background: #fff;
   border-bottom: 1px solid #e2e2e2;
 }
 .rts-header-nav-area-one .nav-area ul {
@@ -14780,7 +14780,7 @@ li.with-megamenu:hover .rts-megamenu {
 
 .banner-left-five-area-start {
   background-image: url(../images/banner/05.jpg);
-  height: 550px;
+  height: 344px;
   display: flex;
   align-items: center;
   border-radius: 4px;
@@ -14809,7 +14809,7 @@ li.with-megamenu:hover .rts-megamenu {
   }
 }
 .banner-left-five-area-start .inner-content-banner-five span {
-  color: #629d23;
+  color: var(--color-primary);
   font-size: 16px;
   font-weight: 600;
 }
@@ -14839,7 +14839,7 @@ li.with-megamenu:hover .rts-megamenu {
 
 .banner-five-right-content {
   background-image: url(../images/banner/06.jpg);
-  height: 550px;
+  height: 344px;
   border-radius: 4px;
   position: relative;
 }
