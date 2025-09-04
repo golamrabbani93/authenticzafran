@@ -141,107 +141,104 @@ function HeaderFive() {
 							</div>
 						</div>
 					</div>
-					<div className="search-header-area-main-1">
-						<div className="container">
-							<div className="row">
-								<div className="col-lg-12">
-									<div className="search-header-area-main bg_white without-category">
-										<div className="container">
-											<div className="row">
-												<div className="col-lg-12">
-													<div className="logo-search-category-wrapper style-five-call-us">
-														<a href="/" className="logo-area">
-															<img
-																src="assets/images/logo/logo-01.svg"
-																alt="logo-main"
-																className="logo"
-															/>
-														</a>
-														<div className="category-search-wrapper style-five">
-															<div className="location-area">
-																<div className="icon">
-																	<i className="fa-regular fa-phone-volume" />
-																</div>
-																<div className="information">
-																	<span>Hotline Number</span>
-																	<a href="#">
-																		<p>+259 2158 2316</p>
-																	</a>
-																</div>
-															</div>
-															<form
-																onSubmit={handleSubmit}
-																className="search-header"
-																autoComplete="off"
-															>
-																<input
-																	ref={inputRef}
-																	type="text"
-																	placeholder="Search for products, categories or brands"
-																	required
-																	value={searchTerm}
-																	onChange={(e) => setSearchTerm(e.target.value)}
-																	onFocus={() => searchTerm.length > 0 && setShowSuggestions(true)}
+					<div
+						className={`rts-header-nav-area-one  header-four header--sticky  ${
+							isSticky ? 'sticky' : ''
+						}`}
+					>
+						<div className="search-header-area-main-1">
+							<div className="container">
+								<div className="row">
+									<div className="col-lg-12">
+										<div className="search-header-area-main bg_white without-category">
+											<div className="container">
+												<div className="row">
+													<div className="col-lg-12">
+														<div className="logo-search-category-wrapper style-five-call-us">
+															<a href="/" className="logo-area">
+																<img
+																	src="assets/images/logo/logo-01.svg"
+																	alt="logo-main"
+																	className="logo"
 																/>
-																<button
-																	type="submit"
-																	className="rts-btn btn-primary radious-sm with-icon"
+															</a>
+															<div className="category-search-wrapper style-five">
+																<form
+																	onSubmit={handleSubmit}
+																	className="search-header"
+																	autoComplete="off"
 																>
-																	<div className="btn-text">Search</div>
-																	<div className="arrow-icon">
-																		<i className="fa-light fa-magnifying-glass" />
-																	</div>
-																</button>
-
-																{/* Autocomplete dropdown */}
-																{showSuggestions && suggestions.length > 0 && (
-																	<ul
-																		className="autocomplete-suggestions"
-																		style={{
-																			position: 'absolute',
-																			backgroundColor: '#fff',
-																			border: '1px solid #ccc',
-																			marginTop: '4px',
-																			width: '100%',
-																			maxHeight: '200px',
-																			overflowY: 'auto',
-																			zIndex: 1000,
-																			listStyleType: 'none',
-																			padding: 0,
-																			borderRadius: '4px',
-																		}}
+																	<input
+																		ref={inputRef}
+																		type="text"
+																		placeholder="Search in Zafran"
+																		required
+																		value={searchTerm}
+																		onChange={(e) => setSearchTerm(e.target.value)}
+																		onFocus={() =>
+																			searchTerm.length > 0 && setShowSuggestions(true)
+																		}
+																	/>
+																	<button
+																		type="submit"
+																		className="rts-btn btn-primary radious-sm with-icon"
 																	>
-																		{suggestions.map((suggestion, index) => (
-																			<li
-																				key={index}
-																				onClick={() => handleSuggestionClick(suggestion)}
-																				style={{
-																					padding: '8px 12px',
-																					cursor: 'pointer',
-																				}}
-																				onMouseDown={(e) => e.preventDefault()} // prevent input blur
-																			>
-																				{suggestion}
-																			</li>
-																		))}
-																	</ul>
-																)}
-															</form>
-														</div>
-														<div className="accont-wishlist-cart-area-header">
-															<a href="/account" className="btn-border-only account">
-																<i className="fa-light fa-user" />
-																Account
-															</a>
-															<a
-																href="/shop-compare"
-																className="btn-border-only account compare-number"
-															>
-																<i className="fa-regular fa-code-compare"></i>
-																<span className="number">{compareItems.length}</span>
-															</a>
-															<WishList />
-															<Cart />
+																		{/* <div className="btn-text">Search</div> */}
+																		<div className="arrow-icon">
+																			<i className="fa-light fa-magnifying-glass" />
+																		</div>
+																	</button>
+
+																	{/* Autocomplete dropdown */}
+																	{showSuggestions && suggestions.length > 0 && (
+																		<ul
+																			className="autocomplete-suggestions"
+																			style={{
+																				position: 'absolute',
+																				backgroundColor: '#fff',
+																				border: '1px solid #ccc',
+																				marginTop: '4px',
+																				width: '100%',
+																				maxHeight: '200px',
+																				overflowY: 'auto',
+																				zIndex: 1000,
+																				listStyleType: 'none',
+																				padding: 0,
+																				borderRadius: '4px',
+																			}}
+																		>
+																			{suggestions.map((suggestion, index) => (
+																				<li
+																					key={index}
+																					onClick={() => handleSuggestionClick(suggestion)}
+																					style={{
+																						padding: '8px 12px',
+																						cursor: 'pointer',
+																					}}
+																					onMouseDown={(e) => e.preventDefault()} // prevent input blur
+																				>
+																					{suggestion}
+																				</li>
+																			))}
+																		</ul>
+																	)}
+																</form>
+															</div>
+															<div className="accont-wishlist-cart-area-header">
+																<a href="/account" className="btn-border-only account">
+																	<i className="fa-light fa-user" />
+																	{/* Account */}
+																</a>
+																{/* <a
+																	href="/shop-compare"
+																	className="btn-border-only account compare-number"
+																>
+																	<i className="fa-regular fa-code-compare"></i>
+																	<span className="number">{compareItems.length}</span>
+																</a> */}
+																<WishList />
+																<Cart />
+															</div>
 														</div>
 													</div>
 												</div>
@@ -252,6 +249,7 @@ function HeaderFive() {
 							</div>
 						</div>
 					</div>
+
 					<div
 						className={`rts-header-nav-area-one  header-four header--sticky  ${
 							isSticky ? 'sticky' : ''
@@ -262,16 +260,14 @@ function HeaderFive() {
 								<div className="col-lg-12">
 									<div className="nav-and-btn-wrapper">
 										<div className="nav-area-bottom-left-header-four">
-											<div className="category-btn category-hover-header five-style">
+											{/* <div className="category-btn category-hover-header five-style">
 												<img className="parent" src="assets/images/icons/14.svg" alt="icons" />
 												<span className="ml--10">All Categories</span>
 												<CategoryMenu />
-											</div>
-											<div className="nav-area">
-												<Nav />
-											</div>
+											</div> */}
+											<div className="nav-area">{/* <Nav /> */}</div>
 										</div>
-										<div className="right-btn-area header-five">
+										{/* <div className="right-btn-area header-five">
 											<a href="#" className="btn-narrow">
 												Trending Products
 											</a>
@@ -279,8 +275,7 @@ function HeaderFive() {
 												Get 30% Discount Now
 												<span>Sale</span>
 											</button>
-										</div>
-										{/* button-area end */}
+										</div> */}
 									</div>
 								</div>
 								<div className="col-lg-12">

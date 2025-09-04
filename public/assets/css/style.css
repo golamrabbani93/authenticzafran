@@ -12881,7 +12881,7 @@ body.sal-disabled [data-sal|=flip] {
 }
 
 .search-header-area-main {
-  padding: 31px 0;
+  padding: 15px 0;
   border-top: 1px solid #e2e2e2;
 }
 @media only screen and (min-width: 768px) and (max-width: 991px) {
@@ -13118,10 +13118,10 @@ body.sal-disabled [data-sal|=flip] {
 }
 .logo-search-category-wrapper .category-search-wrapper .search-header button {
   position: absolute;
-  right: 5px;
+  right: 0;
   top: 50%;
   transform: translateY(-50%);
-  height: 40px;
+  border-radius: 0;
 }
 
 .accont-wishlist-cart-area-header {
@@ -14503,7 +14503,7 @@ li.with-megamenu:hover .rts-megamenu {
   margin: auto;
 }
 .banner-one-inner-content .pre {
-  color: #FFE884;
+  color: #ffe884;
   font-size: 16px;
 }
 .banner-one-inner-content .title {
@@ -14589,7 +14589,7 @@ li.with-megamenu:hover .rts-megamenu {
   gap: 15px;
 }
 .banner-area-two-start .content .rts-btn-banner-area .price-area span {
-  color: #1A1A1A;
+  color: #1a1a1a;
   font-weight: 400;
 }
 .banner-area-two-start .content .rts-btn-banner-area .price-area .title {
@@ -14615,7 +14615,7 @@ li.with-megamenu:hover .rts-megamenu {
 }
 
 .banner-inner-content-three .pre {
-  color: #EABC5E;
+  color: #eabc5e;
   font-weight: 600;
 }
 .banner-inner-content-three .title {
@@ -14642,7 +14642,7 @@ li.with-megamenu:hover .rts-megamenu {
 .banner-inner-content-three .dsicription {
   font-weight: 500;
   font-size: 16px;
-  color: #C1C8D0;
+  color: #c1c8d0;
   max-width: 40%;
   margin-bottom: 40px;
   margin-top: 25px;
@@ -14713,7 +14713,7 @@ li.with-megamenu:hover .rts-megamenu {
 }
 
 .banner-area-start-4 .pre {
-  color: #22351E;
+  color: #22351e;
   font-weight: 500;
   font-size: 16px;
 }
@@ -14739,7 +14739,7 @@ li.with-megamenu:hover .rts-megamenu {
   }
 }
 .banner-area-start-4 p {
-  color: #22351E;
+  color: #22351e;
   font-weight: 500;
   font-size: 16px;
 }
@@ -14770,7 +14770,7 @@ li.with-megamenu:hover .rts-megamenu {
 }
 .banner-area-start-4 .rts-btn-banner-area .price-area span {
   font-size: 16px;
-  color: #1A1A1A;
+  color: #1a1a1a;
   margin-bottom: 13px;
 }
 
@@ -14809,7 +14809,7 @@ li.with-megamenu:hover .rts-megamenu {
   }
 }
 .banner-left-five-area-start .inner-content-banner-five span {
-  color: #629D23;
+  color: #629d23;
   font-size: 16px;
   font-weight: 600;
 }
@@ -14834,7 +14834,7 @@ li.with-megamenu:hover .rts-megamenu {
   font-size: 16px;
   line-height: 1.4;
   font-weight: 400;
-  color: #2F422B;
+  color: #2f422b;
 }
 
 .banner-five-right-content {
@@ -14861,7 +14861,7 @@ li.with-megamenu:hover .rts-megamenu {
 }
 
 .bg_heading {
-  background: #25332C;
+  background: #25332c;
 }
 
 .bg_store-banner {
@@ -15027,7 +15027,7 @@ li.with-megamenu:hover .rts-megamenu {
 }
 @media only screen and (min-width: 1200px) and (max-width: 1599px) {
   .logo-search-category-wrapper.style-five-call-us .search-header input {
-    width: 360px;
+    width: 550px;
   }
 }
 @media only screen and (max-width: 1199px) {
@@ -15059,8 +15059,7 @@ li.with-megamenu:hover .rts-megamenu {
   line-height: 1.3;
 }
 .logo-search-category-wrapper.style-five-call-us .category-search-wrapper input {
-  background: #fff;
-  border: 1px solid #E6E6E6;
+  background: #eff0f5;
 }
 
 @media only screen and (min-width: 1200px) and (max-width: 1599px) {

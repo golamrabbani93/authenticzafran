@@ -200,7 +200,7 @@
 }
 
 .search-header-area-main {
-	padding: 31px 0;
+	padding: 15px 0;
 	border-top: 1px solid #e2e2e2;
 
 	@media #{$md-layout} {
@@ -427,10 +427,11 @@
 
 			button {
 				position: absolute;
-				right: 5px;
+				right: 0;
 				top: 50%;
 				transform: translateY(-50%);
-				height: 40px;
+				// height: 40px;
+				border-radius: 0;
 			}
 		}
 	}
