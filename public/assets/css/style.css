@@ -15547,6 +15547,8 @@ li.with-megamenu:hover .rts-megamenu {
   width: 100%;
   transition: 0.3s;
   transform: scale(1.01);
+  object-fit: contain;
+  height: 220px;
 }
 .single-shopping-card-one .thumbnail-preview .action-share-option {
   position: absolute;
