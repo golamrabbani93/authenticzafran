@@ -2,21 +2,34 @@
 
 import React from 'react';
 import {Swiper, SwiperSlide} from 'swiper/react';
-import {Autoplay, Navigation} from 'swiper/modules';
+import {Autoplay} from 'swiper/modules';
 import Link from 'next/link';
+import {title} from 'process';
 function BannerFive() {
 	const bannerSliders = [
 		{
-			img: '/assets/images/banner/slider/3.png',
+			discount: 'Get up to 30% off on your first $150 purchase',
+			title1: 'Amazing oil product',
+			title2: 'offers available!',
+			img: '/assets/images/banner/slider/1.png',
 		},
 		{
+			discount: 'Get up to 50% off on your first $350 purchase',
+			title1: 'Incredible facewash',
+			title2: 'offers available!',
 			img: '/assets/images/banner/slider/2.png',
 		},
 		{
-			img: '/assets/images/banner/slider/4.png',
+			discount: 'Get up to 40% off on your first $250 purchase',
+			title1: 'Fabulous serum',
+			title2: 'deals available!',
+			img: '/assets/images/banner/slider/3.png',
 		},
 		{
-			img: '/assets/images/banner/slider/1.png',
+			discount: 'Get up to 60% off on your first $450 purchase',
+			title1: 'Stunning cream',
+			title2: 'deals now live!',
+			img: '/assets/images/banner/slider/4.png',
 		},
 	];
 
@@ -28,48 +41,39 @@ function BannerFive() {
 					<div className="container">
 						<div className="row g-5 g-sm-4">
 							<div className="col-lg-10">
-								{/* <div className="inner-content-banner-five">
-										<span>Get up to 30% off on your first $150 purchase</span>
-										<h1 className="title">
-											Do not miss our amazing <br />
-											grocery deals
-										</h1>
-										<p>
-											We have prepared special discounts for you on grocery products. Don't miss
-											these opportunities...
-										</p>
-										<a href="/shop" className="rts-btn btn-primary radious-sm with-icon">
-											<div className="btn-text">Shop Now</div>
-											<div className="arrow-icon">
-												<i className="fa-light fa-arrow-right" />
-											</div>
-											<div className="arrow-icon">
-												<i className="fa-light fa-arrow-right" />
-											</div>
-										</a>
-									</div> */}
 								<div>
 									<Swiper
-										modules={[Navigation, Autoplay]}
-										navigation={{
-											nextEl: '.swiper-button-next',
-											prevEl: '.swiper-button-prev',
-										}}
-										loop={true}
+										modules={[Autoplay]}
+										loop
 										autoplay={{
-											delay: 3000,
+											delay: 2000,
 											disableOnInteraction: false,
 										}}
-										speed={2000}
+										speed={1000}
 									>
 										{bannerSliders?.map((slider, index) => (
 											<SwiperSlide key={index}>
-												<Link href={'/shop'}>
-													<div
-														className="banner-left-five-area-start bg_image"
-														style={{backgroundImage: `url(${slider.img})`}}
-													></div>
-												</Link>
+												<div
+													className="banner-left-five-area-start bg_image"
+													style={{backgroundImage: `url(${slider.img})`}}
+												>
+													<div className="inner-content-banner-five">
+														<span>{slider.discount}</span>
+														<h1 className="title text-white">
+															{slider.title1} <br /> {slider.title2}
+														</h1>
+
+														<a href="#" className="rts-btn btn-primary radious-sm with-icon">
+															<div className="btn-text">Shop Now</div>
+															<div className="arrow-icon">
+																<i className="fa-light fa-arrow-right" />
+															</div>
+															<div className="arrow-icon">
+																<i className="fa-light fa-arrow-right" />
+															</div>
+														</a>
+													</div>
+												</div>
 											</SwiperSlide>
 										))}
 									</Swiper>
