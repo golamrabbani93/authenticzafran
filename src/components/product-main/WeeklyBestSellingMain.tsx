@@ -5,11 +5,11 @@ import {useState, useEffect} from 'react';
 import ProductDetails from '@/components/modal/ProductDetails';
 import {useCart} from '@/components/header/CartContext';
 import {useWishlist} from '@/components/header/WishlistContext';
-import {useCompare} from '@/components/header/CompareContext';
 import {toast} from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
 interface IProduct {
+	id: number;
 	name: string;
 	slug: string;
 	offer: string;
@@ -21,6 +21,7 @@ interface IProduct {
 
 const BlogGridMain = ({product}: {product: IProduct}) => {
 	const {
+		id,
 		name: ProductTitle,
 		slug: Slug,
 		discountPrice: Price,
@@ -32,89 +33,39 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 	type ModalType = 'one' | 'two' | 'three' | null;
 	const [activeModal, setActiveModal] = useState<ModalType>(null);
 	const handleClose = () => setActiveModal(null);
+	const [quantity, setQuantity] = useState(1);
 
 	const {addToCart} = useCart();
 	const {addToWishlist} = useWishlist();
-	const {addToCompare} = useCompare();
-
 	const [added, setAdded] = useState(false);
 	const [wishlisted, setWishlisted] = useState(false);
 
 	const handleAdd = () => {
 		addToCart({
-			id: Date.now(),
-			image: `/assets/images/grocery/${ProductImage}`,
+			id: id,
+			image: ProductImage,
 			title: ProductTitle ?? 'Default Product Title',
-			price: parseFloat(Price ?? 0),
-			quantity: 1,
+			price: Price > 0 ? Price : originalPrice,
+			quantity: quantity,
 			active: true,
 		});
 		setAdded(true);
+		setQuantity(1);
 		setTimeout(() => setAdded(false), 5000);
 	};
 
 	const handleWishlist = () => {
 		addToWishlist({
-			id: Date.now(),
-			image: `/assets/images/grocery/${ProductImage}`,
+			id: id,
+			image: ProductImage,
 			title: ProductTitle ?? 'Default Product Title',
-			price: parseFloat(Price ?? '0'),
-			quantity: 1,
+			price: Price > 0 ? Price : originalPrice,
+			quantity: quantity,
 		});
 		setWishlisted(true);
+		setQuantity(1);
 		setTimeout(() => setWishlisted(false), 3000);
 	};
-
-	const handleCompare = () => {
-		addToCompare({
-			image: `/assets/images/grocery/${ProductImage}`,
-			name: ProductTitle ?? 'Default Product Title',
-			price: Price ?? '0',
-			description: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
-			rating: 5,
-			ratingCount: 25,
-			weight: '500g',
-			inStock: true,
-		});
-	};
-
-	useEffect(() => {
-		const handleQuantityClick = (e: Event) => {
-			const button = e.currentTarget as HTMLElement;
-			const parent = button.closest('.quantity-edit') as HTMLElement | null;
-			if (!parent) return;
-
-			const input = parent.querySelector('.input') as HTMLInputElement | null;
-			const addToCart = parent.querySelector('a.add-to-cart') as HTMLElement | null;
-			if (!input) return;
-
-			let oldValue = parseInt(input.value || '1', 10);
-			let newVal = oldValue;
-
-			if (button.classList.contains('plus')) {
-				newVal = oldValue + 1;
-			} else if (button.classList.contains('minus')) {
-				newVal = oldValue > 1 ? oldValue - 1 : 1;
-			}
-
-			input.value = newVal.toString();
-			if (addToCart) {
-				addToCart.setAttribute('data-quantity', newVal.toString());
-			}
-		};
-
-		const buttons = document.querySelectorAll('.quantity-edit .button');
-		buttons.forEach((button) => {
-			button.removeEventListener('click', handleQuantityClick);
-			button.addEventListener('click', handleQuantityClick);
-		});
-
-		return () => {
-			buttons.forEach((button) => {
-				button.removeEventListener('click', handleQuantityClick);
-			});
-		};
-	}, []);
 
 	const addcart = () => toast('Successfully Add To Cart !');
 	const wishList = () => toast('Successfully Add To Wishlist !');
@@ -175,12 +126,20 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 
 				<div className="cart-counter-action">
 					<div className="quantity-edit">
-						<input type="text" className="input" defaultValue={1} />
+						<input
+							type="text"
+							className="input"
+							value={quantity}
+							onChange={(e) => setQuantity(parseInt(e.target.value) || 1)}
+						/>
 						<div className="button-wrapper-action">
-							<button className="button minus">
+							<button
+								className="button minus"
+								onClick={() => setQuantity((prev) => Math.max(prev - 1, 1))}
+							>
 								<i className="fa-regular fa-chevron-down" />
 							</button>
-							<button className="button plus">
+							<button className="button plus" onClick={() => setQuantity((prev) => prev + 1)}>
 								+<i className="fa-regular fa-chevron-up" />
 							</button>
 						</div>
@@ -205,13 +164,13 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 			</div>
 
 			{/* <CompareModal show={activeModal === 'one'} handleClose={handleClose} /> */}
-			<ProductDetails
+			{/* <ProductDetails
 				show={activeModal === 'two'}
 				handleClose={handleClose}
-				productImage={`/assets/images/grocery/${ProductImage}`}
+				productImage={`${ProductImage}`}
 				productTitle={ProductTitle ?? 'Default Product Title'}
 				productPrice={Price ?? '0'}
-			/>
+			/> */}
 		</>
 	);
 };
