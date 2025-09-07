@@ -70,6 +70,8 @@
 			width: 100%;
 			transition: 0.3s;
 			transform: scale(1.01);
+			object-fit: contain;
+			height: 220px;
 		}
 		.action-share-option {
 			position: absolute;
