@@ -157,7 +157,7 @@ function HeaderFive() {
 														<div className="logo-search-category-wrapper style-five-call-us">
 															<a href="/" className="logo-area">
 																<img
-																	src="assets/images/logo/logo-01.svg"
+																	src="assets/images/logo/zafran-logo.png"
 																	alt="logo-main"
 																	className="logo"
 																/>
@@ -281,7 +281,11 @@ function HeaderFive() {
 								<div className="col-lg-12">
 									<div className="logo-search-category-wrapper after-md-device-header header-mid-five-call">
 										<a href="/" className="logo-area">
-											<img src="assets/images/logo/logo-01.svg" alt="logo-main" className="logo" />
+											<img
+												src="assets/images/logo/zafran-logo.png"
+												alt="logo-main"
+												className="logo"
+											/>
 										</a>
 										<div className="category-search-wrapper">
 											<div className="category-btn category-hover-header">
