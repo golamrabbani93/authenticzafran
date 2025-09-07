@@ -157,7 +157,7 @@ function HeaderFive() {
 														<div className="logo-search-category-wrapper style-five-call-us">
 															<a href="/" className="logo-area">
 																<img
-																	src="assets/images/logo/zafran-logo.png"
+																	src="/assets/images/logo/zafran-logo.png"
 																	alt="logo-main"
 																	className="logo"
 																/>
