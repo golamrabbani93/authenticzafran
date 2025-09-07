@@ -20,6 +20,9 @@ interface IProduct {
 }
 
 const BlogGridMain = ({product}: {product: IProduct}) => {
+	if (!product) {
+		return null;
+	}
 	const {
 		id,
 		name: ProductTitle,
@@ -42,7 +45,7 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 
 	const handleAdd = () => {
 		addToCart({
-			id: id,
+			id,
 			image: ProductImage,
 			title: ProductTitle ?? 'Default Product Title',
 			price: Price > 0 ? Price : originalPrice,
