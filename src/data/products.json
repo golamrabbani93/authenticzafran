@@ -1,110 +1,122 @@
 [
   {
+    "id": 1,
     "name": "Zafran Hair Growth Therapy Oil",
     "slug": "zafran-hair-growth-therapy-oil",
     "offer": "45%",
     "discountPrice": 260,
     "originalPrice": 470,
-    "image": "assets/images/products/zafran-hair-growth-therapy-oil.png",
+    "image": "/assets/images/products/zafran-hair-growth-therapy-oil.png",
     "weight": "150ml"
   },
   {
+    "id": 2,
     "name": "Zafran Hair Mask",
     "slug": "zafran-hair-mask",
     "offer": "17%",
     "discountPrice": 210,
     "originalPrice": 252,
-    "image": "assets/images/products/zafran-hair-mask.png",
+    "image": "/assets/images/products/zafran-hair-mask.png",
     "weight": "120gm"
   },
   {
+    "id": 3,
     "name": "Zafran- Face Pack Therapy",
     "slug": "zafran-face-pack-therapy",
     "offer": "15%",
     "discountPrice": 261,
     "originalPrice": 307,
-    "image": "assets/images/products/zafran-face-pack-therapy.png",
+    "image": "/assets/images/products/zafran-face-pack-therapy.png",
     "weight": "45gm"
   },
   {
+    "id": 4,
     "name": "Zafran Sun Protection Cream",
     "slug": "zafran-sun-protection-cream",
     "offer": "19%",
     "discountPrice": 298,
     "originalPrice": 370,
-    "image": "assets/images/products/zafran-sun-protection-cream.png",
+    "image": "/assets/images/products/zafran-sun-protection-cream.png",
     "weight": "70ml"
   },
   {
+    "id": 5,
     "name": "Zafran Whitening Serum",
     "slug": "zafran-whitening-serum",
     "offer": "54%",
     "discountPrice": 288,
     "originalPrice": 625,
-    "image": "assets/images/products/zafran-whitening-serum.png",
+    "image": "/assets/images/products/zafran-whitening-serum.png",
     "weight": "80ml"
   },
   {
+    "id": 6,
     "name": "Zafran Whitening Face Wash",
     "slug": "zafran-whitening-face-wash",
     "offer": "",
     "discountPrice": 0,
     "originalPrice": 220,
-    "image": "assets/images/products/zafran-whitening-face-wash.png",
+    "image": "/assets/images/products/zafran-whitening-face-wash.png",
     "weight": "30gm"
   },
   {
+    "id": 7,
     "name": "Zafran Lightening Poly Balm",
     "slug": "zafran-lightening-poly-balm",
     "offer": "45%",
     "discountPrice": 470,
     "originalPrice": 550,
-    "image": "assets/images/products/zafran-lightening-poly-balm.png",
+    "image": "/assets/images/products/zafran-lightening-poly-balm.png",
     "weight": "100gm"
   },
   {
+    "id": 8,
     "name": "Zafran Charcoal & Kojic Polishing Soap",
     "slug": "zafran-charcoal-kojic-polishing-soap",
     "offer": "",
     "discountPrice": 0,
     "originalPrice": 240,
-    "image": "assets/images/products/zafran-charcoal-kojic-polishing-soap.png",
+    "image": "/assets/images/products/zafran-charcoal-kojic-polishing-soap.png",
     "weight": "100gm"
   },
   {
+    "id": 9,
     "name": "Zafran Turmeric & Almond Polishing Soap",
     "slug": "zafran-turmeric-almond-polishing-soap",
     "offer": "15%",
     "discountPrice": 250,
     "originalPrice": 312,
-    "image": "assets/images/products/zafran-turmeric-almond-polishing-soap.png",
+    "image": "/assets/images/products/zafran-turmeric-almond-polishing-soap.png",
     "weight": "100gm"
   },
   {
+    "id": 10,
     "name": "Zafran Vitamin E & Salicylic Polishing Soap",
     "slug": "zafran-vitamin-e-salicylic-polishing-soap",
     "offer": "20%",
     "discountPrice": 0,
     "originalPrice": 240,
-    "image": "assets/images/products/zafran-vitamin-e-salicylic-polishing-soap.png",
+    "image": "/assets/images/products/zafran-vitamin-e-salicylic-polishing-soap.png",
     "weight": "100gm"
   },
   {
+    "id": 11,
     "name": "Zafran Sandalwood Polishing Soap",
     "slug": "zafran-sandalwood-polishing-soap",
     "offer": "10%",
     "discountPrice": 230,
     "originalPrice": 280,
-    "image": "assets/images/products/zafran-sandalwood-polishing-soap.png",
+    "image": "/assets/images/products/zafran-sandalwood-polishing-soap.png",
     "weight": "100gm"
   },
   {
+    "id": 12,
     "name": "Zafran Papaya Whitening Soap",
     "slug": "zafran-papaya-whitening-soap",
     "offer": "25%",
     "discountPrice": 150,
     "originalPrice": 200,
-    "image": "assets/images/products/zafran-papaya-whitening-soap.png",
+    "image": "/assets/images/products/zafran-papaya-whitening-soap.png",
     "weight": "100gm"
   }
 ]
