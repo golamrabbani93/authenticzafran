@@ -23342,7 +23342,7 @@ header.header-three .sub-dropdown .submenu.third-lvl.base {
   background: #fff;
   gap: 20px;
   border-radius: 4px;
-  border: 1px solid #E2E2E2;
+  border: 1px solid #e2e2e2;
 }
 .successfully-addedin-wishlist i {
   height: 30px;
@@ -23397,7 +23397,11 @@ header.header-three .sub-dropdown .submenu.third-lvl.base {
   z-index: 5;
 }
 .product-details-popup-wrapper.in-shopdetails .product-details-popup .product-thumb {
-  width: 450px;
+  width: 350px;
+  display: flex;
+}
+.product-details-popup-wrapper.in-shopdetails .product-details-popup .product-thumb img {
+  margin: 0 auto;
 }
 
 .share-option-shop-details {
@@ -23418,25 +23422,25 @@ header.header-three .sub-dropdown .submenu.third-lvl.base {
   cursor: pointer;
 }
 .share-option-shop-details .single-share-option span {
-  color: #2C3C28;
+  color: #2c3c28;
   transition: 0.3s;
 }
 .share-option-shop-details .single-share-option .icon {
   height: 35px;
   width: 35px;
   border-radius: 6px;
-  border: 1px solid #E2E2E2;
+  border: 1px solid #e2e2e2;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: 0.3s;
 }
 .share-option-shop-details .single-share-option .icon i {
-  color: #2C3C28;
+  color: #2c3c28;
   transition: 0.3s;
 }
 .share-option-shop-details .single-share-option span {
-  color: #2C3C28;
+  color: #2c3c28;
   font-weight: 500;
   transition: 0.3s;
 }
@@ -23454,7 +23458,7 @@ header.header-three .sub-dropdown .submenu.third-lvl.base {
 .our-payment-method {
   padding: 30px;
   border-radius: 6px;
-  background: #F3F4F6;
+  background: #f3f4f6;
 }
 .shop-sight-sticky-sidevbar .single-offer-area,
 .our-payment-method .single-offer-area {
@@ -23463,7 +23467,7 @@ header.header-three .sub-dropdown .submenu.third-lvl.base {
   gap: 15px;
   padding-bottom: 25px;
   margin-bottom: 25px;
-  border-bottom: 1px solid #E2E2E2;
+  border-bottom: 1px solid #e2e2e2;
 }
 @media only screen and (max-width: 575px) {
   .shop-sight-sticky-sidevbar .single-offer-area,
@@ -23489,7 +23493,7 @@ header.header-three .sub-dropdown .submenu.third-lvl.base {
 .our-payment-method .single-offer-area .details p {
   margin-bottom: 0;
   font-size: 14px;
-  color: #2C3C28;
+  color: #2c3c28;
 }
 
 .our-payment-method .title {
@@ -23566,7 +23570,7 @@ header.header-three .sub-dropdown .submenu.third-lvl.base {
   border: 1px solid rgba(43, 66, 38, 0.12) !important;
   padding: 13px 20px;
   font-weight: 700;
-  color: #2C3C28;
+  color: #2c3c28;
   border-radius: 6px !important;
 }
 .product-discription-tab-shop button.active {
