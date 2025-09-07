@@ -13123,6 +13123,9 @@ body.sal-disabled [data-sal|=flip] {
   transform: translateY(-50%);
   border-radius: 0;
 }
+.logo-search-category-wrapper .logo {
+  height: 80px;
+}
 
 .accont-wishlist-cart-area-header {
   display: flex;
