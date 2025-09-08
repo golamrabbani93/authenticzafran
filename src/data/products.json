@@ -18,11 +18,20 @@
       "natural"
     ],
     "type": "Hair Oil",
-    "productDetails": {
-      "ingredients": "Saffron, Argan Oil, Vitamin E",
-      "usage": "Apply to scalp, massage gently, leave for 2 hours, rinse.",
-      "benefits": "Promotes hair growth, reduces hair fall, nourishes scalp."
-    },
+    "productDetails": [
+      {
+        "key": "ingredients",
+        "value": "Saffron, Argan Oil, Vitamin E"
+      },
+      {
+        "key": "usage",
+        "value": "Apply to scalp, massage gently, leave for 2 hours, rinse."
+      },
+      {
+        "key": "benefits",
+        "value": "Promotes hair growth, reduces hair fall, nourishes scalp."
+      }
+    ],
     "description": "Nourishing hair oil with saffron and argan to promote growth and reduce hair fall.",
     "reviews": [
       {
@@ -56,11 +65,20 @@
       "natural"
     ],
     "type": "Hair Mask",
-    "productDetails": {
-      "ingredients": "Saffron, Shea Butter, Coconut Oil",
-      "usage": "Apply to wet hair, leave for 15 minutes, rinse.",
-      "benefits": "Repairs damaged hair, adds shine, deeply hydrates."
-    },
+    "productDetails": [
+      {
+        "key": "ingredients",
+        "value": "Saffron, Shea Butter, Coconut Oil"
+      },
+      {
+        "key": "usage",
+        "value": "Apply to wet hair, leave for 15 minutes, rinse."
+      },
+      {
+        "key": "benefits",
+        "value": "Repairs damaged hair, adds shine, deeply hydrates."
+      }
+    ],
     "description": "Hydrating hair mask with saffron and shea butter for repair and shine.",
     "reviews": [
       {
@@ -94,11 +112,20 @@
       "natural"
     ],
     "type": "Face Mask",
-    "productDetails": {
-      "ingredients": "Saffron, Turmeric, Kaolin Clay",
-      "usage": "Apply to face, leave for 10 minutes, rinse off.",
-      "benefits": "Brightens skin, reduces blemishes, evens tone."
-    },
+    "productDetails": [
+      {
+        "key": "ingredients",
+        "value": "Saffron, Turmeric, Kaolin Clay"
+      },
+      {
+        "key": "usage",
+        "value": "Apply to face, leave for 10 minutes, rinse off."
+      },
+      {
+        "key": "benefits",
+        "value": "Brightens skin, reduces blemishes, evens tone."
+      }
+    ],
     "description": "Brightening face mask with saffron and turmeric for radiant skin.",
     "reviews": [
       {
@@ -132,11 +159,20 @@
       "moisturizing"
     ],
     "type": "Sunscreen",
-    "productDetails": {
-      "ingredients": "Saffron, Zinc Oxide, Aloe Vera",
-      "usage": "Apply on face and body before sun exposure.",
-      "benefits": "Protects from UV rays, hydrates skin."
-    },
+    "productDetails": [
+      {
+        "key": "ingredients",
+        "value": "Saffron, Zinc Oxide, Aloe Vera"
+      },
+      {
+        "key": "usage",
+        "value": "Apply on face and body before sun exposure."
+      },
+      {
+        "key": "benefits",
+        "value": "Protects from UV rays, hydrates skin."
+      }
+    ],
     "description": "Sunscreen with saffron and zinc oxide for UV protection and hydration.",
     "reviews": [
       {
@@ -170,11 +206,20 @@
       "anti-aging"
     ],
     "type": "Serum",
-    "productDetails": {
-      "ingredients": "Saffron, Vitamin C, Hyaluronic Acid",
-      "usage": "Apply 2-3 drops to face, massage gently.",
-      "benefits": "Brightens skin, reduces dark spots, hydrates."
-    },
+    "productDetails": [
+      {
+        "key": "ingredients",
+        "value": "Saffron, Vitamin C, Hyaluronic Acid"
+      },
+      {
+        "key": "usage",
+        "value": "Apply 2-3 drops to face, massage gently."
+      },
+      {
+        "key": "benefits",
+        "value": "Brightens skin, reduces dark spots, hydrates."
+      }
+    ],
     "description": "Brightening serum with saffron and vitamin C for radiant skin.",
     "reviews": [
       {
@@ -208,11 +253,20 @@
       "gentle"
     ],
     "type": "Face Wash",
-    "productDetails": {
-      "ingredients": "Saffron, Licorice Extract, Aloe Vera",
-      "usage": "Lather on wet face, rinse thoroughly.",
-      "benefits": "Cleanses skin, brightens complexion, soothes."
-    },
+    "productDetails": [
+      {
+        "key": "ingredients",
+        "value": "Saffron, Licorice Extract, Aloe Vera"
+      },
+      {
+        "key": "usage",
+        "value": "Lather on wet face, rinse thoroughly."
+      },
+      {
+        "key": "benefits",
+        "value": "Cleanses skin, brightens complexion, soothes."
+      }
+    ],
     "description": "Gentle face wash with saffron for cleansing and brightening.",
     "reviews": [
       {
@@ -246,11 +300,20 @@
       "natural"
     ],
     "type": "Balm",
-    "productDetails": {
-      "ingredients": "Saffron, Beeswax, Shea Butter",
-      "usage": "Apply to dry areas, massage gently.",
-      "benefits": "Lightens skin, deeply moisturizes, soothes."
-    },
+    "productDetails": [
+      {
+        "key": "ingredients",
+        "value": "Saffron, Beeswax, Shea Butter"
+      },
+      {
+        "key": "usage",
+        "value": "Apply to dry areas, massage gently."
+      },
+      {
+        "key": "benefits",
+        "value": "Lightens skin, deeply moisturizes, soothes."
+      }
+    ],
     "description": "Moisturizing balm with saffron for lightening and hydration.",
     "reviews": [
       {
@@ -284,11 +347,20 @@
       "exfoliating"
     ],
     "type": "Soap",
-    "productDetails": {
-      "ingredients": "Charcoal, Kojic Acid, Coconut Oil",
-      "usage": "Lather on wet skin, rinse thoroughly.",
-      "benefits": "Exfoliates, brightens, removes impurities."
-    },
+    "productDetails": [
+      {
+        "key": "ingredients",
+        "value": "Charcoal, Kojic Acid, Coconut Oil"
+      },
+      {
+        "key": "usage",
+        "value": "Lather on wet skin, rinse thoroughly."
+      },
+      {
+        "key": "benefits",
+        "value": "Exfoliates, brightens, removes impurities."
+      }
+    ],
     "description": "Exfoliating soap with charcoal and kojic acid for bright skin.",
     "reviews": [
       {
@@ -322,11 +394,20 @@
       "exfoliating"
     ],
     "type": "Soap",
-    "productDetails": {
-      "ingredients": "Turmeric, Almond Oil, Glycerin",
-      "usage": "Lather on wet skin, rinse thoroughly.",
-      "benefits": "Exfoliates, brightens, nourishes skin."
-    },
+    "productDetails": [
+      {
+        "key": "ingredients",
+        "value": "Turmeric, Almond Oil, Glycerin"
+      },
+      {
+        "key": "usage",
+        "value": "Lather on wet skin, rinse thoroughly."
+      },
+      {
+        "key": "benefits",
+        "value": "Exfoliates, brightens, nourishes skin."
+      }
+    ],
     "description": "Exfoliating soap with turmeric and almond for bright, smooth skin.",
     "reviews": [
       {
@@ -360,11 +441,20 @@
       "exfoliating"
     ],
     "type": "Soap",
-    "productDetails": {
-      "ingredients": "Vitamin E, Salicylic Acid, Shea Butter",
-      "usage": "Lather on wet skin, rinse thoroughly.",
-      "benefits": "Exfoliates, reduces acne, nourishes skin."
-    },
+    "productDetails": [
+      {
+        "key": "ingredients",
+        "value": "Vitamin E, Salicylic Acid, Shea Butter"
+      },
+      {
+        "key": "usage",
+        "value": "Lather on wet skin, rinse thoroughly."
+      },
+      {
+        "key": "benefits",
+        "value": "Exfoliates, reduces acne, nourishes skin."
+      }
+    ],
     "description": "Exfoliating soap with vitamin E and salicylic acid for clear skin.",
     "reviews": [
       {
@@ -398,11 +488,20 @@
       "soothing"
     ],
     "type": "Soap",
-    "productDetails": {
-      "ingredients": "Sandalwood Oil, Glycerin, Coconut Oil",
-      "usage": "Lather on wet skin, rinse thoroughly.",
-      "benefits": "Exfoliates, soothes, hydrates skin."
-    },
+    "productDetails": [
+      {
+        "key": "ingredients",
+        "value": "Sandalwood Oil, Glycerin, Coconut Oil"
+      },
+      {
+        "key": "usage",
+        "value": "Lather on wet skin, rinse thoroughly."
+      },
+      {
+        "key": "benefits",
+        "value": "Exfoliates, soothes, hydrates skin."
+      }
+    ],
     "description": "Soothing sandalwood soap for exfoliation and hydrated skin.",
     "reviews": [
       {
@@ -436,11 +535,20 @@
       "exfoliating"
     ],
     "type": "Soap",
-    "productDetails": {
-      "ingredients": "Papaya Extract, Glycerin, Vitamin C",
-      "usage": "Lather on wet skin, rinse thoroughly.",
-      "benefits": "Brightens skin, exfoliates, hydrates."
-    },
+    "productDetails": [
+      {
+        "key": "ingredients",
+        "value": "Papaya Extract, Glycerin, Vitamin C"
+      },
+      {
+        "key": "usage",
+        "value": "Lather on wet skin, rinse thoroughly."
+      },
+      {
+        "key": "benefits",
+        "value": "Brightens skin, exfoliates, hydrates."
+      }
+    ],
     "description": "Whitening soap with papaya extract for brighter, smoother skin.",
     "reviews": [
       {
