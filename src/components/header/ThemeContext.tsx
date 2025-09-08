@@ -21,6 +21,7 @@ interface Theme {
 	'--color-vimeo': string;
 	'--color-twitch': string;
 	'--color-discord': string;
+	'--color-border'?: string;
 }
 
 // Define context type
@@ -50,6 +51,7 @@ const themes: Record<string, Theme> = {
 		'--color-vimeo': '#00ADEF',
 		'--color-twitch': '#6441A3',
 		'--color-discord': '#7289da',
+		'--color-border': '#e5e5e5',
 	},
 	dark: {
 		'--color-primary': '#8BC34A',
@@ -70,6 +72,7 @@ const themes: Record<string, Theme> = {
 		'--color-vimeo': '#19C1FF',
 		'--color-twitch': '#7B54B9',
 		'--color-discord': '#879AE8',
+		'--color-border': '#44444E',
 	},
 	blue: {
 		'--color-primary': '#1E88E5',
@@ -90,6 +93,7 @@ const themes: Record<string, Theme> = {
 		'--color-vimeo': '#00ADEF',
 		'--color-twitch': '#6441A3',
 		'--color-discord': '#7289da',
+		'--color-border': '#d1e3f0',
 	},
 	// fe702f
 	// fc5781
@@ -112,6 +116,7 @@ const themes: Record<string, Theme> = {
 		'--color-vimeo': '#00ADEF',
 		'--color-twitch': '#6441A3',
 		'--color-discord': '#7289da',
+		'--color-border': '#ffe1e1',
 	},
 	purple: {
 		'--color-primary': '#7B1FA2',
@@ -132,6 +137,7 @@ const themes: Record<string, Theme> = {
 		'--color-vimeo': '#00ADEF',
 		'--color-twitch': '#6441A3',
 		'--color-discord': '#7289da',
+		'--color-border': '#e6d4f5',
 	},
 	green: {
 		'--color-primary': '#2E7D32',
@@ -152,6 +158,7 @@ const themes: Record<string, Theme> = {
 		'--color-vimeo': '#00ADEF',
 		'--color-twitch': '#6441A3',
 		'--color-discord': '#7289da',
+		'--color-border': '#c8e6c9',
 	},
 };
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
