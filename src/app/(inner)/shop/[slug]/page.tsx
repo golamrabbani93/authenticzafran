@@ -1,7 +1,6 @@
 'use client';
 
 import {useState} from 'react';
-import HeaderOne from '@/components/header/HeaderOne';
 import ShortService from '@/components/service/ShortService';
 import RelatedProduct from '@/components/product/RelatedProduct';
 import FooterOne from '@/components/footer/FooterOne';
@@ -15,8 +14,9 @@ import HeaderFive from '@/components/header/HeaderFive';
 
 const CompareElements: React.FC = () => {
 	const {slug} = useParams(); // Get the slug from URL parameters
-	console.log('🚀🚀 ~ CompareElements ~ slug:', slug);
 	const blogPost = Products.find((post) => post.slug === slug);
+	console.log('🚀🚀 ~ CompareElements ~ blogPost:', blogPost);
+	const [quantity, setQuantity] = useState(1);
 
 	if (!blogPost) {
 		return <div>Post not found Man!</div>;
@@ -31,7 +31,7 @@ const CompareElements: React.FC = () => {
 			image: `${blogPost.image}`,
 			title: blogPost.name ?? 'Default Product Title',
 			price: blogPost.discountPrice > 0 ? blogPost.discountPrice : blogPost.originalPrice,
-			quantity: 1,
+			quantity: quantity,
 			active: true,
 		});
 		setAdded(true);
@@ -53,22 +53,12 @@ const CompareElements: React.FC = () => {
 		},
 		{
 			id: 'two',
-			src: '/assets/images/shop/02.jpg',
+			src: `${blogPost.image}`,
 			alt: 'product-thumb-filter',
 		},
 		{
 			id: 'three',
-			src: '/assets/images/shop/03.jpg',
-			alt: 'product-thumb-filter',
-		},
-		{
-			id: 'four',
-			src: '/assets/images/shop/04.jpg',
-			alt: 'product-thumb-filter',
-		},
-		{
-			id: 'five',
-			src: '/assets/images/shop/05.jpg',
+			src: `${blogPost.image}`,
 			alt: 'product-thumb-filter',
 		},
 	];
@@ -132,7 +122,7 @@ const CompareElements: React.FC = () => {
 
 												<div className="contents">
 													<div className="product-status">
-														<span className="product-catagory">Dress</span>
+														<span className="product-catagory">{blogPost.type}</span>
 														<div className="rating-stars-group">
 															<div className="rating-star">
 																<i className="fas fa-star" />
@@ -143,28 +133,47 @@ const CompareElements: React.FC = () => {
 															<div className="rating-star">
 																<i className="fas fa-star-half-alt" />
 															</div>
-															<span>10 Reviews</span>
+															<span>{blogPost.reviews.length} Reviews</span>
 														</div>
 													</div>
 													<h2 className="product-title">{blogPost.name}</h2>
-													<p className="mt--20 mb--20">
-														Priyoshop has brought to you the Hijab 3 Pieces Combo Pack PS23...
-													</p>
+													<p className="mt--20 mb--20">{blogPost.description}</p>
 													<span
 														className="product-price mb--15 d-block"
 														style={{color: '#DC2626', fontWeight: 600}}
 													>
-														$
+														TK
 														{blogPost.discountPrice > 0
 															? blogPost.discountPrice
 															: blogPost.originalPrice}
-														<span className="old-price ml--15">$69.35</span>
+														{blogPost.discountPrice > 0 && (
+															<span className="old-price ml--15">${blogPost.originalPrice}</span>
+														)}
 													</span>
 
-													<div className="product-bottom-action">
-														<a
-															href="#"
-															className="rts-btn btn-primary radious-sm with-icon"
+													<div className="product-bottom-action justify-content-center align-content-center">
+														<div className="d-flex w-auto me-3  rounded quantity p-1 mb-3">
+															<button
+																className="button minus p-0"
+																onClick={() => setQuantity((prev) => Math.max(prev - 1, 1))}
+															>
+																<i className="fa-regular fa-minus" />
+															</button>
+															<input
+																type="text"
+																className="input"
+																value={quantity}
+																onChange={(e) => setQuantity(parseInt(e.target.value) || 1)}
+															/>
+															<button
+																className="button plus p-0"
+																onClick={() => setQuantity((prev) => prev + 1)}
+															>
+																<i className="fa-regular fa-plus" />
+															</button>
+														</div>
+														<button
+															className="rts-btn btn-primary radious-sm with-icon border-0"
 															onClick={(e) => {
 																e.preventDefault();
 																handleAdd();
@@ -177,27 +186,24 @@ const CompareElements: React.FC = () => {
 															<div className="arrow-icon">
 																<i className="fa-regular fa-cart-shopping" />
 															</div>
-														</a>
+														</button>
 													</div>
 
 													<div className="product-uniques">
 														<span className="sku product-unipue mb--10">
-															<strong>SKU:</strong> BO1D0MX8SJ
+															<strong>ID:</strong> {blogPost.id}
 														</span>
 														<span className="catagorys product-unipue mb--10">
-															<strong>Categories:</strong> T-Shirts, Tops, Mens
+															<strong>Categories:</strong> {blogPost.categories.join(', ')}
 														</span>
 														<span className="tags product-unipue mb--10">
-															<strong>Tags:</strong> fashion, t-shirts, Men
+															<strong>Tags:</strong> {blogPost.tags.join(', ')}
 														</span>
 														<span className="tags product-unipue mb--10">
-															<strong>LIFE:</strong> 6 Months
+															<strong>Weight:</strong> {blogPost.weight}
 														</span>
 														<span className="tags product-unipue mb--10">
-															<strong>Type:</strong> original
-														</span>
-														<span className="tags product-unipue mb--10">
-															<strong>Category:</strong> Beverages, Dairy & Bakery
+															<strong>Type:</strong> {blogPost.type}
 														</span>
 													</div>
 
@@ -224,14 +230,14 @@ const CompareElements: React.FC = () => {
 												Product Details
 											</button>
 										</li>
-										<li className="nav-item" role="presentation">
+										{/* <li className="nav-item" role="presentation">
 											<button
 												onClick={() => setActiveTab('tab2')}
 												className={`nav-link ${activeTab === 'tab2' ? 'active' : ''}`}
 											>
 												Additional Information
 											</button>
-										</li>
+										</li> */}
 										<li className="nav-item" role="presentation">
 											<button
 												onClick={() => setActiveTab('tab3')}
@@ -245,84 +251,19 @@ const CompareElements: React.FC = () => {
 										{activeTab === 'tab1' && (
 											<div>
 												<div className="single-tab-content-shop-details">
-													<p className="disc">
-														Uninhibited carnally hired played in whimpered dear gorilla koala
-														depending and much yikes off far quetzal goodness and from for grimaced
-														goodness unaccountably and meadowlark near unblushingly crucial scallop
-														tightly neurotic hungrily some and dear furiously this apart.
-													</p>
-													<div className="details-row-2">
-														<div className="left-area">
-															<img src="/assets/images/shop/06.jpg" alt="shop" />
-														</div>
-														<div className="right">
-															<h4 className="title">All Natural Italian-Style Chicken Meatballs</h4>
-															<p className="mb--25">
-																Pellentesque habitant morbi tristique senectus et netus et malesuada
-																fames ac turpis egestas Vestibulum tortor quam, feugiat vitae,
-																ultricies eget, tempor sit amet, ante. ibero sit amet quam egestas
-																semperAenean ultricies mi vitae est Mauris placerat eleifend.
-															</p>
-															<ul className="bottom-ul">
-																<li>Elementum sociis rhoncus aptent auctor urna justo</li>
-																<li>Habitasse venenatis gravida nisl, sollicitudin posuere</li>
-															</ul>
-														</div>
-													</div>
-												</div>
-											</div>
-										)}
-										{activeTab === 'tab2' && (
-											<div>
-												<div className="single-tab-content-shop-details">
-													<p className="disc">
-														Uninhibited carnally hired played in whimpered dear gorilla koala
-														depending and much yikes off far quetzal goodness and from for grimaced
-														goodness unaccountably and meadowlark near unblushingly crucial scallop
-														tightly neurotic hungrily some and dear furiously this apart.
-													</p>
-													<div className="table-responsive table-shop-details-pd">
-														<table className="table">
-															<thead>
-																<tr>
-																	<th>Kitchen Fade Defy</th>
-																	<th>5KG</th>
-																</tr>
-															</thead>
-															<tbody>
-																<tr>
-																	<td>PRAN Full Cream Milk Powder</td>
-																	<td>3KG</td>
-																</tr>
-																<tr>
-																	<td>Net weight</td>
-																	<td>8KG</td>
-																</tr>
-																<tr>
-																	<td>Brand</td>
-																	<td>Reactheme</td>
-																</tr>
-																<tr>
-																	<td>Item code</td>
-																	<td>4000000005</td>
-																</tr>
-																<tr>
-																	<td>Product type</td>
-																	<td>Powder milk</td>
-																</tr>
-															</tbody>
-														</table>
-													</div>
-													<p className="cansellation mt--20">
-														<span> Return/cancellation:</span> No change will be applicable which
-														are already delivered to customer. If product quality or quantity
-														problem found then customer can return/cancel their order on delivery
-														time with presence of delivery person.
-													</p>
-													<p className="note">
-														<span>Note:</span> Product delivery duration may vary due to product
-														availability in stock.
-													</p>
+													<p className="disc">{blogPost.description}</p>
+													<h4 className="sub-title">Key Ingredients &amp; Benefits</h4>
+													<ul className=" flex-column gap-2 align-items-start">
+														{blogPost.productDetails.map((feature, index) => (
+															<li key={index} className="text-gray-700">
+																<b className="font-medium">{feature.key}:</b> {feature.value}
+															</li>
+														))}
+														{/* <li className="text-gray-700">
+															<b className="font-medium">Ingredients:</b> Papaya Extract, Glycerin,
+															Vitamin C
+														</li> */}
+													</ul>
 												</div>
 											</div>
 										)}
