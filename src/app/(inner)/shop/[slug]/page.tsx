@@ -482,7 +482,7 @@ const CompareElements: React.FC = () => {
 				</div>
 			</div>
 
-			<RelatedProduct />
+			<RelatedProduct type={blogPost.type} />
 			<ShortService />
 			<FooterOne />
 			<ToastContainer />
