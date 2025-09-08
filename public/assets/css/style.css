@@ -22017,6 +22017,9 @@ header.header-three .sub-dropdown .submenu.third-lvl.base {
   margin-bottom: 20px;
   cursor: pointer;
   transition: opacity 0.5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 .rts-product-details-section .product-thumb-filter-group .thumb-filter.active {
   opacity: 1;
