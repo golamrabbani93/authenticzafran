@@ -123,7 +123,10 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 								{`${Price}`}
 								<span className="tk">TK</span>
 							</span>
-							<div className="previous">{`${originalPrice}TK`}</div>
+							<div className="previous">
+								{`${originalPrice}`}
+								<span className="tk">TK</span>
+							</div>
 						</>
 					) : (
 						<div className="current">
@@ -140,15 +143,18 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 							value={quantity}
 							onChange={(e) => setQuantity(parseInt(e.target.value) || 1)}
 						/>
-						<div className="button-wrapper-action">
+						<div className="button-wrapper-action  ">
 							<button
-								className="button minus"
+								className="button minus border-0"
 								onClick={() => setQuantity((prev) => Math.max(prev - 1, 1))}
 							>
-								<i className="fa-regular fa-chevron-down" />
+								<i className="fa-regular fa-chevron-down border-0" />
 							</button>
-							<button className="button plus" onClick={() => setQuantity((prev) => prev + 1)}>
-								+<i className="fa-regular fa-chevron-up" />
+							<button
+								className="button plus border-0"
+								onClick={() => setQuantity((prev) => prev + 1)}
+							>
+								+<i className="fa-regular fa-chevron-up border-0" />
 							</button>
 						</div>
 					</div>
