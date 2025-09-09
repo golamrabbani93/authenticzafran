@@ -8,9 +8,9 @@ const BestPickForYou = () => {
 	console.log('🚀🚀 ~ BestPickForYou ~ displayProducts:', displayProducts);
 
 	useEffect(() => {
-		//get 8 random products
+		//get 6 random products
 		let result: SetStateAction<any[]> = [];
-		while (result.length < 8 && products.length > 0) {
+		while (result.length < 6 && products.length > 0) {
 			const randomProduct = products[Math.floor(Math.random() * products.length)];
 			if (!result.includes(randomProduct)) {
 				result.push(randomProduct);
@@ -32,15 +32,12 @@ const BestPickForYou = () => {
 										</div>
 									</div>
 								</div>
-								<div className="row plr--30 plr_sm--5">
+								<div className="row">
 									<div className="col-lg-12">
 										<div>
-											<div className="row g-4">
+											<div className="row">
 												{displayProducts?.map((product, index) => (
-													<div
-														className="col-xxl-2 col-xl-3 col-lg-4 col-md-4 col-sm-6 col-12"
-														key={index}
-													>
+													<div className="col-lg-2 col-md-4 col-6" key={index}>
 														<div className="single-shopping-card-one">
 															<WeeklyBestSellingMain product={product} />
 														</div>

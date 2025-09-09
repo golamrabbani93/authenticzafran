@@ -115,15 +115,20 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 				<a href={`/shop/${Slug}`}>
 					<h4 className="title">{ProductTitle ?? 'How to growing your business'}</h4>
 				</a>
-				<span className="availability">{weight} Pack</span>
+				{/* <span className="availability">{weight} Pack</span> */}
 				<div className="price-area">
 					{Price > 0 ? (
 						<>
-							<span className="current">{`TK:${Price}`}</span>
-							<div className="previous">{`TK:${originalPrice}`}</div>
+							<span className="current">
+								{`${Price}`}
+								<span className="tk">TK</span>
+							</span>
+							<div className="previous">{`${originalPrice}TK`}</div>
 						</>
 					) : (
-						<div className="current">{`TK:${originalPrice}`}</div>
+						<div className="current">
+							{`${originalPrice}`} <span className="tk">TK</span>
+						</div>
 					)}
 				</div>
 

@@ -5,35 +5,30 @@ import products from '@/data/products.json';
 const WeeklyBestSelling = () => {
 	return (
 		<div>
-			<>
-				<div className="popular-product-col-7-area rts-section-gapBottom container">
-					<div className="container cover-card-main-over-white mt--60 ">
-						<div className="row">
-							<div className="col-lg-12">
-								<div className="cover-card-main-over-1">
-									<div className="container">
-										<div className="row">
-											<div className="col-lg-12">
-												<div className="title-area-between">
-													<h2 className="title-left">Weekly Best Selling Products</h2>
-												</div>
+			<div className="popular-product-col-7-area rts-section-gapBottom container">
+				<div className="container cover-card-main-over-white mt--60 ">
+					<div className="row">
+						<div className="col-lg-12">
+							<div className="cover-card-main-over-1">
+								<div className="container">
+									<div className="row">
+										<div className="col-lg-12">
+											<div className="title-area-between">
+												<h2 className="title-left">Weekly Best Selling Products</h2>
 											</div>
 										</div>
-										<div className="row plr--30 plr_sm--5">
-											<div className="col-lg-12">
-												<div>
-													<div className="row g-4">
-														{products?.map((product, index) => (
-															<div
-																className="col-xxl-2 col-xl-3 col-lg-4 col-md-4 col-sm-6 col-12"
-																key={index}
-															>
-																<div className="single-shopping-card-one">
-																	<WeeklyBestSellingMain product={product} />
-																</div>
+									</div>
+									<div className="row">
+										<div className="col-lg-12">
+											<div>
+												<div className="row">
+													{products?.map((product, index) => (
+														<div className="col-lg-2 col-md-4 col-6" key={index}>
+															<div className="single-shopping-card-one">
+																<WeeklyBestSellingMain product={product} />
 															</div>
-														))}
-													</div>
+														</div>
+													))}
 												</div>
 											</div>
 										</div>
@@ -43,7 +38,7 @@ const WeeklyBestSelling = () => {
 						</div>
 					</div>
 				</div>
-			</>
+			</div>
 		</div>
 	);
 };
