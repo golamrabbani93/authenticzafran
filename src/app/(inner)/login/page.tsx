@@ -1,15 +1,9 @@
-import HeaderOne from '@/components/header/HeaderOne';
-import AboutBanner from '@/components/banner/AboutBanner';
-import CounterOne from '@/components/counterup/CounterOne';
-import AboutOne from '@/components/about/AboutOne';
-import Team from '@/components/about/Team';
-import ServiceOne from '@/components/service/ServiceOne';
-import TestimonilsOne from '@/components/testimonials/TestimonilsOne';
 import ShortService from '@/components/service/ShortService';
 
 import FooterOne from '@/components/footer/FooterOne';
 import HeaderFive from '@/components/header/HeaderFive';
 import Link from 'next/link';
+import FooterThree from '@/components/footer/FooterThree';
 
 export default function Home() {
 	return (
@@ -22,11 +16,9 @@ export default function Home() {
 						<div className="row">
 							<div className="col-lg-12">
 								<div className="navigator-breadcrumb-wrapper">
-									<a href="index.html">Home</a>
+									<Link href="/">Home</Link>
 									<i className="fa-regular fa-chevron-right" />
-									<a className="current" href="register.html">
-										Log In
-									</a>
+									<span className="current disabled">Login</span>
 								</div>
 							</div>
 						</div>
@@ -58,7 +50,7 @@ export default function Home() {
 										</div>
 										<button className="rts-btn btn-primary">Login Account</button>
 										<div className="another-way-to-registration">
-											<div className="registradion-top-text">
+											{/* <div className="registradion-top-text">
 												<span>Or Register With</span>
 											</div>
 											<div className="login-with-brand">
@@ -68,7 +60,7 @@ export default function Home() {
 												<a href="#" className="single">
 													<img src="assets/images/form/facebook.svg" alt="login" />
 												</a>
-											</div>
+											</div> */}
 											<p>
 												Don't have Account? <Link href="/register">Registration</Link>
 											</p>
@@ -83,7 +75,7 @@ export default function Home() {
 			</>
 
 			<ShortService />
-			<FooterOne />
+			<FooterThree />
 		</div>
 	);
 }

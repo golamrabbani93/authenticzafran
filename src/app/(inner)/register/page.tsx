@@ -1,7 +1,6 @@
-import HeaderOne from '@/components/header/HeaderOne';
 import ShortService from '@/components/service/ShortService';
 
-import FooterOne from '@/components/footer/FooterOne';
+import FooterOne from '@/components/footer/FooterThree';
 import HeaderFive from '@/components/header/HeaderFive';
 import Link from 'next/link';
 
@@ -16,11 +15,9 @@ export default function Home() {
 						<div className="row">
 							<div className="col-lg-12">
 								<div className="navigator-breadcrumb-wrapper">
-									<a href="index.html">Home</a>
+									<Link href="/">Home</Link>
 									<i className="fa-regular fa-chevron-right" />
-									<a className="current" href="register.html">
-										Register
-									</a>
+									<span className="current disabled">Register</span>
 								</div>
 							</div>
 						</div>
@@ -56,7 +53,7 @@ export default function Home() {
 										</div>
 										<button className="rts-btn btn-primary">Register Account</button>
 										<div className="another-way-to-registration">
-											<div className="registradion-top-text">
+											{/* <div className="registradion-top-text">
 												<span>Or Register With</span>
 											</div>
 											<div className="login-with-brand">
@@ -66,7 +63,7 @@ export default function Home() {
 												<a href="#" className="single">
 													<img src="assets/images/form/facebook.svg" alt="login" />
 												</a>
-											</div>
+											</div> */}
 											<p>
 												Already Have Account? <Link href="/login">Login</Link>
 											</p>
