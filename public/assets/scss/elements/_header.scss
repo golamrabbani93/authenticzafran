@@ -396,12 +396,16 @@
 				border-radius: 5px;
 				padding-right: 150px;
 
+				@media screen and (min-width: 1919px) {
+					width: 680px !important;
+					margin-left: 190px;
+				}
 				@media #{$extra-device} {
-					width: 600px;
+					width: 680px !important;
 				}
 
 				@media #{$laptop-device} {
-					width: 400px;
+					width: 680px !important;
 				}
 
 				@media #{$smlg-device} {
@@ -1087,7 +1091,7 @@ a.over_link {
 			border: 1px solid transparent;
 
 			@media #{$laptop-device} {
-				width: 550px;
+				width: 680px;
 			}
 
 			@media #{$smlg-device} {
