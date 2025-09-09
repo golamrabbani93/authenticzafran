@@ -12,6 +12,7 @@ import ShortService from '@/components/service/ShortService';
 import BackToTop from '@/components/common/BackToTop';
 import FeatureCard from '@/components/FeatureCard/FeatureCard';
 import BestPickForYou from '@/components/product/BestPickForYou';
+import BestVideos from '@/components/product/BestVideos';
 export default function Home() {
 	return (
 		<ThemeProvider>
@@ -24,6 +25,7 @@ export default function Home() {
 						<BannerFive />
 						<FeatureCard />
 						<BestPickForYou />
+						<BestVideos />
 						{/* <FeatureCategory /> */}
 						{/* <BestDiscount /> */}
 

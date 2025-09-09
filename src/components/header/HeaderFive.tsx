@@ -282,7 +282,7 @@ function HeaderFive() {
 									<div className="logo-search-category-wrapper after-md-device-header header-mid-five-call">
 										<a href="/" className="logo-area">
 											<img
-												src="assets/images/logo/zafran-logo.png"
+												src="/assets/images/logo/zafran-logo.png"
 												alt="logo-main"
 												className="logo"
 											/>
@@ -503,7 +503,7 @@ function HeaderFive() {
 														/>
 													</svg>
 												</div>
-												<div className="menu-btn" id="menu-btn" onClick={handleMenuClick}>
+												{/* <div className="menu-btn" id="menu-btn" onClick={handleMenuClick}>
 													<svg
 														width={20}
 														height={16}
@@ -515,7 +515,7 @@ function HeaderFive() {
 														<rect y={7} width={20} height={2} fill="#1F1F25" />
 														<rect width={20} height={2} fill="#1F1F25" />
 													</svg>
-												</div>
+												</div> */}
 											</div>
 										</div>
 									</div>
