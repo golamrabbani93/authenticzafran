@@ -41,7 +41,7 @@ function BannerFive() {
 					<div className="container">
 						<div className="row g-5 g-sm-4">
 							<div className="col-lg-10">
-								<div>
+								<div className="overflow-hidden">
 									<Swiper
 										modules={[Autoplay]}
 										loop
