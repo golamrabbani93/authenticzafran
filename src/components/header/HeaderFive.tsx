@@ -134,7 +134,7 @@ function HeaderFive() {
 											<Link href="#">CUSTOMER CARE</Link>
 											<Link href="#">TRACK MY ORDER</Link>
 											<Link href="/login">LOGIN</Link>
-											<Link href="#">SIGNUP</Link>
+											<Link href="/register">SIGNUP</Link>
 										</div>
 									</div>
 								</div>
