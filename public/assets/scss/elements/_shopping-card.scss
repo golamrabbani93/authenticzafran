@@ -4,6 +4,12 @@
 	border-radius: 6px;
 	width: 180px;
 	height: 300px;
+	@media #{$small-mobile} {
+		width: 100%;
+		margin: 0 0 15px 0;
+		height: 180px;
+	}
+
 	.image-and-action-area-wrapper {
 		position: relative;
 		.action-share-option {
@@ -50,6 +56,12 @@
 		overflow: hidden;
 		display: block;
 		position: relative;
+
+		@media #{$sm-layout} {
+			width: 100%;
+			height: auto;
+		}
+
 		.badge {
 			position: absolute;
 			left: 30px;
@@ -77,6 +89,10 @@
 			transform: scale(1.01);
 			object-fit: contain;
 			// height: 220px;
+			@media #{$small-mobile} {
+				width: 150px;
+				height: 100px;
+			}
 		}
 		.action-share-option {
 			position: absolute;
@@ -138,6 +154,9 @@
 				transition: 0.3s;
 				font-size: 14px;
 				margin-bottom: 3px;
+				@media #{$small-mobile} {
+					font-size: 12px;
+				}
 			}
 			&:hover {
 				.title {
@@ -154,18 +173,26 @@
 			align-items: center;
 			gap: 8px;
 			// margin-top: 8px;
+
 			.current {
-				font-weight: 700;
+				font-weight: 600;
 				color: var(--color-danger);
-				font-size: 20px;
+				font-size: 18px;
 				margin-bottom: 0;
+				@media #{$small-mobile} {
+					font-size: 15px;
+				}
 			}
 			.previous {
 				margin-bottom: 0;
 				font-size: 14px;
+
 				font-weight: 500;
 				color: #74787c;
 				position: relative;
+				@media #{$small-mobile} {
+					font-size: 10px;
+				}
 				&::after {
 					position: absolute;
 					overflow: auto;
@@ -182,12 +209,15 @@
 	.cart-counter-action {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
-		gap: 7px;
+		// justify-content: ;
+		gap: 3px;
 		// margin-top: 10px;
-		flex-wrap: wrap;
+		// flex-wrap: wrap;
+		@media #{$small-mobile} {
+			display: none;
+		}
 		.quantity-edit {
-			// width: 92px;
+			width: 92px;
 			display: flex;
 			align-items: center;
 			border: 1px solid rgba(43, 66, 38, 0.12);
@@ -204,15 +234,16 @@
 			}
 			input {
 				padding: 0;
-				max-width: 10px;
+				max-width: max-content;
 				font-weight: 600;
 			}
 			button {
 				padding: 0;
 				max-width: max-content;
 				font-size: 0;
+
 				i {
-					font-size: 10px;
+					font-size: 8px;
 					padding: 4px 6px;
 					transition: 0.3s;
 				}
@@ -243,6 +274,9 @@
 			//     padding: 10px 7px !important;
 			//     font-size: 10px;
 			// }
+			@media #{$small-mobile} {
+				margin-top: 5px;
+			}
 			i {
 				transition: transform 0.6s 0.125s cubic-bezier(0.1, 0.75, 0.25, 1);
 			}
@@ -343,7 +377,7 @@
 	align-items: center;
 	justify-content: space-between;
 	position: relative;
-	margin-bottom: 35px;
+	// margin-bottom: 35px;
 	@media #{$sm-layout} {
 		flex-direction: column;
 		align-items: flex-start;
@@ -466,6 +500,9 @@
 .tk {
 	font-size: 12px;
 	margin-left: 2px;
+	@media #{$small-mobile} {
+		font-size: 8px;
+	}
 }
 .single-shopping-card-one.discount-offer {
 	display: flex;
