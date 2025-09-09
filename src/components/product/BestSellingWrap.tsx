@@ -6,7 +6,7 @@ const WeeklyBestSelling = () => {
 	return (
 		<div>
 			<div className="popular-product-col-7-area rts-section-gapBottom container">
-				<div className="container cover-card-main-over-white mt--60 ">
+				<div className="container cover-card-main-over-white mt--30 ">
 					<div className="row">
 						<div className="col-lg-12">
 							<div className="cover-card-main-over-1">
