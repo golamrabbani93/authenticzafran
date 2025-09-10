@@ -25,9 +25,9 @@ function BannerFive() {
 		<div>
 			<>
 				{/* rts banner areaas tart */}
-				<div className="rts-banner-area pt_sm--10">
+				<div className="rts-banner-area ">
 					<div className="container">
-						<div className="row g-5 g-sm-4">
+						<div className="row  g-sm-4">
 							<div className="col-lg-10">
 								<div className="overflow-hidden">
 									<Swiper
