@@ -8,27 +8,15 @@ import {title} from 'process';
 function BannerFive() {
 	const bannerSliders = [
 		{
-			discount: 'Get up to 30% off on your first $150 purchase',
-			title1: 'Amazing oil product',
-			title2: 'offers available!',
 			img: '/assets/images/banner/slider/1.png',
 		},
 		{
-			discount: 'Get up to 50% off on your first $350 purchase',
-			title1: 'Incredible facewash',
-			title2: 'offers available!',
 			img: '/assets/images/banner/slider/2.png',
 		},
 		{
-			discount: 'Get up to 40% off on your first $250 purchase',
-			title1: 'Fabulous serum',
-			title2: 'deals available!',
 			img: '/assets/images/banner/slider/3.png',
 		},
 		{
-			discount: 'Get up to 60% off on your first $450 purchase',
-			title1: 'Stunning cream',
-			title2: 'deals now live!',
 			img: '/assets/images/banner/slider/4.png',
 		},
 	];
@@ -37,7 +25,7 @@ function BannerFive() {
 		<div>
 			<>
 				{/* rts banner areaas tart */}
-				<div className="rts-banner-area rts-section-gap pt_sm--10">
+				<div className="rts-banner-area pt_sm--10">
 					<div className="container">
 						<div className="row g-5 g-sm-4">
 							<div className="col-lg-10">
@@ -57,13 +45,8 @@ function BannerFive() {
 													className="banner-left-five-area-start bg_image"
 													style={{backgroundImage: `url(${slider.img})`}}
 												>
-													<div className="inner-content-banner-five">
-														<span>{slider.discount}</span>
-														<h1 className="title text-white">
-															{slider.title1} <br /> {slider.title2}
-														</h1>
-
-														<a href="#" className="rts-btn btn-primary radious-sm with-icon">
+													<div className="inner-content-banner-five ">
+														<a href="#" className="rts-btn radious-sm with-icon">
 															<div className="btn-text">Shop Now</div>
 															<div className="arrow-icon">
 																<i className="fa-light fa-arrow-right" />
