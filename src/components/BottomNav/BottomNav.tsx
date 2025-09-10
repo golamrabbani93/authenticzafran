@@ -13,7 +13,7 @@ export default function BottomNav() {
 				<i className={`fas fa-list ${styles.icon}`}></i>
 				<span className={styles.label}>Categories</span>
 			</a>
-			<a href="#" className={styles.navItem}>
+			<a href="/cart" className={styles.navItem}>
 				<i className={`fas fa-shopping-cart ${styles.icon}`}></i>
 				<span className={styles.label}>Cart</span>
 			</a>
