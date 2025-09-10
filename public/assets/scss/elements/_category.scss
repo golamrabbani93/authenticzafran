@@ -89,9 +89,10 @@
 	.title-area-between {
 		// padding: 0 30px;
 		.title-left {
-			font-size: 18px;
+			font-size: 16px;
 			margin: 0;
 			margin-left: 15px;
+			font-weight: 400;
 		} // padding-bottom: 20px;
 		padding-top: 0;
 		@media #{$small-mobile} {
