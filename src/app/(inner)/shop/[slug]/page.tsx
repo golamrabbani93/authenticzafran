@@ -11,6 +11,7 @@ import {useCart} from '@/components/header/CartContext';
 import {ToastContainer, toast} from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import HeaderFive from '@/components/header/HeaderFive';
+import FooterThree from '@/components/footer/FooterThree';
 
 const CompareElements: React.FC = () => {
 	const {slug} = useParams(); // Get the slug from URL parameters
@@ -123,7 +124,7 @@ const CompareElements: React.FC = () => {
 												<div className="contents">
 													<div className="product-status">
 														<span className="product-catagory">{blogPost.type}</span>
-														<div className="rating-stars-group">
+														{/* <div className="rating-stars-group">
 															<div className="rating-star">
 																<i className="fas fa-star" />
 															</div>
@@ -134,7 +135,7 @@ const CompareElements: React.FC = () => {
 																<i className="fas fa-star-half-alt" />
 															</div>
 															<span>{blogPost.reviews.length} Reviews</span>
-														</div>
+														</div> */}
 													</div>
 													<h2 className="product-title">{blogPost.name}</h2>
 													<p className="mt--20 mb--20">{blogPost.description}</p>
@@ -142,52 +143,20 @@ const CompareElements: React.FC = () => {
 														className="product-price mb--15 d-block"
 														style={{color: '#DC2626', fontWeight: 600}}
 													>
-														TK
 														{blogPost.discountPrice > 0
 															? blogPost.discountPrice
 															: blogPost.originalPrice}
+														<span className="tk">tk</span>
+
 														{blogPost.discountPrice > 0 && (
-															<span className="old-price ml--15">${blogPost.originalPrice}</span>
+															<>
+																<span className="old-price ml--15">{blogPost.originalPrice}</span>
+																<span className="tk" style={{color: '#cfcfcf'}}>
+																	tk
+																</span>
+															</>
 														)}
 													</span>
-
-													<div className="product-bottom-action justify-content-center align-content-center">
-														<div className="d-flex w-auto me-3  rounded quantity p-1 mb-3">
-															<button
-																className="button minus p-0"
-																onClick={() => setQuantity((prev) => Math.max(prev - 1, 1))}
-															>
-																<i className="fa-regular fa-minus" />
-															</button>
-															<input
-																type="text"
-																className="input"
-																value={quantity}
-																onChange={(e) => setQuantity(parseInt(e.target.value) || 1)}
-															/>
-															<button
-																className="button plus p-0"
-																onClick={() => setQuantity((prev) => prev + 1)}
-															>
-																<i className="fa-regular fa-plus" />
-															</button>
-														</div>
-														<button
-															className="rts-btn btn-primary radious-sm with-icon border-0"
-															onClick={(e) => {
-																e.preventDefault();
-																handleAdd();
-															}}
-														>
-															<div className="btn-text">Add to Cart</div>
-															<div className="arrow-icon">
-																<i className="fa-regular fa-cart-shopping" />
-															</div>
-															<div className="arrow-icon">
-																<i className="fa-regular fa-cart-shopping" />
-															</div>
-														</button>
-													</div>
 
 													<div className="product-uniques">
 														<span className="sku product-unipue mb--10">
@@ -206,13 +175,51 @@ const CompareElements: React.FC = () => {
 															<strong>Type:</strong> {blogPost.type}
 														</span>
 													</div>
-
-													<div className="share-option-shop-details">
-														<div className="single-share-option">
-															<div className="icon">
-																<i className="fa-regular fa-heart" />
+													<div className="d-flex w-100 flex-wrap align-items-center gap-3 mb--20">
+														<div className="product-bottom-action justify-content-start align-items-start m-0 d-block">
+															<div className="d-flex w-auto  rounded quantity p-1 mb-3">
+																<button
+																	className="button minus p-0"
+																	style={{width: '30px'}}
+																	onClick={() => setQuantity((prev) => Math.max(prev - 1, 1))}
+																>
+																	<i className="fa-regular fa-minus" />
+																</button>
+																<input
+																	type="text"
+																	className="input"
+																	style={{width: '40px'}}
+																	value={quantity}
+																	onChange={(e) => setQuantity(parseInt(e.target.value) || 1)}
+																/>
+																<button
+																	className="button plus p-0"
+																	style={{width: '30px'}}
+																	onClick={() => setQuantity((prev) => prev + 1)}
+																>
+																	<i className="fa-regular fa-plus" />
+																</button>
 															</div>
-															<span>Add To Wishlist</span>
+															<button
+																className="rts-btn btn-primary radious-sm with-icon border-0 align-items-start m-0"
+																onClick={(e) => {
+																	e.preventDefault();
+																	handleAdd();
+																}}
+															>
+																<div className="btn-text">Add to Cart</div>
+																<div className="arrow-icon">
+																	<i className="fa-regular fa-cart-shopping" />
+																</div>
+															</button>
+														</div>
+														<div className="share-option-shop-details m-0">
+															<div className="single-share-option">
+																<div className="icon">
+																	<i className="fa-regular fa-heart" />
+																</div>
+																<span>Add To Wishlist</span>
+															</div>
 														</div>
 													</div>
 												</div>
@@ -220,8 +227,8 @@ const CompareElements: React.FC = () => {
 										</div>
 									</div>
 								</div>
-								<div className="product-discription-tab-shop mt--50">
-									<ul className="nav nav-tabs" id="myTab" role="tablist">
+								{/* <div className="product-discription-tab-shop mt--50"> */}
+								{/* <ul className="nav nav-tabs" id="myTab" role="tablist">
 										<li className="nav-item" role="presentation">
 											<button
 												onClick={() => setActiveTab('tab1')}
@@ -230,14 +237,7 @@ const CompareElements: React.FC = () => {
 												Product Details
 											</button>
 										</li>
-										{/* <li className="nav-item" role="presentation">
-											<button
-												onClick={() => setActiveTab('tab2')}
-												className={`nav-link ${activeTab === 'tab2' ? 'active' : ''}`}
-											>
-												Additional Information
-											</button>
-										</li> */}
+
 										<li className="nav-item" role="presentation">
 											<button
 												onClick={() => setActiveTab('tab3')}
@@ -246,9 +246,9 @@ const CompareElements: React.FC = () => {
 												Customer Reviews (01)
 											</button>
 										</li>
-									</ul>
-									<div className="tab-content" id="myTabContent">
-										{activeTab === 'tab1' && (
+									</ul> */}
+								<div className="tab-content" id="myTabContent">
+									{/* {activeTab === 'tab1' && (
 											<div>
 												<div className="single-tab-content-shop-details">
 													<p className="disc">{blogPost.description}</p>
@@ -259,16 +259,12 @@ const CompareElements: React.FC = () => {
 																<b className="font-medium">{feature.key}:</b> {feature.value}
 															</li>
 														))}
-														{/* <li className="text-gray-700">
-															<b className="font-medium">Ingredients:</b> Papaya Extract, Glycerin,
-															Vitamin C
-														</li> */}
 													</ul>
 												</div>
 											</div>
-										)}
+										)} */}
 
-										{activeTab === 'tab3' && (
+									{/* {activeTab === 'tab3' && (
 											<div>
 												<div className="single-tab-content-shop-details">
 													<div className="product-details-review-product-style">
@@ -437,8 +433,8 @@ const CompareElements: React.FC = () => {
 													</div>
 												</div>
 											</div>
-										)}
-									</div>
+										)} */}
+									{/* </div> */}
 								</div>
 							</div>
 
@@ -484,7 +480,7 @@ const CompareElements: React.FC = () => {
 
 			<RelatedProduct type={blogPost.type} />
 			<ShortService />
-			<FooterOne />
+			<FooterThree />
 			<ToastContainer />
 		</div>
 	);
