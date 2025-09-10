@@ -44,8 +44,8 @@ export default function Home() {
 											<input type="text" id="name" />
 										</div>
 										<div className="input-wrapper">
-											<label htmlFor="email">Email*</label>
-											<input type="email" id="email" />
+											<label htmlFor="phone">Phone*</label>
+											<input type="phone" id="phone" />
 										</div>
 										<div className="input-wrapper">
 											<label htmlFor="password">Password*</label>
