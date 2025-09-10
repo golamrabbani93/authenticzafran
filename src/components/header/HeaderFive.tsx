@@ -12,6 +12,60 @@ import Link from 'next/link';
 
 function HeaderFive() {
 	const {compareItems} = useCompare();
+	// Countdown setup
+	useEffect(() => {
+		const countDownElements = document.querySelectorAll<HTMLElement>('.countDown');
+		const endDates: Date[] = [];
+
+		countDownElements.forEach((el) => {
+			const match = el.innerText.match(
+				/([0-9]{1,2})\/([0-9]{1,2})\/([0-9]{4}) ([0-9]{2}):([0-9]{2}):([0-9]{2})/,
+			);
+			if (!match) return;
+
+			const end = new Date(+match[3], +match[1] - 1, +match[2], +match[4], +match[5], +match[6]);
+			if (end > new Date()) {
+				endDates.push(end);
+				const next = calcTime(end.getTime() - new Date().getTime());
+				el.innerHTML = renderDisplay(next);
+			} else {
+				el.innerHTML = `<p class="end">Sorry, your session has expired.</p>`;
+			}
+		});
+
+		const interval = setInterval(() => {
+			countDownElements.forEach((el, i) => {
+				const end = endDates[i];
+				if (!end) return;
+				const now = new Date();
+				const diff = end.getTime() - now.getTime();
+
+				if (diff <= 0) {
+					el.innerHTML = `<p class="end">Sorry, your session has expired.</p>`;
+				} else {
+					const next = calcTime(diff);
+					el.innerHTML = renderDisplay(next);
+				}
+			});
+		}, 1000);
+
+		return () => clearInterval(interval);
+	}, []);
+
+	const calcTime = (milliseconds: number) => {
+		const secondsTotal = Math.floor(milliseconds / 1000);
+		const days = Math.floor(secondsTotal / 86400);
+		const hours = Math.floor((secondsTotal % 86400) / 3600);
+		const minutes = Math.floor((secondsTotal % 3600) / 60);
+		const seconds = secondsTotal % 60;
+		return [days, hours, minutes, seconds].map((v) => v.toString().padStart(2, '0'));
+	};
+
+	const renderDisplay = (timeArr: string[]) => {
+		return timeArr
+			.map((item) => `<div class='container'><div class='a'><div>${item}</div></div></div>`)
+			.join('');
+	};
 	// header sticky
 	const [isSticky, setIsSticky] = useState(false);
 	useEffect(() => {
@@ -122,19 +176,40 @@ function HeaderFive() {
 			<>
 				{/* rts header area start */}
 				<div className="rts-header-one-area-one">
-					<div className="header-top-area ">
+					{/* <div className="header-top-area ">
 						<div className="container">
 							<div className="row">
 								<div className="col-lg-12">
 									<div className="bwtween-area-header-top header-top-style-four">
 										<div className="hader-top-menu text-center">
-											<Link href="#">FEEDBACK</Link>
-											<Link href="#">SAVE MORE ON APP</Link>
-											<Link href="#">SELL ON ZAFRA</Link>
-											<Link href="#">CUSTOMER CARE</Link>
-											<Link href="#">TRACK MY ORDER</Link>
 											<Link href="/login">LOGIN</Link>
 											<Link href="/register">SIGNUP</Link>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div> */}
+					<div className="header-top-area">
+						<div className="container">
+							<div className="row">
+								<div className="col-lg-12">
+									<div className="bwtween-area-header-top">
+										<div className="discount-area">
+											<p className="disc">
+												Place your first order today and see what’s waiting for your next 3 orders!
+											</p>
+											{/* <div className="countdown">
+												<div className="countDown">10/05/2025 10:20:00</div>
+											</div> */}
+										</div>
+										<div className="contact-number-area">
+											<p>
+												<Link className="me-3" href="/login">
+													LOGIN
+												</Link>
+												<Link href="/register">SIGNUP</Link>
+											</p>
 										</div>
 									</div>
 								</div>
@@ -189,7 +264,7 @@ function HeaderFive() {
 																		</div>
 																	</button>
 
-																	{/* Autocomplete dropdown */}
+																	{/* Autocomplete dropdown
 																	{showSuggestions && suggestions.length > 0 && (
 																		<ul
 																			className="autocomplete-suggestions"
@@ -221,7 +296,7 @@ function HeaderFive() {
 																				</li>
 																			))}
 																		</ul>
-																	)}
+																	)} */}
 																</form>
 															</div>
 															<div className="accont-wishlist-cart-area-header">
