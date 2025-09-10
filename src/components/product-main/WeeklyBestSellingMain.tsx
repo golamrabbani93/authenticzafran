@@ -178,13 +178,7 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 			</div>
 
 			{/* <CompareModal show={activeModal === 'one'} handleClose={handleClose} /> */}
-			{/* <ProductDetails
-				show={activeModal === 'two'}
-				handleClose={handleClose}
-				productImage={`${ProductImage}`}
-				productTitle={ProductTitle ?? 'Default Product Title'}
-				productPrice={Price ?? '0'}
-			/> */}
+			<ProductDetails show={activeModal === 'two'} handleClose={handleClose} product={product} />
 		</>
 	);
 };
