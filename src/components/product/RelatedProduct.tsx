@@ -11,8 +11,8 @@ function FeatureProduct({type}: {type?: string | undefined}) {
 	useEffect(() => {
 		let filtered = type ? products.filter((product) => product.type === type) : [...products];
 		let result = [...filtered];
-		// Add random products until we have at least 6
-		while (result.length < 6 && products.length > 0) {
+		// Add random products until we have at least 8
+		while (result.length < 8 && products.length > 0) {
 			const randomProduct = products[Math.floor(Math.random() * products.length)];
 			if (!result.includes(randomProduct)) {
 				result.push(randomProduct);
@@ -54,17 +54,17 @@ function FeatureProduct({type}: {type?: string | undefined}) {
 									navigation={{nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev'}}
 									className="mySwiper-category-1"
 									breakpoints={{
-										0: {slidesPerView: 1, spaceBetween: 30},
-										320: {slidesPerView: 1, spaceBetween: 30},
+										0: {slidesPerView: 2, spaceBetween: 30},
+										320: {slidesPerView: 2, spaceBetween: 30},
 										480: {slidesPerView: 2, spaceBetween: 30},
 										640: {slidesPerView: 3, spaceBetween: 30},
 										840: {slidesPerView: 4, spaceBetween: 30},
-										// 1140: {slidesPerView: 6, spaceBetween: 30},
+										1140: {slidesPerView: 6, spaceBetween: 10},
 									}}
 								>
 									{displayProducts.map((post) => (
 										<SwiperSlide key={post.id}>
-											<div className="single-shopping-card-one">
+											<div className="single-shopping-card-one overflow-hidden">
 												<WeeklyBestSellingMain product={post} />
 											</div>
 										</SwiperSlide>
