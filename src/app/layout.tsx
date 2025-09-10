@@ -12,6 +12,7 @@ import {CompareProvider} from '../components/header/CompareContext';
 import 'react-toastify/dist/ReactToastify.css';
 import {ToastContainer} from 'react-toastify';
 import {ThemeProvider} from '@/components/header/ThemeContext';
+import BottomNav from '@/components/BottomNav/BottomNav';
 
 const geistSans = Geist({
 	variable: '--font-geist-sans',
@@ -52,6 +53,7 @@ export default function RootLayout({
 						<WishlistProvider>
 							<CartProvider>
 								{children}
+								<BottomNav />
 								<ToastContainer position="top-right" autoClose={3000} />
 							</CartProvider>
 						</WishlistProvider>
