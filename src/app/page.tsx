@@ -13,7 +13,8 @@ import BackToTop from '@/components/common/BackToTop';
 import FeatureCard from '@/components/FeatureCard/FeatureCard';
 import BestPickForYou from '@/components/product/BestPickForYou';
 import BestVideos from '@/components/product/BestVideos';
-import BottomNav from '@/components/BottomNav/BottomNav';
+import HomePageAd from '@/components/banner/HomePageAd';
+// import BottomNav from '@/components/BottomNav/BottomNav';
 export default function Home() {
 	return (
 		<ThemeProvider>
@@ -25,6 +26,7 @@ export default function Home() {
 						<HeaderFive />
 						<BannerFive />
 						<FeatureCard />
+						<HomePageAd />
 						<BestPickForYou />
 						<BestVideos />
 						{/* <FeatureCategory /> */}
@@ -38,7 +40,7 @@ export default function Home() {
 						<ShortService />
 						<FooterThree />
 						<BackToTop />
-						<BottomNav />
+						{/* <BottomNav /> */}
 					</div>
 				</CartProvider>
 			</WishlistProvider>
