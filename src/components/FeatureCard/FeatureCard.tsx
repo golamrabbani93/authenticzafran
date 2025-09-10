@@ -3,7 +3,7 @@ import SingleCard from './SingleCard';
 const FeatureCard = () => {
 	const features = [
 		{
-			imgSrc: '/assets/images/feature-card/shooe.jpg', // LazMall logo or similar
+			imgSrc: '/assets/images/feature-card/brand.png', // LazMall logo or similar
 			title: 'Zafran Brands',
 			description: '100% Authentic Brands',
 		},
@@ -14,8 +14,8 @@ const FeatureCard = () => {
 		},
 		{
 			imgSrc: '/assets/images/feature-card/topup.jpg', // top-up icon
-			title: 'Top Up',
-			description: 'Top Up, Bill, Coupon & eStore',
+			title: 'Convenient Payment',
+			description: 'Pay Bills, Grab Coupons & Shop Online',
 		},
 	];
 
