@@ -100,6 +100,10 @@
 			&.active {
 				opacity: 1;
 			}
+			img {
+				height: 70px;
+				object-fit: contain;
+			}
 		}
 	}
 
@@ -1615,7 +1619,7 @@
 .product-details-popup {
 	pointer-events: none;
 	margin: 0 auto;
-	height: 520px;
+	height: 400px;
 	border-radius: 7px;
 	background: #fff;
 	padding: 30px !important;
@@ -1625,10 +1629,10 @@
 	.product-thumb-area {
 		margin-right: 40px !important;
 		cursor: url(../images/banner/shape/zoom.png), auto;
-	}
-
-	.product-thumb {
-		width: 303px;
+		img {
+			height: 200px;
+			object-fit: contain;
+		}
 	}
 
 	.product-details-close-btn {
