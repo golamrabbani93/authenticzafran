@@ -75,7 +75,7 @@ const CompareElements: React.FC = () => {
 								<a href="/">Home</a>
 								<i className="fa-regular fa-chevron-right" />
 								<a className="current" href="#">
-									Vendor Details
+									Product Details
 								</a>
 							</div>
 						</div>
@@ -447,7 +447,7 @@ const CompareElements: React.FC = () => {
 												<img src="/assets/images/shop/01.svg" alt="icon" />
 											</div>
 											<div className="details">
-												<p>Get 5% instant discount for the 1st Flipkart Order using Ekomart UPI</p>
+												<p>Use Nagad to pay and enjoy 5% off on your first order.</p>
 											</div>
 										</div>
 										<div className="single-offer-area">
@@ -455,7 +455,7 @@ const CompareElements: React.FC = () => {
 												<img src="/assets/images/shop/02.svg" alt="icon" />
 											</div>
 											<div className="details">
-												<p>Flat $250 off on Citi Credit Card EMI Transactions over $30</p>
+												<p>Rocket users save 5% on their first order — place it now!</p>
 											</div>
 										</div>
 										<div className="single-offer-area">
@@ -463,7 +463,7 @@ const CompareElements: React.FC = () => {
 												<img src="/assets/images/shop/03.svg" alt="icon" />
 											</div>
 											<div className="details">
-												<p>Free Worldwide Shipping on all orders over $100</p>
+												<p>Make your first order using Upay and enjoy 5% off instantly.</p>
 											</div>
 										</div>
 									</div>
