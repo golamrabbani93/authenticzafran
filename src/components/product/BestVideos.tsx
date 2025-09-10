@@ -12,7 +12,7 @@ const BestVideos = () => {
 								<div className="row">
 									<div className="col-lg-12">
 										<div className="title-area-between">
-											<h2 className="title-left m-0 mb-2">Best Videos For Our Customers</h2>
+											<h2 className="title-left m-0 mb-2">Zafran Video Gallery</h2>
 										</div>
 									</div>
 								</div>
