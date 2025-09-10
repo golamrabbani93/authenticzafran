@@ -14386,7 +14386,7 @@ li.with-megamenu:hover .rts-megamenu {
   height: 46px;
   width: 46px;
   cursor: pointer;
-  display: block;
+  display: none;
   border-radius: 50px;
   z-index: 10000;
   opacity: 1;
@@ -14394,6 +14394,11 @@ li.with-megamenu:hover .rts-megamenu {
   transform: translateY(15px);
   -webkit-transition: all 200ms linear;
   transition: all 200ms linear;
+}
+@media only screen and (min-width: 991px) {
+  .progress-wrap {
+    display: block !important;
+  }
 }
 
 .progress-wrap.active-progress {
