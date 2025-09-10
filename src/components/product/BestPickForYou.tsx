@@ -5,7 +5,6 @@ import {SetStateAction, useEffect, useState} from 'react';
 
 const BestPickForYou = () => {
 	const [displayProducts, setDisplayProducts] = useState<any[]>([]);
-	console.log('🚀🚀 ~ BestPickForYou ~ displayProducts:', displayProducts);
 
 	useEffect(() => {
 		//get 6 random products
@@ -28,7 +27,7 @@ const BestPickForYou = () => {
 								<div className="row">
 									<div className="col-lg-12">
 										<div className="title-area-between">
-											<h2 className="title-left">Best Pick For You</h2>
+											<h2 className="title-left m-0">Zafran Flash Sale</h2>
 										</div>
 									</div>
 								</div>
