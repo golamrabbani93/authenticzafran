@@ -88,3 +88,7 @@ a {
 .searchForm .button:hover {
 	opacity: 0.9;
 }
+
+.btn-primary {
+	border: 0;
+}

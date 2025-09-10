@@ -14797,28 +14797,54 @@ li.with-megamenu:hover .rts-megamenu {
   display: flex;
   align-items: center;
   border-radius: 4px;
+  width: 100%;
+}
+@media only screen and (max-width: 479px) {
+  .banner-left-five-area-start {
+    height: 106px;
+    background-size: contain;
+  }
 }
 @media only screen and (max-width: 575px) {
   .banner-left-five-area-start {
-    height: 450px;
+    height: 160px;
+    background-size: contain;
+  }
+}
+@media only screen and (min-width: 768px) and (max-width: 991px) {
+  .banner-left-five-area-start {
+    height: 285px;
+    background-size: contain;
   }
 }
 .banner-left-five-area-start .inner-content-banner-five {
   margin-left: 70px;
+  margin-top: 226px;
+  background: black;
 }
 @media only screen and (min-width: 768px) and (max-width: 991px) {
   .banner-left-five-area-start .inner-content-banner-five {
+    margin-top: 75px;
     margin-left: 30px;
   }
 }
 @media only screen and (max-width: 767px) {
   .banner-left-five-area-start .inner-content-banner-five {
-    margin-left: 30px;
+    margin-top: 60px;
+    margin-left: 10px;
   }
 }
 @media only screen and (max-width: 575px) {
   .banner-left-five-area-start .inner-content-banner-five {
-    margin-left: 30px;
+    margin-top: 60px;
+    margin-left: 10px;
+  }
+}
+@media only screen and (max-width: 479px) {
+  .banner-left-five-area-start .inner-content-banner-five a {
+    width: 100px;
+    font-size: 12px;
+    padding: 3px 10px;
   }
 }
 .banner-left-five-area-start .inner-content-banner-five span {
@@ -14855,6 +14881,12 @@ li.with-megamenu:hover .rts-megamenu {
   height: 344px;
   border-radius: 4px;
   position: relative;
+}
+@media (min-width: 0px) and (max-width: 991px) {
+  .banner-five-right-content {
+    display: none;
+    height: 0px;
+  }
 }
 .banner-five-right-content .content-area {
   position: absolute;

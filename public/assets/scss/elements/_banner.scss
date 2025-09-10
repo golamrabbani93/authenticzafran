@@ -273,19 +273,57 @@
 	display: flex;
 	align-items: center;
 	border-radius: 4px;
+	width: 100%;
+	@media #{$small-mobile} {
+		height: 106px;
+		background-size: contain;
+	}
 	@media #{$large-mobile} {
-		height: 450px;
+		height: 160px;
+		background-size: contain;
+	}
+	// @media #{$sm-layout} {
+	// 	height: 250px;
+	// 	background-size: contain;
+	// }
+	@media #{$md-layout} {
+		height: 285px;
+		background-size: contain;
 	}
 	.inner-content-banner-five {
 		margin-left: 70px;
+		margin-top: 226px;
+		background: black;
 		@media #{$md-layout} {
+			margin-top: 75px;
 			margin-left: 30px;
 		}
 		@media #{$sm-layout} {
-			margin-left: 30px;
+			margin-top: 60px;
+			margin-left: 10px;
 		}
 		@media #{$large-mobile} {
-			margin-left: 30px;
+			margin-top: 60px;
+			margin-left: 10px;
+		}
+		a {
+			@media #{$small-mobile} {
+				width: 100px;
+				font-size: 12px;
+				padding: 3px 10px;
+			}
+			// @media #{$large-mobile} {
+			// 	height: 160px;
+			// 	background-size: contain;
+			// }
+			// // @media #{$sm-layout} {
+			// // 	height: 250px;
+			// // 	background-size: contain;
+			// // }
+			// @media #{$md-layout} {
+			// 	height: 285px;
+			// 	background-size: contain;
+			// }
 		}
 		span {
 			color: var(--color-primary);
@@ -318,6 +356,10 @@
 	height: 344px;
 	border-radius: 4px;
 	position: relative;
+	@media (min-width: 0px) and (max-width: 991px) {
+		display: none;
+		height: 0px;
+	}
 	.content-area {
 		position: absolute;
 		left: 40px;
