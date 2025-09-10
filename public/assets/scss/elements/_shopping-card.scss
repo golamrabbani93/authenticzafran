@@ -26,6 +26,9 @@
 			padding: 10px 29px;
 			transform-origin: bottom;
 			transition: 0.4s cubic-bezier(0.375, 1.185, 0.92, 0.975);
+			@media screen and (max-width: 1201px) {
+				display: none;
+			}
 			.single-action {
 				height: 28px;
 				width: 28px;
@@ -56,7 +59,6 @@
 		overflow: hidden;
 		display: block;
 		position: relative;
-
 		@media #{$sm-layout} {
 			width: 100%;
 			height: auto;
@@ -207,6 +209,7 @@
 		}
 	}
 	.cart-counter-action {
+		margin-top: 4px;
 		display: flex;
 		align-items: center;
 		// justify-content: ;
