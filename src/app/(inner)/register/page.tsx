@@ -8,9 +8,24 @@ import ZInput from '@/components/form/ZInput';
 import {FieldValues} from 'react-hook-form';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {registerSchema} from '@/schemas/register.schema';
+import {catchAsync} from '@/utils/catchAsync';
+import {useUserRegisterMutation} from '@/redux/features/auth/authApi';
+import hashPassword from '@/utils/hashPassword';
+import {toast} from 'react-toastify';
+import {useRouter} from 'next/navigation';
 export default function Home() {
-	const handleSubmit = (data: FieldValues) => {
-		console.log(data);
+	const [registerUser, {isLoading}] = useUserRegisterMutation();
+	const router = useRouter();
+	const handleSubmit = async (data: FieldValues) => {
+		catchAsync(async () => {
+			const hashedPassword = await hashPassword(data.password);
+			const result = await registerUser({...data, password_hash: hashedPassword});
+			if (result?.data?.id) {
+				router.push('/login');
+			} else {
+				toast.error('Registration Failed');
+			}
+		});
 	};
 
 	return (
@@ -54,7 +69,7 @@ export default function Home() {
 											</div>
 
 											<button type="submit" className="rts-btn btn-primary">
-												Register Account
+												{isLoading ? 'Registering...' : 'Register Account'}
 											</button>
 										</ZForm>
 										<div className="another-way-to-registration">

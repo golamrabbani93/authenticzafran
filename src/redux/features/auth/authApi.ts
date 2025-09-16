@@ -13,7 +13,7 @@ const authManagementApi = baseApi.injectEndpoints({
 			},
 			invalidatesTags: ['auth', 'user'],
 			transformResponse: (response) => {
-				if (response?.user_id) {
+				if (response) {
 					toast.success('Registration Successful');
 					return response;
 				}
