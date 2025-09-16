@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import SingleCard from './SingleCard';
 
 const FeatureCard = () => {
@@ -9,13 +10,13 @@ const FeatureCard = () => {
 		},
 		{
 			imgSrc: '/assets/images/feature-card/free.jpg', // truck / free shipping icon
-			title: 'Free Shipping',
-			description: 'Free & Fast Delivery',
+			title: 'Fast Shipping',
+			description: 'Fast & Reliable Delivery',
 		},
 		{
-			imgSrc: '/assets/images/feature-card/topup.jpg', // top-up icon
-			title: 'Convenient Payment',
-			description: 'Pay Bills, Grab Coupons & Shop Online',
+			imgSrc: '/assets/images/feature-card/whatsapp.png', // top-up icon
+			title: 'Order via WhatsApp',
+			description: 'Shop smarter & get instant support on WhatsApp',
 		},
 	];
 
@@ -23,12 +24,29 @@ const FeatureCard = () => {
 		<div className="container my-4 d-none d-lg-block">
 			<div className="row">
 				{features.map((feature, index) => (
-					<SingleCard
-						key={index}
-						imgSrc={feature.imgSrc}
-						title={feature.title}
-						description={feature.description}
-					/>
+					<div key={index} className="col-lg-4 mb-3">
+						{feature.title === 'Order via WhatsApp' ? (
+							<Link
+								className="d-flex"
+								href="https://api.whatsapp.com/send?phone=8801905050505&app_absent=0"
+								target="_blank"
+							>
+								<SingleCard
+									key={index}
+									imgSrc={feature.imgSrc}
+									title={feature.title}
+									description={feature.description}
+								/>
+							</Link>
+						) : (
+							<SingleCard
+								key={index}
+								imgSrc={feature.imgSrc}
+								title={feature.title}
+								description={feature.description}
+							/>
+						)}
+					</div>
 				))}
 			</div>
 		</div>
