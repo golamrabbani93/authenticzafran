@@ -9,12 +9,24 @@ const CartMain = () => {
 	const [discount, setDiscount] = useState(0);
 	const [couponMessage, setCouponMessage] = useState('');
 	const [subtotal, setSubtotal] = useState(0);
-	const [selectedOption, setSelectedOption] = useState(60);
+	const [selectedOption, setSelectedOption] = useState<number | null>(null);
+
+	// ✅ Load from localStorage only on client
+	useEffect(() => {
+		const storedOption = localStorage.getItem('deliveryOption');
+		if (storedOption) {
+			setSelectedOption(Number(storedOption));
+		} else {
+			// default
+			setSelectedOption(60);
+			localStorage.setItem('deliveryOption', '60');
+		}
+	}, []);
 
 	const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-		//set localstorage delivery option
-		localStorage.setItem('deliveryOption', event.target.value);
-		setSelectedOption(Number(event.target.value));
+		const value = Number(event.target.value);
+		setSelectedOption(value);
+		localStorage.setItem('deliveryOption', value.toString());
 	};
 	useEffect(() => {
 		const total = cartItems.reduce((acc, item) => {
@@ -52,7 +64,7 @@ const CartMain = () => {
 		cartItems.forEach((item) => removeFromCart(item.id));
 	};
 
-	const finalTotal = subtotal - subtotal * discount + selectedOption;
+	const finalTotal = subtotal - subtotal * discount + (selectedOption ?? 60);
 
 	return (
 		<div className="rts-cart-area rts-section-gap bg_light-1">
