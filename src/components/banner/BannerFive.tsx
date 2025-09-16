@@ -3,8 +3,6 @@
 import React from 'react';
 import {Swiper, SwiperSlide} from 'swiper/react';
 import {Autoplay} from 'swiper/modules';
-import Link from 'next/link';
-import {title} from 'process';
 function BannerFive() {
 	const bannerSliders = [
 		{
@@ -15,9 +13,6 @@ function BannerFive() {
 		},
 		{
 			img: '/assets/images/banner/slider/3.png',
-		},
-		{
-			img: '/assets/images/banner/slider/4.png',
 		},
 	];
 
