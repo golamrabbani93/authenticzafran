@@ -9,6 +9,7 @@ import Sidebar from './Sidebar';
 import {useCompare} from '@/components/header/CompareContext';
 import {useRouter} from 'next/navigation';
 import Link from 'next/link';
+import products from '@/data/products.json';
 
 function HeaderFive() {
 	const {compareItems} = useCompare();
@@ -102,40 +103,16 @@ function HeaderFive() {
 	// filter search action js start
 	const router = useRouter();
 	const [searchTerm, setSearchTerm] = useState('');
-	const [suggestions, setSuggestions] = useState<string[]>([]);
+	type Product = (typeof products)[number];
+	const [suggestions, setSuggestions] = useState<Product[]>([]);
 	const [showSuggestions, setShowSuggestions] = useState(false);
 	const inputRef = useRef<HTMLInputElement>(null);
-
-	const allSuggestions = [
-		'Profitable business makes your profit Best Solution',
-		'Details Profitable business makes your profit',
-		'One Profitable business makes your profit',
-		'Me Profitable business makes your profit',
-		'Details business makes your profit',
-		'Firebase business makes your profit',
-		'Netlyfy business makes your profit',
-		'Profitable business makes your profit',
-		'Valuable business makes your profit',
-		'System business makes your profit',
-		'Profitables business makes your profit',
-		'Content business makes your profit',
-		'Dalivaring business makes your profit',
-		'Staning business makes your profit',
-		'Best business makes your profit',
-		'cooler business makes your profit',
-		'Best-one Profitable business makes your profit',
-		'Super Fresh Meat',
-		'Original Fresh frut',
-		'Organic Fresh frut',
-		'Lite Fresh frut',
-	];
-
 	useEffect(() => {
 		if (searchTerm.trim().length > 0) {
-			const filtered = allSuggestions.filter((item) =>
-				item.toLowerCase().includes(searchTerm.toLowerCase()),
+			const filtered = products.filter((item) =>
+				item.name.toLowerCase().includes(searchTerm.toLowerCase()),
 			);
-			setSuggestions(filtered.slice(0, 5));
+			setSuggestions(filtered.slice(0, 5).map((item) => item));
 			setShowSuggestions(true);
 		} else {
 			setSuggestions([]);
@@ -143,21 +120,22 @@ function HeaderFive() {
 		}
 	}, [searchTerm]);
 
-	const handleSuggestionClick = (suggestion: string) => {
-		setSearchTerm(suggestion);
+	const handleSuggestionClick = (suggestion: Product) => {
+		// console.log('🚀🚀 ~ handleSuggestionClick ~ suggestion:', suggestion);
+		// setSearchTerm(suggestion.name);
 		setShowSuggestions(false);
-		router.push(`/shop?search=${encodeURIComponent(suggestion)}`);
+		// router.push(`/shop/${suggestion.slug}`);
 	};
 
-	useEffect(() => {
-		const handleClickOutside = (event: MouseEvent) => {
-			if (inputRef.current && !inputRef.current.contains(event.target as Node)) {
-				setShowSuggestions(false);
-			}
-		};
-		document.addEventListener('mousedown', handleClickOutside);
-		return () => document.removeEventListener('mousedown', handleClickOutside);
-	}, []);
+	// useEffect(() => {
+	// 	const handleClickOutside = (event: MouseEvent) => {
+	// 		if (inputRef.current && !inputRef.current.contains(event.target as Node)) {
+	// 			setShowSuggestions(false);
+	// 		}
+	// 	};
+	// 	document.addEventListener('mousedown', handleClickOutside);
+	// 	return () => document.removeEventListener('mousedown', handleClickOutside);
+	// }, []);
 
 	const handleSubmit = (e: React.FormEvent) => {
 		e.preventDefault();
@@ -205,6 +183,19 @@ function HeaderFive() {
 										</div>
 										<div className="contact-number-area">
 											<p>
+												<Link
+													className="me-3"
+													href="https://api.whatsapp.com/send?phone=8801905050505&app_absent=0"
+													target="_blank"
+												>
+													WHATSAPP
+												</Link>
+												<Link className="me-3" href="/contact">
+													SUPPORT
+												</Link>
+												<Link className="me-3" href="#">
+													BLOGS
+												</Link>
 												<Link className="me-3" href="/login">
 													LOGIN
 												</Link>
@@ -238,11 +229,7 @@ function HeaderFive() {
 																/>
 															</a>
 															<div className="category-search-wrapper style-five">
-																<form
-																	onSubmit={handleSubmit}
-																	className="search-header"
-																	autoComplete="off"
-																>
+																<form className="search-header" autoComplete="off">
 																	<input
 																		ref={inputRef}
 																		type="text"
@@ -263,8 +250,7 @@ function HeaderFive() {
 																			<i className="fa-light fa-magnifying-glass" />
 																		</div>
 																	</button>
-
-																	{/* Autocomplete dropdown
+																	{/* Autocomplete dropdown */}
 																	{showSuggestions && suggestions.length > 0 && (
 																		<ul
 																			className="autocomplete-suggestions"
@@ -283,20 +269,22 @@ function HeaderFive() {
 																			}}
 																		>
 																			{suggestions.map((suggestion, index) => (
-																				<li
+																				<Link
+																					href={`/shop/${suggestion.slug}`}
 																					key={index}
-																					onClick={() => handleSuggestionClick(suggestion)}
 																					style={{
 																						padding: '8px 12px',
 																						cursor: 'pointer',
+																						display: 'block',
 																					}}
-																					onMouseDown={(e) => e.preventDefault()} // prevent input blur
+																					onClick={() => handleSuggestionClick(suggestion)}
+																					// onMouseDown={(e) => e.preventDefault()} // prevent input blur
 																				>
-																					{suggestion}
-																				</li>
+																					{suggestion.name}
+																				</Link>
 																			))}
 																		</ul>
-																	)} */}
+																	)}
 																</form>
 															</div>
 															<div className="accont-wishlist-cart-area-header">
@@ -338,14 +326,51 @@ function HeaderFive() {
 										<i className="fa-light fa-magnifying-glass" />
 									</span>
 									<input
+										ref={inputRef}
 										type="text"
-										className="input"
 										placeholder="Search in Zafran"
-										name="search-input"
+										required
+										value={searchTerm}
+										onChange={(e) => setSearchTerm(e.target.value)}
+										onFocus={() => searchTerm.length > 0 && setShowSuggestions(true)}
 									/>
 									<button type="submit" className="button">
 										Search
 									</button>
+									{showSuggestions && suggestions.length > 0 && (
+										<ul
+											className="autocomplete-suggestions"
+											style={{
+												position: 'absolute',
+												backgroundColor: '#fff',
+												border: '1px solid #ccc',
+												marginTop: '255px',
+												width: '100%',
+												maxHeight: '200px',
+												overflowY: 'auto',
+												zIndex: 1000,
+												listStyleType: 'none',
+												padding: 0,
+												borderRadius: '4px',
+											}}
+										>
+											{suggestions.map((suggestion, index) => (
+												<Link
+													href={`/shop/${suggestion.slug}`}
+													key={index}
+													style={{
+														padding: '8px 12px',
+														cursor: 'pointer',
+														display: 'block',
+													}}
+													onClick={() => handleSuggestionClick(suggestion)}
+													// onMouseDown={(e) => e.preventDefault()} // prevent input blur
+												>
+													{suggestion.name}
+												</Link>
+											))}
+										</ul>
+									)}
 								</form>
 							</div>
 						</div>
