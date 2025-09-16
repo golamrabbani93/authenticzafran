@@ -13,6 +13,9 @@ import 'react-toastify/dist/ReactToastify.css';
 import {ToastContainer} from 'react-toastify';
 import {ThemeProvider} from '@/components/header/ThemeContext';
 import BottomNav from '@/components/BottomNav/BottomNav';
+import {Provider} from 'react-redux';
+import {store} from '@/redux/store';
+import Providers from '@/redux/Providers';
 
 const geistSans = Geist({
 	variable: '--font-geist-sans',
@@ -48,17 +51,19 @@ export default function RootLayout({
 				className={`${geistSans.variable} ${geistMono.variable}`}
 				suppressHydrationWarning={true}
 			>
-				<ThemeProvider>
-					<CompareProvider>
-						<WishlistProvider>
-							<CartProvider>
-								{children}
-								<BottomNav />
-								<ToastContainer position="top-right" autoClose={3000} />
-							</CartProvider>
-						</WishlistProvider>
-					</CompareProvider>
-				</ThemeProvider>
+				<Providers>
+					<ThemeProvider>
+						<CompareProvider>
+							<WishlistProvider>
+								<CartProvider>
+									{children}
+									<BottomNav />
+									<ToastContainer position="top-right" autoClose={3000} />
+								</CartProvider>
+							</WishlistProvider>
+						</CompareProvider>
+					</ThemeProvider>
+				</Providers>
 			</body>
 		</html>
 	);
