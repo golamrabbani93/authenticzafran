@@ -10,7 +10,6 @@ const CartMain = () => {
 	const [couponMessage, setCouponMessage] = useState('');
 	const [subtotal, setSubtotal] = useState(0);
 	const [selectedOption, setSelectedOption] = useState(60);
-	console.log('🚀🚀 ~ CartMain ~ selectedOption:', selectedOption);
 
 	const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
 		setSelectedOption(Number(event.target.value));
@@ -58,26 +57,7 @@ const CartMain = () => {
 			<div className="container">
 				<div className="row g-5">
 					{/* Cart Items */}
-					<div className="col-xl-9 col-12 order-2 order-xl-1">
-						<div className="cart-area-main-wrapper">
-							<div className="cart-top-area-note">
-								<p>
-									Add <span>$59.69</span> to cart and get free shipping
-								</p>
-								<div className="bottom-content-deals mt--10">
-									<div className="single-progress-area-incard">
-										<div className="progress">
-											<div
-												className="progress-bar wow fadeInLeft"
-												role="progressbar"
-												style={{width: '80%'}}
-											/>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-
+					<div className="col-xl-9 col-12 order-2 order-1">
 						<div className="rts-cart-list-area">
 							<div className="single-cart-area-list head">
 								<div className="product-main">
@@ -170,7 +150,7 @@ const CartMain = () => {
 					</div>
 
 					{/* Summary Area */}
-					<div className="col-xl-3 col-12 order-1 order-xl-2">
+					<div className="col-xl-3 col-12 order-1 order-2">
 						<div className="cart-total-area-start-right">
 							<h5 className="title">Cart Totals</h5>
 							<div className="subtotal">
