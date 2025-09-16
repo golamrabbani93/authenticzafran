@@ -1,0 +1,41 @@
+'use client';
+
+import React from 'react';
+import {useFormContext} from 'react-hook-form';
+
+interface ZInputProps {
+	type: string;
+	label: string;
+	name: string;
+	isReadOnly?: boolean;
+	disabled?: boolean;
+}
+export default function ZInput({
+	type,
+	label,
+	name,
+	isReadOnly = false,
+	disabled = false,
+}: ZInputProps) {
+	const {
+		register,
+		formState: {errors},
+	} = useFormContext();
+
+	return (
+		<div className="mb-4">
+			<input
+				id={name}
+				{...register(name)}
+				type={type}
+				placeholder={label}
+				readOnly={isReadOnly}
+				disabled={disabled}
+				className={``}
+			/>
+			{errors[name]?.message && (
+				<span className="text-red-500 text-sm mt-1">{String(errors[name]?.message)}</span>
+			)}
+		</div>
+	);
+}

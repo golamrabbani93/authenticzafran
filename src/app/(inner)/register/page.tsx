@@ -1,10 +1,18 @@
+'use client';
 import ShortService from '@/components/service/ShortService';
-
 import FooterOne from '@/components/footer/FooterThree';
 import HeaderFive from '@/components/header/HeaderFive';
 import Link from 'next/link';
-
+import ZForm from '@/components/form/ZForm';
+import ZInput from '@/components/form/ZInput';
+import {FieldValues} from 'react-hook-form';
+import {zodResolver} from '@hookform/resolvers/zod';
+import {registerSchema} from '@/schemas/register.schema';
 export default function Home() {
+	const handleSubmit = (data: FieldValues) => {
+		console.log(data);
+	};
+
 	return (
 		<div className="demo-one">
 			<HeaderFive />
@@ -25,20 +33,30 @@ export default function Home() {
 										<img className="mb--10" src="/assets/images/logo/zafran-logo.png" alt="logo" />
 									</div>
 									<h3 className="title">Register Into Your Account</h3>
-									<form action="#" className="registration-form">
-										<div className="input-wrapper">
-											<label htmlFor="name">Username*</label>
-											<input type="text" id="name" />
-										</div>
-										<div className="input-wrapper">
-											<label htmlFor="phone">Phone*</label>
-											<input type="phone" id="phone" />
-										</div>
-										<div className="input-wrapper">
-											<label htmlFor="password">Password*</label>
-											<input type="password" id="password" />
-										</div>
-										<button className="rts-btn btn-primary">Register Account</button>
+									<div className="registration-form">
+										<ZForm onSubmit={handleSubmit} resolver={zodResolver(registerSchema)}>
+											<div className="input-wrapper">
+												<label htmlFor="name">Name*</label>
+												<ZInput type="text" label="Enter Name" name="name" />
+											</div>
+											<div className="input-wrapper">
+												<label htmlFor="name">Email*</label>
+												<ZInput type="text" label="Enter Email" name="email" />
+											</div>
+											<div className="input-wrapper">
+												<label htmlFor="name">Phone*</label>
+												<ZInput type="text" label="Enter Phone" name="phone" />
+											</div>
+
+											<div className="input-wrapper">
+												<label htmlFor="email">Password*</label>
+												<ZInput type="password" label="Enter Password" name="password" />
+											</div>
+
+											<button type="submit" className="rts-btn btn-primary">
+												Register Account
+											</button>
+										</ZForm>
 										<div className="another-way-to-registration">
 											{/* <div className="registradion-top-text">
 												<span>Or Register With</span>
@@ -55,7 +73,7 @@ export default function Home() {
 												Already Have Account? <Link href="/login">Login</Link>
 											</p>
 										</div>
-									</form>
+									</div>
 								</div>
 							</div>
 						</div>

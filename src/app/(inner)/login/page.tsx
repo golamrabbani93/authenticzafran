@@ -1,9 +1,12 @@
+'use client';
+
 import ShortService from '@/components/service/ShortService';
 
-import FooterOne from '@/components/footer/FooterOne';
 import HeaderFive from '@/components/header/HeaderFive';
 import Link from 'next/link';
 import FooterThree from '@/components/footer/FooterThree';
+import ZForm from '@/components/form/ZForm';
+import ZInput from '@/components/form/ZInput';
 
 export default function Home() {
 	return (
@@ -26,16 +29,20 @@ export default function Home() {
 										<img className="mb--10" src="/assets/images/logo/zafran-logo.png" alt="logo" />
 									</div>
 									<h3 className="title">Login Into Your Account</h3>
-									<form action="#" className="registration-form">
-										<div className="input-wrapper">
-											<label htmlFor="phone">Phone*</label>
-											<input type="phone" id="phone" />
-										</div>
-										<div className="input-wrapper">
-											<label htmlFor="password">Password*</label>
-											<input type="password" id="password" />
-										</div>
-										<button className="rts-btn btn-primary">Login Account</button>
+									<div className="registration-form">
+										<ZForm onSubmit={(data) => console.log(data)}>
+											<div className="input-wrapper">
+												<label htmlFor="name">Email*</label>
+												<ZInput type="text" label="Enter Email" name="email" />
+											</div>
+
+											<div className="input-wrapper">
+												<label htmlFor="email">Password*</label>
+												<ZInput type="password" label="Enter Password" name="password" />
+											</div>
+
+											<button className="rts-btn btn-primary">Login Account</button>
+										</ZForm>
 										<div className="another-way-to-registration">
 											{/* <div className="registradion-top-text">
 												<span>Or Register With</span>
@@ -52,7 +59,7 @@ export default function Home() {
 												Don't have Account? <Link href="/register">Registration</Link>
 											</p>
 										</div>
-									</form>
+									</div>
 								</div>
 							</div>
 						</div>
