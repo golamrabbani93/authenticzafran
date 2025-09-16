@@ -6,7 +6,7 @@
     "offer": "",
     "discountPrice": 0,
     "originalPrice": 570,
-    "image": "/assets/images/products/zafran-hair-growth-therapy-oil.png",
+    "image": "/assets/images/product/zafran-hair-growth-therapy-oil.jpg",
     "weight": "200ml",
     "categories": [
       "Hair Care",
@@ -17,7 +17,7 @@
       "therapy",
       "natural"
     ],
-    "type": "Hair Oil",
+    "type": "Hair",
     "productDetails": [
       {
         "key": "ingredients",
@@ -53,7 +53,7 @@
     "offer": "",
     "discountPrice": 0,
     "originalPrice": 335,
-    "image": "/assets/images/products/zafran-hair-mask.png",
+    "image": "/assets/images/product/zafran-hair-mask.jpg",
     "weight": "120ml",
     "categories": [
       "Hair Care",
@@ -64,7 +64,7 @@
       "hydration",
       "natural"
     ],
-    "type": "Hair Mask",
+    "type": "Hair",
     "productDetails": [
       {
         "key": "ingredients",
@@ -95,23 +95,23 @@
   },
   {
     "id": 3,
-    "name": "Zafran- Face Skin Therapy",
-    "slug": "zafran-face-pack-therapy",
+    "name": "Zafran Anti Hair Fall Royal Shampoo",
+    "slug": "zafran-anti-hair-fall-royal-shampoo",
     "offer": "",
     "discountPrice": 0,
     "originalPrice": 478,
-    "image": "/assets/images/products/zafran-face-pack-therapy.png",
+    "image": "/assets/images/product/zafran-anti-hair-fall-royal-shampoo.jpg",
     "weight": "45gm",
     "categories": [
-      "Skin Care",
-      "Face Mask"
+      "Hair Care",
+      "Shampoo"
     ],
     "tags": [
-      "face therapy",
-      "brightening",
+      "hair fall",
+      "nourishing",
       "natural"
     ],
-    "type": "Face Mask",
+    "type": "Hair",
     "productDetails": [
       {
         "key": "ingredients",
@@ -142,12 +142,12 @@
   },
   {
     "id": 4,
-    "name": "Zafran Sun Protection Cream",
-    "slug": "zafran-sun-protection-cream",
+    "name": "Zafran Brightening Sunscreen",
+    "slug": "zafran-brightening-sunscreen",
     "offer": "",
     "discountPrice": 0,
     "originalPrice": 210,
-    "image": "/assets/images/products/zafran-sun-protection-cream.png",
+    "image": "/assets/images/product/zafran-brightening-sunscreen.jpg",
     "weight": "70ml",
     "categories": [
       "Skin Care",
@@ -189,12 +189,12 @@
   },
   {
     "id": 5,
-    "name": "Zafran Whitening Serum for Radiant Skin",
-    "slug": "zafran-whitening-serum",
+    "name": "Zafran Advanced Whitening Serum",
+    "slug": "zafran-advanced-whitening-serum",
     "offer": "",
     "discountPrice": 0,
     "originalPrice": 210,
-    "image": "/assets/images/products/zafran-whitening-serum.png",
+    "image": "/assets/images/product/zafran-advanced-whitening-serum.jpg",
     "weight": "60ml",
     "categories": [
       "Skin Care",
@@ -241,7 +241,7 @@
     "offer": "",
     "discountPrice": 0,
     "originalPrice": 355,
-    "image": "/assets/images/products/zafran-whitening-face-wash.png",
+    "image": "/assets/images/product/zafran-whitening-face-wash.jpg",
     "weight": "50gm",
     "categories": [
       "Skin Care",
@@ -283,12 +283,12 @@
   },
   {
     "id": 7,
-    "name": "Zafran Lightening Poly Balm",
-    "slug": "zafran-lightening-poly-balm",
+    "name": "Zafran Vitamin E & Salicylic Glycerin Soap",
+    "slug": "zafran-vitamin-e-salicylic-glycerin-soap",
     "offer": "",
     "discountPrice": 0,
     "originalPrice": 270,
-    "image": "/assets/images/products/zafran-lightening-poly-balm.png",
+    "image": "/assets/images/product/zafran-vitamin-e-salicylic-glycerin-soap.jpg",
     "weight": "20gm",
     "categories": [
       "Skin Care",
@@ -335,7 +335,7 @@
     "offer": "",
     "discountPrice": 0,
     "originalPrice": 240,
-    "image": "/assets/images/products/zafran-charcoal-kojic-polishing-soap.png",
+    "image": "/assets/images/product/zafran-charcoal-kojic-polishing-soap.jpg",
     "weight": "100gm",
     "categories": [
       "Skin Care",
@@ -377,12 +377,12 @@
   },
   {
     "id": 9,
-    "name": "Zafran Turmeric & Almond Polishing Soap",
-    "slug": "zafran-turmeric-almond-polishing-soap",
+    "name": "Zafran Goat Milk & Almond Glycerin Soap",
+    "slug": "zafran-goat-milk-almond-glycerin-soap",
     "offer": "",
     "discountPrice": 0,
     "originalPrice": 240,
-    "image": "/assets/images/products/zafran-turmeric-almond-polishing-soap.png",
+    "image": "/assets/images/product/zafran-goat-milk-almond-glycerin-soap.jpg",
     "weight": "100gm",
     "categories": [
       "Skin Care",
@@ -424,12 +424,12 @@
   },
   {
     "id": 10,
-    "name": "Zafran Vitamin E & Salicylic Polishing Soap",
-    "slug": "zafran-vitamin-e-salicylic-polishing-soap",
+    "name": "Zafran Neem & Aloe Vera Soap",
+    "slug": "zafran-neem-aloe-vera-soap",
     "offer": "",
     "discountPrice": 0,
     "originalPrice": 240,
-    "image": "/assets/images/products/zafran-vitamin-e-salicylic-polishing-soap.png",
+    "image": "/assets/images/product/zafran-neem-aloe-vera-soap.jpg",
     "weight": "100gm",
     "categories": [
       "Skin Care",
@@ -471,12 +471,12 @@
   },
   {
     "id": 11,
-    "name": "Zafran Sandalwood Polishing Soap",
-    "slug": "zafran-sandalwood-polishing-soap",
+    "name": "Zafran Sandalwood Glycerin Soap",
+    "slug": "zafran-sandalwood-glycerin-soap",
     "offer": "",
     "discountPrice": 0,
     "originalPrice": 240,
-    "image": "/assets/images/products/zafran-sandalwood-polishing-soap.png",
+    "image": "/assets/images/product/zafran-sandalwood-glycerin-soap.jpg",
     "weight": "100gm",
     "categories": [
       "Skin Care",
@@ -518,12 +518,12 @@
   },
   {
     "id": 12,
-    "name": "Zafran Honey Whitening Soap ",
-    "slug": "zafran-papaya-whitening-soap",
+    "name": "Zafran Papaaya Whitening Effect Soap",
+    "slug": "zafran-Papaaya-whitening-effect-soap",
     "offer": "",
     "discountPrice": 0,
     "originalPrice": 570,
-    "image": "/assets/images/products/zafran-papaya-whitening-soap.png",
+    "image": "/assets/images/product/zafran-Papaaya-whitening-effect-soap.jpg",
     "weight": "100gm",
     "categories": [
       "Skin Care",
