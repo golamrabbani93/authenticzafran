@@ -30,9 +30,6 @@
 .heartIcon {
 	font-size: 16px;
 	margin-bottom: 4px;
-	background: var(--color-primary); /* pink-orange like screenshot */
-	-webkit-background-clip: text;
-	-webkit-text-fill-color: transparent; /* makes gradient apply to icon */
 }
 
 .label {
