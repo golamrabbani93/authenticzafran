@@ -12,13 +12,14 @@ import {ToastContainer, toast} from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import HeaderFive from '@/components/header/HeaderFive';
 import FooterThree from '@/components/footer/FooterThree';
+import {useWishlist} from '@/components/header/WishlistContext';
 
 const CompareElements: React.FC = () => {
 	const {slug} = useParams(); // Get the slug from URL parameters
 	const blogPost = Products.find((post) => post.slug === slug);
-	console.log('🚀🚀 ~ CompareElements ~ blogPost:', blogPost);
 	const [quantity, setQuantity] = useState(1);
-
+	const {addToWishlist} = useWishlist();
+	const [wishlisted, setWishlisted] = useState(false);
 	if (!blogPost) {
 		return <div>Post not found Man!</div>;
 	}
@@ -40,6 +41,19 @@ const CompareElements: React.FC = () => {
 		setTimeout(() => setAdded(false), 5000);
 	};
 
+	const handleWishlist = () => {
+		addToWishlist({
+			id: blogPost.id,
+			image: blogPost.image,
+			title: blogPost.name ?? 'Default Product Title',
+			price: blogPost.discountPrice > 0 ? blogPost.discountPrice : blogPost.originalPrice,
+			quantity: quantity,
+		});
+		setWishlisted(true);
+		setQuantity(1);
+		setTimeout(() => setWishlisted(false), 3000);
+	};
+	const wishList = () => toast('Successfully Add To Wishlist !');
 	const [activeTab, setActiveTab] = useState<string>('tab1');
 	type ModalType = 'one' | 'two' | 'three' | null;
 	const [activeModal, setActiveModal] = useState<ModalType>(null);
@@ -67,7 +81,7 @@ const CompareElements: React.FC = () => {
 	return (
 		<div>
 			<HeaderFive />
-			<div className="rts-navigation-area-breadcrumb bg_light-1">
+			{/* <div className="rts-navigation-area-breadcrumb bg_light-1">
 				<div className="container">
 					<div className="row">
 						<div className="col-lg-12">
@@ -81,7 +95,7 @@ const CompareElements: React.FC = () => {
 						</div>
 					</div>
 				</div>
-			</div>
+			</div> */}
 
 			<div className="section-seperator bg_light-1">
 				<div className="container">
@@ -159,9 +173,9 @@ const CompareElements: React.FC = () => {
 													</span>
 
 													<div className="product-uniques">
-														<span className="sku product-unipue mb--10">
+														{/* <span className="sku product-unipue mb--10">
 															<strong>ID:</strong> {blogPost.id}
-														</span>
+														</span> */}
 														<span className="catagorys product-unipue mb--10">
 															<strong>Categories:</strong> {blogPost.categories.join(', ')}
 														</span>
@@ -214,12 +228,18 @@ const CompareElements: React.FC = () => {
 															</button>
 														</div>
 														<div className="share-option-shop-details m-0">
-															<div className="single-share-option">
+															<button
+																className="single-share-option border-0"
+																onClick={() => {
+																	handleWishlist();
+																	wishList();
+																}}
+															>
 																<div className="icon">
 																	<i className="fa-regular fa-heart" />
 																</div>
 																<span>Add To Wishlist</span>
-															</div>
+															</button>
 														</div>
 													</div>
 												</div>
@@ -467,10 +487,10 @@ const CompareElements: React.FC = () => {
 											</div>
 										</div>
 									</div>
-									<div className="our-payment-method">
+									{/* <div className="our-payment-method">
 										<h5 className="title">Guaranteed Safe Checkout</h5>
 										<img src="/assets/images/shop/03.png" alt="" />
-									</div>
+									</div> */}
 								</div>
 							</div>
 						</div>
