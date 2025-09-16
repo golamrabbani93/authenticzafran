@@ -72,6 +72,9 @@ function FooterThree() {
 												<a href="/register">Register</a>
 											</li>
 											<li>
+												<a href="#">Blogs</a>
+											</li>
+											<li>
 												<a href="/contact">Contact Us</a>
 											</li>
 										</ul>
@@ -146,10 +149,7 @@ function FooterThree() {
 									</ul>
 								</div>
 								<div className="payment-access">
-									<span>Payment Accepts:</span>
-									<div className="bg-white">
-										<img src="/assets/images/shop/03.png" alt="" />
-									</div>
+									<span>Copyright © 2025 Zafran</span>
 								</div>
 							</div>
 						</div>
