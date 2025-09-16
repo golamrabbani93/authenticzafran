@@ -57,7 +57,7 @@ export const store = configureStore({
 		}).concat(baseApi.middleware), // Add API middleware
 });
 
-// Create the persistor
-export const persistor = persistStore(store);
-export type RootState = ReturnType<typeof store.getState>;
+// Explicitly type RootState for correct middleware inference
+export type RootState = ReturnType<typeof rootReducer>;
 export type AppDispatch = typeof store.dispatch;
+export const persistor = persistStore(store);

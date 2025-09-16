@@ -37,4 +37,5 @@ const userSlice = createSlice({
 });
 
 export const {setUser, clearUser} = userSlice.actions;
+export const selectUser = (state: {user: typeof initialState}) => state.user;
 export default userSlice.reducer;

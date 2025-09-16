@@ -4,9 +4,9 @@ import {toast} from 'react-toastify';
 const userManagementApi = baseApi.injectEndpoints({
 	endpoints: (builder) => ({
 		getMyProfile: builder.query({
-			query: (email) => {
+			query: (id) => {
 				return {
-					url: `users/${email}/`,
+					url: `users/${id}/`,
 					method: 'GET',
 				};
 			},

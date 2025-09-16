@@ -11,11 +11,9 @@ import {useUserLoginMutation} from '@/redux/features/auth/authApi';
 import {useRouter} from 'next/navigation';
 import {FieldValues} from 'react-hook-form';
 import {catchAsync} from '@/utils/catchAsync';
-import {toast} from 'react-toastify';
-import getToken from '@/services/token/getToken';
-import {JWTPayload} from 'jose';
 import {useAppDispatch} from '@/redux/hooks';
 import {setUser} from '@/redux/features/user/userSlice';
+import {setToken} from '@/services/token/getToken';
 
 export default function Home() {
 	const [loginUser, {isLoading}] = useUserLoginMutation();
@@ -26,7 +24,7 @@ export default function Home() {
 			const result = await loginUser(data);
 
 			if (result?.data) {
-				const token = await getToken(result?.data as unknown as JWTPayload);
+				const token = await setToken(result?.data);
 				dispatch(setUser({...result?.data, token}));
 				router.push('/account');
 			}

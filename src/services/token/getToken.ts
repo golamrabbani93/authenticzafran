@@ -1,21 +1,59 @@
-import {SignJWT, type JWTPayload} from 'jose';
+'use server';
 
-//make token from jwt
+import jwt from 'jsonwebtoken';
+import {cookies} from 'next/headers';
+// import {fetchUserInformation} from '../GenerateAllData';
+import {TUser} from '@/types/user.types';
+import {fetchUserInformation} from './fetchUserInformation';
+import {jwtDecode} from 'jwt-decode';
+const JWT_SECRET = process.env.NEXT_PUBLIC_JWT_SECRET as string; // server-only
 
-const secretKey = new TextEncoder().encode(process.env.NEXT_PUBLIC_JWT_SECRET); // Replace with your actual secret key
+// ✅ Set token in cookies
+export const setToken = async (userData: TUser) => {
+	const payload = {
+		id: userData.id,
+		role: userData.role,
+		email: userData.email,
+	};
 
-const getToken = async (userdata: JWTPayload) => {
-	const token = await new SignJWT({
-		name: userdata.name,
-		email: userdata.email,
-		id: userdata.id,
-		role: userdata.role,
-	})
-		.setProtectedHeader({alg: 'HS256'})
-		.setExpirationTime('1h')
-		.sign(secretKey);
+	const token = jwt.sign(payload, JWT_SECRET, {expiresIn: '30d'});
 
-	return token;
+	const cookieStore = await cookies();
+	cookieStore.set('accessToken', token, {
+		httpOnly: true, // Cannot be accessed by JS
+		secure: process.env.NODE_ENV === 'production',
+		path: '/',
+		sameSite: 'strict',
+		maxAge: 60 * 60 * 24 * 30, // 30 days
+	});
 };
 
-export default getToken;
+// ✅ Get current user from cookies
+export const getCurrentUser = async () => {
+	const cookieStore = await cookies();
+	const accessToken = cookieStore.get('accessToken')?.value;
+	if (!accessToken) return null;
+
+	try {
+		// decode & verify token
+		const decoded = (await jwtDecode(accessToken)) as {id: string; role: string; email: string};
+
+		// Optional: fetch additional user info
+		const userInformation = await fetchUserInformation(decoded.id);
+
+		if (userInformation && userInformation.role === decoded.role) {
+			return userInformation; // return user object
+		}
+
+		return null;
+	} catch (err) {
+		console.log('Invalid or expired token', err);
+		return null;
+	}
+};
+
+// ✅ Remove token from cookies
+export const removeToken = async () => {
+	const cookieStore = await cookies();
+	cookieStore.delete('accessToken');
+};
