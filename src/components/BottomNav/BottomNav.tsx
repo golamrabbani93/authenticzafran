@@ -6,12 +6,12 @@ export default function BottomNav() {
 	return (
 		<nav className={styles.bottomNav}>
 			<a href="/" className={styles.navItem}>
-				<i className={`fas fa-heart ${styles.icon}`} style={{color: 'orangered'}}></i>
+				<i className={`fa fa-home  ${styles.icon}`}></i>
 				<span className={styles.label}>Home</span>
 			</a>
-			<a href="#" className={styles.navItem}>
-				<i className={`fas fa-list ${styles.icon}`}></i>
-				<span className={styles.label}>Categories</span>
+			<a href="/wishlist" className={styles.navItem}>
+				<i className={`fa fa-heart ${styles.icon}`}></i>
+				<span className={styles.label}>Wishlist</span>
 			</a>
 			<a href="/cart" className={styles.navItem}>
 				<i className={`fas fa-shopping-cart ${styles.icon}`}></i>
@@ -20,6 +20,15 @@ export default function BottomNav() {
 			<a href="#" className={styles.navItem}>
 				<i className={`fas fa-user ${styles.icon}`}></i>
 				<span className={styles.label}>Account</span>
+			</a>
+
+			<a
+				target="_blank"
+				href="https://api.whatsapp.com/send?phone=8801905050505&app_absent=0"
+				className={styles.navItem}
+			>
+				<i className={`fa-brands fa-whatsapp ${styles.icon}`} style={{fontSize: '18px'}}></i>
+				<span className={styles.label}>WhatsApp</span>
 			</a>
 		</nav>
 	);
