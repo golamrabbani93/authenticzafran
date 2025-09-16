@@ -4,30 +4,19 @@ import products from '@/data/products.json';
 import {SetStateAction, useEffect, useState} from 'react';
 
 const BestPickForYou = () => {
-	const [displayProducts, setDisplayProducts] = useState<any[]>([]);
+	const filtered = products.slice(0, 6);
 
-	useEffect(() => {
-		//get 6 random products
-		let result: SetStateAction<any[]> = [];
-		while (result.length < 6 && products.length > 0) {
-			const randomProduct = products[Math.floor(Math.random() * products.length)];
-			if (!result.includes(randomProduct)) {
-				result.push(randomProduct);
-			}
-		}
-		setDisplayProducts(result);
-	}, []);
 	return (
 		<div className="popular-product-col-7-area rts-section-gapBottom container">
-			<div className="container cover-card-main-over-white mt--30 ">
+			<div className="container cover-card-main-over-white">
 				<div className="row">
 					<div className="col-lg-12">
 						<div className="cover-card-main-over-1">
-							<div className="container">
+							<div className="container add-shadow">
 								<div className="row">
 									<div className="col-lg-12">
 										<div className="title-area-between">
-											<h2 className="title-left m-0">Zafran Flash Sale</h2>
+											<h2 className="title-left m-0 mb-2 ms-lg-4">Zafran Flash Sale</h2>
 										</div>
 									</div>
 								</div>
@@ -35,7 +24,7 @@ const BestPickForYou = () => {
 									<div className="col-lg-12">
 										<div>
 											<div className="row">
-												{displayProducts?.map((product, index) => (
+												{filtered?.map((product, index) => (
 													<div className="col-lg-2 col-md-4 col-6" key={index}>
 														<div className="single-shopping-card-one">
 															<WeeklyBestSellingMain product={product} />
