@@ -6,7 +6,7 @@ const userManagementApi = baseApi.injectEndpoints({
 		getMyProfile: builder.query({
 			query: (id) => {
 				return {
-					url: `users/${id}/`,
+					url: `zafran1User/${id}`,
 					method: 'GET',
 				};
 			},
@@ -14,16 +14,17 @@ const userManagementApi = baseApi.injectEndpoints({
 			transformResponse: (response) => response,
 		}),
 		updateMyProfile: builder.mutation({
-			query: (data) => {
+			query: ({id, ...data}) => {
+				console.log(data);
 				return {
-					url: `users/${data.email}/update/`,
+					url: `zafran1User/${id}`,
 					method: 'PUT',
 					body: data,
 				};
 			},
 			invalidatesTags: ['user'],
 			transformResponse: (response) => {
-				if (response?.user_id) {
+				if (response) {
 					toast.success('Profile updated successfully');
 					return response;
 				}

@@ -12,6 +12,8 @@ const CartMain = () => {
 	const [selectedOption, setSelectedOption] = useState(60);
 
 	const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+		//set localstorage delivery option
+		localStorage.setItem('deliveryOption', event.target.value);
 		setSelectedOption(Number(event.target.value));
 	};
 	useEffect(() => {
@@ -92,7 +94,7 @@ const CartMain = () => {
 										</div>
 									</div>
 									<div className="price">
-										<p>${item.price.toFixed(2)}</p>
+										<p>{item.price} ৳</p>
 									</div>
 									<div className="quantity">
 										<div className="quantity-edit">
@@ -115,15 +117,15 @@ const CartMain = () => {
 											</div>
 										</div>
 									</div>
-									<div className="subtotal">
-										<p>${(item.price * item.quantity).toFixed(2)}</p>
+									<div className="subtotal ms-1">
+										<p>{item.price * item.quantity} ৳</p>
 									</div>
 								</div>
 							))}
 
 							{/* Coupon + Clear */}
 							<div className="bottom-cupon-code-cart-area">
-								<form onSubmit={applyCoupon}>
+								{/* <form onSubmit={applyCoupon}>
 									<input
 										type="text"
 										placeholder="Coupon Code"
@@ -141,7 +143,7 @@ const CartMain = () => {
 											{couponMessage}
 										</p>
 									)}
-								</form>
+								</form> */}
 								<button onClick={clearCart} className="rts-btn btn-primary mr--50">
 									Clear All
 								</button>
@@ -155,7 +157,7 @@ const CartMain = () => {
 							<h5 className="title">Cart Totals</h5>
 							<div className="subtotal">
 								<span>Subtotal</span>
-								<h6 className="price">${subtotal.toFixed(2)}</h6>
+								<h6 className="price">{subtotal} ৳</h6>
 							</div>
 							<div className="shipping">
 								<span>Shipping</span>
@@ -169,7 +171,7 @@ const CartMain = () => {
 											checked={selectedOption === 60}
 											onChange={handleChange}
 										/>
-										<label htmlFor="s-option">Inside Dhaka-60tk</label>
+										<label htmlFor="s-option">Inside Dhaka-60৳</label>
 									</li>
 									<li>
 										<input
@@ -180,17 +182,19 @@ const CartMain = () => {
 											checked={selectedOption === 120}
 											onChange={handleChange}
 										/>
-										<label htmlFor="t-option">Outside Dhaka-120tk</label>
+										<label htmlFor="t-option">Outside Dhaka-120৳</label>
 									</li>
 								</ul>
 							</div>
 							<div className="bottom">
 								<div className="wrapper">
 									<span>Total</span>
-									<h6 className="price">${finalTotal.toFixed(2)}</h6>
+									<h6 className="price">{finalTotal} ৳</h6>
 								</div>
 								<div className="button-area">
-									<button className="rts-btn btn-primary">Proceed To Checkout</button>
+									<a href={`/checkout`} className="rts-btn btn-primary w-100">
+										Proceed to Checkout
+									</a>
 								</div>
 							</div>
 						</div>

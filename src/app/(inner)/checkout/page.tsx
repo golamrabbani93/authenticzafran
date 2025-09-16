@@ -1,17 +1,13 @@
-import HeaderOne from "@/components/header/HeaderOne";
-import ShortService from "@/components/service/ShortService";
-import CheckOutMain from "./CheckOutMain";
-import FooterOne from "@/components/footer/FooterOne";
+import CheckOutMain from './CheckOutMain';
+import HeaderFive from '@/components/header/HeaderFive';
+import FooterThree from '@/components/footer/FooterThree';
 
 export default function Home() {
-    return (
-        <div className="demo-one">
-            <HeaderOne />
-
-
-            <CheckOutMain />
-            <ShortService />
-            <FooterOne />
-        </div>
-    );
+	return (
+		<div className="demo-one">
+			<HeaderFive />
+			<CheckOutMain />
+			<FooterThree />
+		</div>
+	);
 }

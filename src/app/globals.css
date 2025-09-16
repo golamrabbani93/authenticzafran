@@ -128,8 +128,9 @@ a {
 	width: 80% !important;
 }
 
-input {
-	border: 1px solid #ccc;
+input,
+input:active {
+	border: 1px solid #ccc !important;
 	border-radius: 4px;
 	padding: 8px;
 	font-size: 14px;
