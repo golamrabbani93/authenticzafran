@@ -100,7 +100,7 @@ const ProductDetails: React.FC<ModalProps> = ({show, handleClose, product}) => {
 
 								<div className="contents">
 									<div className="product-status">
-										<span className="product-catagory">Dress</span>
+										<span className="product-catagory">{product?.type}</span>
 										{/* <div className="rating-stars-group">
 											<div className="rating-star">
 												<i className="fas fa-star" />
@@ -115,9 +115,7 @@ const ProductDetails: React.FC<ModalProps> = ({show, handleClose, product}) => {
 										</div> */}
 									</div>
 
-									{/* <h2 className="product-title">
-                      {ProductTitle} <span className="stock">In Stock</span>
-                    </h2> */}
+									<h2 className="product-title">{ProductTitle}</h2>
 									{/* {Price > 0 ? (
 						<>
 							<span className="current">
@@ -187,34 +185,15 @@ const ProductDetails: React.FC<ModalProps> = ({show, handleClose, product}) => {
 									</div>
 
 									<div className="product-uniques">
-										<span className="sku product-unipue">
+										{/* <span className="sku product-unipue">
 											<span>ID: </span> {id}
-										</span>
+										</span> */}
 										<span className="catagorys product-unipue">
 											<span>Categories: </span> {product.categories?.join(', ')}
 										</span>
 										<span className="tags product-unipue">
 											<span>Tags: </span> {product.tags?.join(', ')}
 										</span>
-									</div>
-
-									<div className="share-social">
-										<span>Share:</span>
-										<a className="platform" href="http://facebook.com" target="_blank">
-											<i className="fab fa-facebook-f" />
-										</a>
-										<a className="platform" href="http://twitter.com" target="_blank">
-											<i className="fab fa-twitter" />
-										</a>
-										<a className="platform" href="http://behance.com" target="_blank">
-											<i className="fab fa-behance" />
-										</a>
-										<a className="platform" href="http://youtube.com" target="_blank">
-											<i className="fab fa-youtube" />
-										</a>
-										<a className="platform" href="http://linkedin.com" target="_blank">
-											<i className="fab fa-linkedin" />
-										</a>
 									</div>
 								</div>
 							</div>
