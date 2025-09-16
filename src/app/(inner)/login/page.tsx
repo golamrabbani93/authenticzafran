@@ -26,7 +26,14 @@ export default function Home() {
 			if (result?.data) {
 				const token = await setToken(result?.data);
 				dispatch(setUser({...result?.data, token}));
-				router.push('/account');
+				//only navigate when url no redirect query
+				const urlParams = new URLSearchParams(window.location.search);
+				const redirectPath = urlParams.get('redirect');
+				if (redirectPath) {
+					router.push(redirectPath);
+				} else {
+					router.push('/account');
+				}
 			}
 		});
 	};
