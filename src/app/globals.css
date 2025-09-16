@@ -52,6 +52,7 @@ a {
 	/* padding: 6px 6px; */
 	background: #fff; /* white background */
 	/* margin-top: 10px !important; */
+	padding: 0px;
 }
 @media screen and (min-width: 991px) {
 	.searchForm {
@@ -69,7 +70,7 @@ a {
 	border: none;
 	outline: none;
 	font-size: 14px;
-	padding: 8px;
+	padding: 8px 0;
 	border-radius: 50px;
 }
 
@@ -83,6 +84,7 @@ a {
 	cursor: pointer;
 	transition: opacity 0.2s ease-in-out;
 	width: 100px;
+	margin-right: -8px;
 }
 
 .searchForm .button:hover {
@@ -91,4 +93,37 @@ a {
 
 .btn-primary {
 	border: 0;
+}
+
+.add-shadow {
+	box-shadow: 0 1rem 3rem #0000002d !important;
+	padding: 10px 0;
+	border-radius: 10px;
+}
+.title-left {
+	padding-top: 10px;
+}
+
+@media (min-width: 991px) {
+	.title-left {
+		padding-top: 0px;
+	}
+	.add-shadow {
+		box-shadow: none !important;
+		padding: 0px;
+	}
+}
+@media (max-width: 450px) {
+	.mt--30 {
+		margin-top: 0px !important;
+	}
+	.rts-cart-list-area > .head {
+		display: none !important;
+	}
+}
+.ytSpecIconShapeHost {
+	width: 80% !important;
+}
+.yt-spec-icon-shape {
+	width: 80% !important;
 }
