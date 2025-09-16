@@ -29,12 +29,12 @@ const AccountTabs = () => {
 							>
 								<i className="fa-regular fa-tractor"></i> Track Your Order
 							</button> */}
-							<button
+							{/* <button
 								className={`nav-link ${activeTab === 'address' ? 'active' : ''}`}
 								onClick={() => setActiveTab('address')}
 							>
 								<i className="fa-regular fa-location-dot"></i> My Address
-							</button>
+							</button> */}
 							<button
 								className={`nav-link ${activeTab === 'account' ? 'active' : ''}`}
 								onClick={() => setActiveTab('account')}
@@ -73,7 +73,6 @@ const AccountTabs = () => {
 													<th>Date</th>
 													<th>Status</th>
 													<th>Total</th>
-													<th>Actions</th>
 												</tr>
 											</thead>
 											<tbody>
@@ -82,33 +81,18 @@ const AccountTabs = () => {
 													<td>March 45, 2020</td>
 													<td>Processing</td>
 													<td>$125.00 for 2 item</td>
-													<td>
-														<a href="#" className="btn-small d-block">
-															View
-														</a>
-													</td>
 												</tr>
 												<tr>
 													<td>#2468</td>
 													<td>June 29, 2020</td>
 													<td>Completed</td>
 													<td>$364.00 for 5 item</td>
-													<td>
-														<a href="#" className="btn-small d-block">
-															View
-														</a>
-													</td>
 												</tr>
 												<tr>
 													<td>#2366</td>
 													<td>August 02, 2020</td>
 													<td>Completed</td>
 													<td>$280.00 for 3 item</td>
-													<td>
-														<a href="#" className="btn-small d-block">
-															View
-														</a>
-													</td>
 												</tr>
 											</tbody>
 										</table>
@@ -143,33 +127,6 @@ const AccountTabs = () => {
 								</div>
 							)}
 
-							{activeTab === 'address' && (
-								<div className="shipping-address-billing-address-account">
-									<div className="half">
-										<h2 className="title">Billing Address</h2>
-										<p className="address">
-											3522 Interstate <br />
-											75 Business Spur, <br />
-											Sault Ste. <br />
-											Marie, MI 49783 <br />
-											New York
-										</p>
-										<a href="#">Edit</a>
-									</div>
-									<div className="half">
-										<h2 className="title">Shipping Address</h2>
-										<p className="address">
-											3522 Interstate <br />
-											75 Business Spur, <br />
-											Sault Ste. <br />
-											Marie, MI 49783 <br />
-											New York
-										</p>
-										<a href="#">Edit</a>
-									</div>
-								</div>
-							)}
-
 							{activeTab === 'account' && (
 								<form className="account-details-area">
 									<h2 className="title">Account Details</h2>
@@ -186,6 +143,7 @@ const AccountTabs = () => {
 									<input type="password" placeholder="Current Password *" required />
 									<input type="password" placeholder="New Password *" />
 									<input type="password" placeholder="Confirm Password *" />
+									<input type="text" placeholder="Address *" />
 									<button className="rts-btn btn-primary">Save Change</button>
 								</form>
 							)}
