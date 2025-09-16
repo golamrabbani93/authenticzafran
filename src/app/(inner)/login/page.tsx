@@ -7,8 +7,31 @@ import Link from 'next/link';
 import FooterThree from '@/components/footer/FooterThree';
 import ZForm from '@/components/form/ZForm';
 import ZInput from '@/components/form/ZInput';
+import {useUserLoginMutation} from '@/redux/features/auth/authApi';
+import {useRouter} from 'next/navigation';
+import {FieldValues} from 'react-hook-form';
+import {catchAsync} from '@/utils/catchAsync';
+import {toast} from 'react-toastify';
+import getToken from '@/services/token/getToken';
+import {JWTPayload} from 'jose';
+import {useAppDispatch} from '@/redux/hooks';
+import {setUser} from '@/redux/features/user/userSlice';
 
 export default function Home() {
+	const [loginUser, {isLoading}] = useUserLoginMutation();
+	const router = useRouter();
+	const dispatch = useAppDispatch();
+	const handleSubmit = async (data: FieldValues) => {
+		catchAsync(async () => {
+			const result = await loginUser(data);
+
+			if (result?.data) {
+				const token = await getToken(result?.data as unknown as JWTPayload);
+				dispatch(setUser({...result?.data, token}));
+				router.push('/account');
+			}
+		});
+	};
 	return (
 		<div className="demo-one">
 			<HeaderFive />
@@ -30,7 +53,7 @@ export default function Home() {
 									</div>
 									<h3 className="title">Login Into Your Account</h3>
 									<div className="registration-form">
-										<ZForm onSubmit={(data) => console.log(data)}>
+										<ZForm onSubmit={handleSubmit}>
 											<div className="input-wrapper">
 												<label htmlFor="name">Email*</label>
 												<ZInput type="text" label="Enter Email" name="email" />
@@ -41,7 +64,9 @@ export default function Home() {
 												<ZInput type="password" label="Enter Password" name="password" />
 											</div>
 
-											<button className="rts-btn btn-primary">Login Account</button>
+											<button className="rts-btn btn-primary" disabled={isLoading} type="submit">
+												{isLoading ? 'Logging...' : 'Login Now'}
+											</button>
 										</ZForm>
 										<div className="another-way-to-registration">
 											{/* <div className="registradion-top-text">

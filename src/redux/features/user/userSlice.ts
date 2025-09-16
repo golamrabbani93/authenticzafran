@@ -1,12 +1,13 @@
 import {createSlice} from '@reduxjs/toolkit';
 
 const initialState = {
-	user_id: '',
+	id: '',
 	name: '',
 	email: '',
 	phone: '',
 	image: '',
 	role: undefined,
+	token: '',
 };
 
 const userSlice = createSlice({
@@ -14,21 +15,23 @@ const userSlice = createSlice({
 	initialState,
 	reducers: {
 		setUser: (state, action) => {
-			state.user_id = action.payload.user_id;
+			state.id = action.payload.id;
 			state.name = action.payload.name;
 			state.email = action.payload.email;
 			state.phone = action.payload.phone;
 			state.image = action.payload.image;
 			state.role = action.payload.role;
+			state.token = action.payload.token;
 		},
 		clearUser: (state) => {
-			state.user_id = '';
+			state.id = '';
 			state.name = '';
 			state.email = '';
 			state.phone = '';
 			state.image =
 				'https://res.cloudinary.com/dolttvkme/image/upload/v1739084572/custom-avatar_llfgxl.png';
 			state.role = undefined;
+			state.token = '';
 		},
 	},
 });

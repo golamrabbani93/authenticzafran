@@ -68,7 +68,7 @@ export default function Home() {
 												<ZInput type="password" label="Enter Password" name="password" />
 											</div>
 
-											<button type="submit" className="rts-btn btn-primary">
+											<button type="submit" className="rts-btn btn-primary" disabled={isLoading}>
 												{isLoading ? 'Registering...' : 'Register Account'}
 											</button>
 										</ZForm>

@@ -1,4 +1,6 @@
 import {baseApi} from '@/redux/baseApi';
+import {TUser} from '@/types/user.types';
+import comparePassword from '@/utils/comparePassword';
 import {toast} from 'react-toastify';
 
 const authManagementApi = baseApi.injectEndpoints({
@@ -19,39 +21,45 @@ const authManagementApi = baseApi.injectEndpoints({
 				}
 			},
 		}),
-		// userLogin: builder.mutation({
-		// 	providesTags: ['auth'],
-		// 	queryFn: async (data, _queryApi, _extraOptions, baseQuery) => {
-		// 		// Make the API call
-		// 		const response = await baseQuery({
-		// 			url: `users/${data.email}/`,
-		// 			method: 'GET',
-		// 		});
+		userLogin: builder.mutation({
+			queryFn: async (data, _queryApi, _extraOptions, baseQuery) => {
+				try {
+					// 1. Fetch all users
+					const response = await baseQuery({
+						url: `zafran1User/`,
+						method: 'GET',
+					});
 
-		// 		if (response.error) {
-		// 			if ((response.error.status = 400)) {
-		// 				toast.error('User not found');
-		// 			}
-		// 			return {error: 'User not found'};
-		// 		}
+					if (response.error) {
+						return {error: response.error};
+					}
 
-		// 		if (response.data?.user_id) {
-		// 			// Perform password comparison
-		// 			const isPasswordMatch = await comparePassword(data.password, response.data.password_hash);
-		// 			if (!isPasswordMatch) {
-		// 				toast.error('Invalid Password');
-		// 				return {error: 'Invalid Password'}; // Return error if passwords don't match
-		// 			}
+					const users: TUser[] = response.data as TUser[];
 
-		// 			closeModal();
-		// 			toast.success('Login Successful');
-		// 			return {data: response.data}; // Return the valid user data
-		// 		}
+					// 2. Find user by email
+					const user = users.find((u) => u.email === data.email);
+					if (!user) {
+						toast.error('User not found');
+						return {error: {status: 404, data: 'User not found'}};
+					}
 
-		// 		return {error: 'User not found'}; // Handle cases where the user doesn't exist
-		// 	},
-		// }),
+					// 3. Compare password
+					const isPasswordValid = await comparePassword(data.password, user.password_hash);
+					if (!isPasswordValid) {
+						toast.error('Invalid password');
+						return {error: {status: 401, data: 'Invalid password'}};
+					}
+
+					// 4. Success
+					toast.success('Login Successful');
+					return {data: user}; // ✅ Return inside { data }
+				} catch (err: any) {
+					console.error(err);
+					return {error: {status: 500, data: 'Internal server error'}};
+				}
+			},
+		}),
 	}),
 });
 
-export const {useUserRegisterMutation} = authManagementApi;
+export const {useUserRegisterMutation, useUserLoginMutation} = authManagementApi;
