@@ -1,6 +1,7 @@
 'use client';
 import React, {useState, useEffect, EventHandler} from 'react';
 import {useCart} from '@/components/header/CartContext';
+import {toast} from 'react-toastify';
 
 const CartMain = () => {
 	const {cartItems, removeFromCart, updateItemQuantity} = useCart();
@@ -204,9 +205,18 @@ const CartMain = () => {
 									<h6 className="price">{finalTotal} ৳</h6>
 								</div>
 								<div className="button-area">
-									<a href={`/checkout`} className="rts-btn btn-primary w-100">
-										Proceed to Checkout
-									</a>
+									{!cartItems.length ? (
+										<button
+											className="rts-btn btn-primary w-100"
+											onClick={() => toast.error('Your cart is empty!')}
+										>
+											Proceed to Checkout
+										</button>
+									) : (
+										<a href={`/checkout`}>
+											<button className="rts-btn btn-primary w-100">Proceed to Checkout</button>
+										</a>
+									)}
 								</div>
 							</div>
 						</div>
