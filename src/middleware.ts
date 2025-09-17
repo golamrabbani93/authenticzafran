@@ -5,7 +5,7 @@ import {getCurrentUser} from './services/token/getToken';
 const publicRoutes = ['/login', '/register'];
 
 const roleBasedRoutes: Record<string, RegExp[]> = {
-	user: [/^\/account/, /^\/checkout/],
+	user: [/^\/account/],
 	admin: [/^\/dashboard/],
 };
 
@@ -44,5 +44,5 @@ export async function middleware(request: NextRequest) {
 
 // Apply middleware to specific paths
 export const config = {
-	matcher: ['/dashboard/:path*', '/account/:path*', '/login', '/register', '/checkout/:path*'],
+	matcher: ['/dashboard/:path*', '/account/:path*', '/login', '/register'],
 };
