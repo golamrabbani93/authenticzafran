@@ -14,6 +14,7 @@ import Link from 'next/link';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {checkoutSchema} from '@/schemas/checkout.schema';
 import {TUser} from '@/types/user.types';
+import {useCreateOrderMutation} from '@/redux/features/order/orderApi';
 
 export default function CheckOutMain() {
 	const currentUser = useAppSelector(selectUser);
@@ -22,6 +23,8 @@ export default function CheckOutMain() {
 	const [DEFAULT_SHIPPING_COST, setShippingCost] = useState<number | null>(null);
 	const [onlinePaymentSelected, setOnlinePaymentSelected] = useState(false);
 	const [optionalUserData, setOptionalUserData] = useState<Partial<TUser>>({});
+	//add order api
+	const [createOrder, {isLoading: isCreatingOrder}] = useCreateOrderMutation();
 	useEffect(() => {
 		// get localstorage delivery option
 		const storedValue = localStorage.getItem('deliveryOption');
@@ -129,14 +132,31 @@ export default function CheckOutMain() {
 		}
 	};
 
-	const caseOnDelivery = () => {
+	const caseOnDelivery = async () => {
+		const customer = currentUser?.id ? userData : optionalUserData;
+		const data = {
+			user_id: customer.id,
+			customer_email: customer.email,
+			customer_name: customer.name,
+			total_amount: total,
+			customer_phone: customer.phone,
+			delivery_address: customer.address,
+			items_data: cartItems
+				.map((item) => item.id)
+				.join(',')
+				.toString(),
+			order_status: 'pending',
+			payment_method: 'cod',
+		};
 		if (currentUser?.id) {
 			// Logged-in user
+			await createOrder(data);
 			toast.success('Order placed successfully! Please prepare the payment upon delivery.');
 			localStorage.removeItem('cart');
 			window.location.href = '/account';
 		} else {
 			// Guest user
+			await createOrder(data);
 			toast.success('Order placed successfully! Please prepare the payment upon delivery.');
 			localStorage.removeItem('cart');
 			window.location.href = '/';
@@ -286,7 +306,7 @@ export default function CheckOutMain() {
 										type="submit"
 										className="rts-btn btn-primary"
 									>
-										Place Order
+										{isCreatingOrder ? 'Placing Order...' : 'Place Order'}
 									</button>
 								)}
 							</div>

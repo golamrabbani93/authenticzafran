@@ -30,6 +30,7 @@ export async function POST(req: NextRequest) {
 				transaction_id: tran_id,
 				payment_status: 'paid',
 				paid_at: new Date().toISOString(),
+				payment_method: 'sslcommerz',
 			}),
 		});
 		const data = await res.json();
