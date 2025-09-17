@@ -9,64 +9,112 @@ import ZInput from '@/components/form/ZInput';
 import {FieldValues} from 'react-hook-form';
 import {toast} from 'react-toastify';
 import {catchAsync} from '@/utils/catchAsync';
-import {useRouter} from 'next/navigation';
 import MainLoader from '@/components/Loader/MainLoader/MainLoader';
+import Link from 'next/link';
+import {zodResolver} from '@hookform/resolvers/zod';
+import {checkoutSchema} from '@/schemas/checkout.schema';
+import {TUser} from '@/types/user.types';
 
 export default function CheckOutMain() {
 	const currentUser = useAppSelector(selectUser);
-	const {data: userData, isLoading} = useGetMyProfileQuery(currentUser?.id);
-	const [updateProfile, {isLoading: updatingProfile}] = useUpdateMyProfileMutation();
+	const {data: userData, isLoading} = useGetMyProfileQuery(currentUser?.id && currentUser?.id);
+	const [updateProfile, {isLoading: isUpdating}] = useUpdateMyProfileMutation();
 	const [DEFAULT_SHIPPING_COST, setShippingCost] = useState<number | null>(null);
 	const [onlinePaymentSelected, setOnlinePaymentSelected] = useState(false);
-	const router = useRouter();
+	const [optionalUserData, setOptionalUserData] = useState<Partial<TUser>>({});
 	useEffect(() => {
+		// get localstorage delivery option
 		const storedValue = localStorage.getItem('deliveryOption');
 		setShippingCost(Number(storedValue));
 	}, []);
 
-	// get localstorage delivery option
 	const {cartItems} = useCart();
 
-	const checkIfPlaceOrderShouldBeDisabled = () => {
-		if (!userData?.name || !userData?.email || !userData?.phone || !userData?.address) {
-			toast.error('Please fill in all billing details before placing the order.');
-		} else handlePayment();
-	};
 	const handleInputChange = (data: FieldValues) => {
-		catchAsync(async () => {
-			await updateProfile({
-				id: userData?.id,
-				password_hash: userData?.password_hash,
-				name: data.name,
-				email: data.email,
-				phone: data.phone,
-				address: data.address,
-			}).unwrap();
-		});
+		// If user is logged in, update their profile
+		if (currentUser?.id) {
+			catchAsync(async () => {
+				await updateProfile({
+					id: userData?.id,
+					password_hash: userData?.password_hash,
+					name: data.name,
+					email: data.email,
+					phone: data.phone,
+					address: data.address,
+				}).unwrap();
+			});
+		} else {
+			// For guest users, we can generate a random number ID or use a timestamp
+			const randomId = Date.now();
+			setOptionalUserData({...data, id: randomId});
+			toast.success('Details updated locally.');
+		}
+	};
+	const checkIfPlaceOrderShouldBeDisabled = () => {
+		if (currentUser?.id) {
+			// Logged-in user flow
+			if (
+				!userData?.id ||
+				!userData?.name ||
+				!userData?.email ||
+				!userData?.phone ||
+				!userData?.address
+			) {
+				toast.error('Please fill in all billing details before placing the order.');
+				return true;
+			}
+		} else {
+			// Guest user flow
+			if (
+				!optionalUserData?.id ||
+				!optionalUserData?.name ||
+				!optionalUserData?.email ||
+				!optionalUserData?.phone ||
+				!optionalUserData?.address
+			) {
+				toast.error('Please fill in your details to place the order.');
+				return true;
+			}
+		}
+		return false; // all good
 	};
 
+	const handlePlaceOrder = () => {
+		const isDisabled = checkIfPlaceOrderShouldBeDisabled();
+		console.log('🚀🚀 ~ handlePlaceOrder ~ isDisabled:', isDisabled);
+		if (isDisabled) return;
+
+		if (onlinePaymentSelected) {
+			handlePayment();
+		} else {
+			caseOnDelivery();
+		}
+	};
 	const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
 	const shippingCost = DEFAULT_SHIPPING_COST || 0;
 	const total = subtotal + shippingCost;
 
-	const [showCoupon, setShowCoupon] = useState(false);
-	const toggleCouponInput = () => {
-		setShowCoupon((prev) => !prev);
-	};
-	const [loading, setLoading] = useState(false);
 	const handlePayment = async () => {
-		setLoading(true);
 		try {
+			// Decide source of customer data
+			const customer = currentUser?.id ? userData : optionalUserData;
+
+			if (!customer?.name || !customer?.email || !customer?.phone || !customer?.address) {
+				toast.error('Please fill in all billing details before placing the order.');
+				return;
+			}
+
 			const res = await fetch('/api/payment/', {
 				method: 'POST',
 				headers: {'Content-Type': 'application/json'},
 				body: JSON.stringify({
 					amount: total,
 					currency: 'BDT',
-					customerName: userData?.name,
-					customerEmail: userData?.email,
-					customerPhone: userData?.phone,
-					customerAddress: userData?.address,
+					customerName: customer.name,
+					customerEmail: customer.email,
+					customerPhone: customer.phone,
+					customerAddress: customer.address,
+					id: customer.id,
 				}),
 			});
 
@@ -78,36 +126,48 @@ export default function CheckOutMain() {
 			}
 		} catch (error) {
 			console.error(error);
-		} finally {
-			setLoading(false);
 		}
 	};
 
-	// Cash on delivery function
 	const caseOnDelivery = () => {
-		if (!userData.id || !userData.name || !userData.email || !userData.phone || !userData.address) {
-			toast.error('Please fill in all billing details before placing the order.');
-			return;
-		}
-		if (!onlinePaymentSelected) {
-			// Handle cash on delivery case
+		if (currentUser?.id) {
+			// Logged-in user
 			toast.success('Order placed successfully! Please prepare the payment upon delivery.');
 			localStorage.removeItem('cart');
 			window.location.href = '/account';
+		} else {
+			// Guest user
+			toast.success('Order placed successfully! Please prepare the payment upon delivery.');
+			localStorage.removeItem('cart');
+			window.location.href = '/';
 		}
 	};
-
 	if (isLoading) return <MainLoader />;
 	return (
 		<div className="checkout-area rts-section-gap">
 			<div className="container">
 				<div className="row">
+					{/* Create Account */}
+					{!currentUser?.id && (
+						<div className="col-lg-12">
+							<div className="create-account mb--30">
+								Don't Have an account?{' '}
+								<Link href="/register" className="text-decoration-underline">
+									Create an account?
+								</Link>
+							</div>
+						</div>
+					)}
 					{/* Left: Billing Details */}
 					<div className="col-lg-8 pr--40 order-1 order-xl-1">
 						{/* Billing Form */}
 						<div className="rts-billing-details-area">
 							<h3 className="title">Billing Details</h3>
-							<ZForm onSubmit={handleInputChange} defaultValues={userData}>
+							<ZForm
+								onSubmit={handleInputChange}
+								defaultValues={currentUser?.id ? userData : optionalUserData}
+								resolver={zodResolver(checkoutSchema)}
+							>
 								<div className="single-input">
 									<label>Name</label>
 									<ZInput name="name" type="text" label="Your Name" />
@@ -125,12 +185,8 @@ export default function CheckOutMain() {
 									<label>Address</label>
 									<ZInput name="address" type="text" label="Your Address" />
 								</div>
-								<button
-									type="submit"
-									className="rts-btn btn-primary mb-5 mb-md-0"
-									onClick={toggleCouponInput}
-								>
-									Update Details
+								<button type="submit" className="rts-btn btn-primary mb-5 mb-md-0">
+									{isUpdating ? 'Wait Updating...' : 'Update Details'}
 								</button>
 							</ZForm>
 						</div>
@@ -221,16 +277,12 @@ export default function CheckOutMain() {
 								</ul>
 
 								{onlinePaymentSelected ? (
-									<button
-										type="submit"
-										className="rts-btn btn-primary"
-										onClick={checkIfPlaceOrderShouldBeDisabled}
-									>
+									<button type="submit" className="rts-btn btn-primary" onClick={handlePlaceOrder}>
 										Place Order
 									</button>
 								) : (
 									<button
-										onClick={() => caseOnDelivery()}
+										onClick={() => handlePlaceOrder()}
 										type="submit"
 										className="rts-btn btn-primary"
 									>
