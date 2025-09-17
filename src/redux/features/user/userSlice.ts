@@ -1,7 +1,7 @@
 import {createSlice} from '@reduxjs/toolkit';
 
 const initialState = {
-	id: '',
+	id: undefined,
 	name: '',
 	email: '',
 	phone: '',
@@ -24,7 +24,7 @@ const userSlice = createSlice({
 			state.token = action.payload.token;
 		},
 		clearUser: (state) => {
-			state.id = '';
+			state.id = undefined;
 			state.name = '';
 			state.email = '';
 			state.phone = '';
