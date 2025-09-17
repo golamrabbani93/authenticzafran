@@ -129,7 +129,9 @@ a {
 }
 
 input,
-input:active {
+input:active,
+textarea,
+textarea:active {
 	border: 1px solid #ccc !important;
 	border-radius: 4px;
 	padding: 8px;
@@ -139,7 +141,11 @@ input:active {
 	margin-bottom: 10px;
 	color: black !important;
 }
-
+/* //add input placeholder color */
+input::placeholder,
+textarea::placeholder {
+	color: #aaa !important;
+}
 .conformation .card {
 	max-width: 500px;
 	margin: 0 auto;
@@ -202,3 +208,10 @@ input:active {
 		transform: rotate(360deg);
 	}
 } */
+.mm-collapse {
+	display: none !important;
+}
+
+ul.submenu.mm-collapse.mm-show {
+	display: block !important;
+}
