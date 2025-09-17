@@ -81,7 +81,6 @@ export default function CheckOutMain() {
 
 	const handlePlaceOrder = () => {
 		const isDisabled = checkIfPlaceOrderShouldBeDisabled();
-		console.log('🚀🚀 ~ handlePlaceOrder ~ isDisabled:', isDisabled);
 		if (isDisabled) return;
 
 		if (onlinePaymentSelected) {
@@ -110,11 +109,12 @@ export default function CheckOutMain() {
 				body: JSON.stringify({
 					amount: total,
 					currency: 'BDT',
-					customerName: customer.name,
-					customerEmail: customer.email,
-					customerPhone: customer.phone,
-					customerAddress: customer.address,
+					name: customer.name,
+					email: customer.email,
+					phone: customer.phone,
+					address: customer.address,
 					id: customer.id,
+					product: cartItems.map((item) => item.id),
 				}),
 			});
 
