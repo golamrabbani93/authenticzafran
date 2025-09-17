@@ -18,7 +18,16 @@ const orderManagementApi = baseApi.injectEndpoints({
 				}
 			},
 		}),
+		getAllOrders: builder.query({
+			query: () => {
+				return {
+					url: `zafran1Order/`,
+					method: 'GET',
+				};
+			},
+			transformResponse: (response) => response,
+		}),
 	}),
 });
 
-export const {useCreateOrderMutation} = orderManagementApi;
+export const {useCreateOrderMutation, useGetAllOrdersQuery} = orderManagementApi;
