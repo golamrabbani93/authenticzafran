@@ -7,11 +7,26 @@ import ZInput from '@/components/form/ZInput';
 import ZTextArea from '@/components/form/ZTextArea';
 import {FieldValues} from 'react-hook-form';
 import ImageUploader, {UploadedImage} from './ImageUploader';
+import {toast} from 'react-toastify';
 
 const AddProductPage = () => {
 	const [uploadedImages, setUploadedImages] = useState<UploadedImage[]>([]);
 	console.log('🚀🚀 ~ AddProductPage ~ uploadedImages:', uploadedImages);
 	const handleSubmit = async (data: FieldValues) => {
+		// get images name images like : image1:file1 , image2:file2
+		if (uploadedImages.length < 1) {
+			toast.error('Please upload at least 1 images');
+			return;
+		}
+		if (uploadedImages.length > 4) {
+			toast.error('You can upload maximum 4 images');
+			return;
+		}
+
+		uploadedImages.forEach((image, index) => {
+			data[`image${index + 1}`] = image.file;
+		});
+
 		const formData = new FormData();
 		for (const key in data) {
 			formData.append(key, data[key]);
@@ -39,68 +54,43 @@ const AddProductPage = () => {
 										<label htmlFor="productName">Product Name</label>
 										<ZInput name="name" label="Product Name" type="text" />
 									</div>
-									<div className="single-input">
-										<label htmlFor="productName">Price </label>
-										<ZInput name="original_price" label="Price" type="text" />
-									</div>
-									<div className="single-input">
-										<label htmlFor="productName">Product weight </label>
-										<ZInput name="weight" label="Product weight" type="text" />
-									</div>
-									<div className="single-input">
-										<label htmlFor="productName">Product Type </label>
-										<ZInput name="type" label="Product Type" type="text" />
+									<div className="row">
+										<div className="single-input col-md-4">
+											<label htmlFor="productName">Price </label>
+											<ZInput name="original_price" label="Price" type="text" />
+										</div>
+										<div className="single-input col-md-4">
+											<label htmlFor="productName">Product weight </label>
+											<ZInput name="weight" label="Product weight" type="text" />
+										</div>
+										<div className="single-input col-md-4">
+											<label htmlFor="productName">Product Type </label>
+											<ZInput name="type" label="Product Type" type="text" />
+										</div>
 									</div>
 
 									<div className="single-input">
 										<label htmlFor="productName">Short Description</label>
 										<ZTextArea name="description" />
 									</div>
-
+									<h2 className="title">
+										Image Uploader
+										<p style={{fontSize: '12px', color: '#666'}}>
+											At least 1 image and maximum 4 image
+										</p>
+									</h2>
 									<ImageUploader
 										uploadedImages={uploadedImages}
 										setUploadedImages={setUploadedImages}
+										maxImages={4}
 									/>
-									{/* <CustomImageUploader /> */}
-									{/* button  */}
+
 									<div className="button-area-botton-wrapper-p-list">
 										<button type="submit" className="rts-btn btn-primary">
 											Save
 										</button>
 									</div>
 								</ZForm>
-
-								{/* <div className="single-input">
-									<div className="file-upload-add-product">
-										<div className="profile-left">
-											<div className="profile-image mb--30">
-												<Image
-													src={formData.previewImage}
-													alt="Product Preview"
-													width={100}
-													height={100}
-													id="rts_image"
-												/>
-												<span>Drag and drop Image</span>
-											</div>
-											<div className="button-area">
-												<div className="brows-file-wrapper">
-													<input
-														name="rts_images1"
-														id="rts_images1"
-														type="file"
-														accept="image/*"
-														onChange={handleImageChange}
-													/>
-													<label
-														htmlFor="rts_images1"
-														className="rts-btn btn-primary opacity-none"
-													></label>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div> */}
 							</div>
 						</div>
 					</div>

@@ -13,9 +13,14 @@ export interface UploadedImage {
 interface ImageUploaderProps {
 	uploadedImages: UploadedImage[];
 	setUploadedImages: React.Dispatch<React.SetStateAction<UploadedImage[]>>;
+	maxImages?: number;
 }
 
-const ImageUploader: React.FC<ImageUploaderProps> = ({uploadedImages, setUploadedImages}) => {
+const ImageUploader: React.FC<ImageUploaderProps> = ({
+	uploadedImages,
+	setUploadedImages,
+	maxImages,
+}) => {
 	const [isDragging, setIsDragging] = useState(false);
 	const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -86,62 +91,64 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({uploadedImages, setUploade
 
 	return (
 		<div className="image-uploader-container">
-			<h2 className="title">Image Uploader</h2>
-
-			<div
-				className={`upload-area ${isDragging ? 'dragging' : ''}`}
-				onDrop={handleDrop}
-				onDragOver={handleDragOver}
-				onDragLeave={handleDragLeave}
-				onClick={triggerFileInput}
-				role="button"
-				tabIndex={0}
-				onKeyDown={(e) => {
-					if (e.key === 'Enter' || e.key === ' ') {
-						triggerFileInput();
-					}
-				}}
-			>
-				<div className="upload-icon" aria-hidden="true">
-					{/* Simple upload SVG icon */}
-					<svg
-						xmlns="http://www.w3.org/2000/svg"
-						width="24"
-						height="24"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						strokeWidth="2"
-						strokeLinecap="round"
-						strokeLinejoin="round"
-						className="lucide lucide-upload-icon lucide-upload"
-					>
-						<path d="M12 3v12" />
-						<path d="m17 8-5-5-5 5" />
-						<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-					</svg>
-				</div>
-				<p className="upload-text">Drag & drop images here</p>
-				<p className="upload-subtext">or click to browse your files</p>
-				<Button
-					variant="primary"
-					type="button"
-					onClick={(e) => {
-						e.stopPropagation();
-						triggerFileInput();
+			{maxImages && uploadedImages.length >= maxImages ? (
+				''
+			) : (
+				<div
+					className={`upload-area ${isDragging ? 'dragging' : ''}`}
+					onDrop={handleDrop}
+					onDragOver={handleDragOver}
+					onDragLeave={handleDragLeave}
+					onClick={triggerFileInput}
+					role="button"
+					tabIndex={0}
+					onKeyDown={(e) => {
+						if (e.key === 'Enter' || e.key === ' ') {
+							triggerFileInput();
+						}
 					}}
 				>
-					Select Images
-				</Button>
-				<input
-					ref={fileInputRef}
-					type="file"
-					multiple
-					accept="image/*"
-					onChange={handleFileInputChange}
-					className="file-input"
-				/>
-			</div>
+					<div className="upload-icon" aria-hidden="true">
+						{/* Simple upload SVG icon */}
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							strokeWidth="2"
+							strokeLinecap="round"
+							strokeLinejoin="round"
+							className="lucide lucide-upload-icon lucide-upload"
+						>
+							<path d="M12 3v12" />
+							<path d="m17 8-5-5-5 5" />
+							<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+						</svg>
+					</div>
+					<p className="upload-text">Drag & drop images here</p>
+					<p className="upload-subtext">or click to browse your files</p>
+					<Button
+						variant="primary"
+						type="button"
+						onClick={(e) => {
+							e.stopPropagation();
+							triggerFileInput();
+						}}
+					>
+						Select Images
+					</Button>
+					<input
+						ref={fileInputRef}
+						type="file"
+						multiple
+						accept="image/*"
+						onChange={handleFileInputChange}
+						className="file-input"
+					/>
+				</div>
+			)}
 
 			{uploadedImages.length > 0 ? (
 				<>
