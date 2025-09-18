@@ -8,10 +8,13 @@ import ZTextArea from '@/components/form/ZTextArea';
 import {FieldValues} from 'react-hook-form';
 import ImageUploader, {UploadedImage} from './ImageUploader';
 import {toast} from 'react-toastify';
+import {zodResolver} from '@hookform/resolvers/zod';
+import {productSchema} from '@/schemas/product.schema';
+import {useCreateProductMutation} from '@/redux/features/product/productApi';
 
 const AddProductPage = () => {
 	const [uploadedImages, setUploadedImages] = useState<UploadedImage[]>([]);
-	console.log('🚀🚀 ~ AddProductPage ~ uploadedImages:', uploadedImages);
+	const [createProduct, {isLoading}] = useCreateProductMutation();
 	const handleSubmit = async (data: FieldValues) => {
 		// get images name images like : image1:file1 , image2:file2
 		if (uploadedImages.length < 1) {
@@ -23,6 +26,14 @@ const AddProductPage = () => {
 			return;
 		}
 
+		//make slug from name
+		const slug = data.name
+			.toLowerCase()
+			.replace(/ /g, '-')
+			.replace(/[^\w-]+/g, '');
+		data.slug = slug;
+
+		// append images to data
 		uploadedImages.forEach((image, index) => {
 			data[`image${index + 1}`] = image.file;
 		});
@@ -31,8 +42,10 @@ const AddProductPage = () => {
 		for (const key in data) {
 			formData.append(key, data[key]);
 		}
-		console.log(formData);
-		console.log('Form submitted:', data);
+		const result = await createProduct(formData);
+		if (result.data?.id) {
+			setUploadedImages([]);
+		}
 	};
 
 	return (
@@ -45,11 +58,10 @@ const AddProductPage = () => {
 								<h6 className="title" style={{fontSize: '32px'}}>
 									Add New Product
 								</h6>
-								<p>Add information and add new product</p>
 							</div>
 
 							<div className="input-main-wrapper">
-								<ZForm onSubmit={handleSubmit}>
+								<ZForm onSubmit={handleSubmit} resolver={zodResolver(productSchema)}>
 									<div className="single-input">
 										<label htmlFor="productName">Product Name</label>
 										<ZInput name="name" label="Product Name" type="text" />
@@ -86,8 +98,8 @@ const AddProductPage = () => {
 									/>
 
 									<div className="button-area-botton-wrapper-p-list">
-										<button type="submit" className="rts-btn btn-primary">
-											Save
+										<button type="submit" className="rts-btn btn-primary" disabled={isLoading}>
+											{isLoading ? 'Saving...' : 'Save Product'}
 										</button>
 									</div>
 								</ZForm>
