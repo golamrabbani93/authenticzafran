@@ -44,8 +44,22 @@ const productManagementApi = baseApi.injectEndpoints({
 				return response;
 			},
 		}),
+		getAllProducts: builder.query({
+			query: () => {
+				return {
+					url: `zafran1Product`,
+					method: 'GET',
+				};
+			},
+			providesTags: ['product'],
+			transformResponse: (response) => response,
+		}),
 	}),
 });
 
-export const {useGetSingleProductQuery, useUpdateProductMutation, useCreateProductMutation} =
-	productManagementApi;
+export const {
+	useGetSingleProductQuery,
+	useUpdateProductMutation,
+	useCreateProductMutation,
+	useGetAllProductsQuery,
+} = productManagementApi;
