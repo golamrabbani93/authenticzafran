@@ -32,7 +32,11 @@ export default function Home() {
 				if (redirectPath) {
 					router.push(redirectPath);
 				} else {
-					router.push('/account');
+					if (result?.data?.role === 'admin') {
+						router.push('/dashboard');
+					} else {
+						router.push('/account');
+					}
 				}
 			}
 		});
