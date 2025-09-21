@@ -1,11 +1,26 @@
 'use client';
 import WeeklyBestSellingMain from '@/components/product-main/WeeklyBestSellingMain';
-import products from '@/data/products.json';
-import {SetStateAction, useEffect, useState} from 'react';
+import {useGetAllProductsQuery} from '@/redux/features/product/productApi';
+import DashboardLoader from '../Loader/DashboardLoader/DashboardLoader';
 
 const BestPickForYou = () => {
-	const filtered = products.slice(0, 6);
+	const {data: allProducts, isLoading} = useGetAllProductsQuery(undefined);
 
+	const limit = 6;
+	const hairProducts = Array.isArray(allProducts)
+		? allProducts.filter((product) => product.type.toLowerCase() === 'hair')
+		: [];
+	const additionalProducts = Array.isArray(allProducts)
+		? allProducts.filter((product) => !hairProducts.includes(product))
+		: [];
+	const products = [
+		...hairProducts.slice(0, limit),
+		...additionalProducts.slice(0, Math.max(0, limit - hairProducts.length)),
+	];
+
+	if (isLoading) {
+		return <DashboardLoader />;
+	}
 	return (
 		<div className="popular-product-col-7-area rts-section-gapBottom container">
 			<div className="container cover-card-main-over-white">
@@ -24,7 +39,7 @@ const BestPickForYou = () => {
 									<div className="col-lg-12">
 										<div>
 											<div className="row">
-												{filtered?.map((product, index) => (
+												{products?.map((product, index) => (
 													<div className="col-lg-2 col-md-4 col-6" key={index}>
 														<div className="single-shopping-card-one">
 															<WeeklyBestSellingMain product={product} />
