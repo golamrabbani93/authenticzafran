@@ -5,14 +5,14 @@ const messageManagementApi = baseApi.injectEndpoints({
 	endpoints: (builder) => ({
 		getAllMessages: builder.query({
 			query: () => ({
-				url: `zafran1Message`,
+				url: `zafran1Contact`,
 				method: 'GET',
 			}),
 			transformResponse: (response) => response,
 		}),
 		deleteMessage: builder.mutation({
 			query: (id) => ({
-				url: `zafran1Message/${id}`,
+				url: `zafran1Contact/${id}`,
 				method: 'DELETE',
 			}),
 			invalidatesTags: ['message'],
@@ -23,7 +23,7 @@ const messageManagementApi = baseApi.injectEndpoints({
 		}),
 		createMessage: builder.mutation({
 			query: (data) => ({
-				url: `zafran1Message/new`,
+				url: `zafran1Contact/new`,
 				method: 'POST',
 				body: data,
 			}),

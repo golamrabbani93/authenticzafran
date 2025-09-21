@@ -1,10 +1,20 @@
-import HeaderOne from '@/components/header/HeaderOne';
+'use client';
 import ShortService from '@/components/service/ShortService';
-import FooterOne from '@/components/footer/FooterOne';
 import HeaderFive from '@/components/header/HeaderFive';
 import FooterThree from '@/components/footer/FooterThree';
+import ZForm from '@/components/form/ZForm';
+import ZInput from '@/components/form/ZInput';
+import ZTextArea from '@/components/form/ZTextArea';
+import {zodResolver} from '@hookform/resolvers/zod';
+import {messageSchema} from '@/schemas/message.schema';
+import {FieldValues} from 'react-hook-form';
+import {useCreateMessageMutation} from '@/redux/features/message/messageApi';
 
 export default function Home() {
+	const [createMessage, {isLoading}] = useCreateMessageMutation();
+	const handleSubmit = async (data: FieldValues) => {
+		await createMessage(data);
+	};
 	return (
 		<div className="demo-one">
 			<HeaderFive />
@@ -94,30 +104,25 @@ export default function Home() {
 										<div className="col-lg-7 pr--30 pr_md--10 pr_sm--5">
 											<div className="contact-form-wrapper-1">
 												<h3 className="title mb--50">Fill Up The Form If You Have Any Question</h3>
-												<form action="#" className="contact-form-1">
-													<div className="contact-form-wrapper--half-area">
-														<div className="single">
-															<input type="text" placeholder="name*" />
+												<div className="contact-form-1">
+													<ZForm onSubmit={handleSubmit} resolver={zodResolver(messageSchema)}>
+														<div className="contact-form-wrapper--half-area">
+															<div className="single">
+																<ZInput name="name" label="Name" type="text" />
+															</div>
+															<div className="single">
+																<ZInput name="email" label="Email" type="email" />
+															</div>
 														</div>
-														<div className="single">
-															<input type="text" placeholder="Email*" />
+														<div className="single-select">
+															<ZInput name="subject" label="Subject" type="text" />
 														</div>
-													</div>
-													{/* <div className="single-select">
-														<select>
-															<option data-display="Subject*">All Categories</option>
-															<option value={1}>Some option</option>
-															<option value={2}>Another option</option>
-															<option value={3}>Potato</option>
-														</select>
-													</div> */}
-													<textarea
-														name="message"
-														placeholder="Write Message Here"
-														defaultValue={''}
-													/>
-													<button className="rts-btn btn-primary mt--20">Send Message</button>
-												</form>
+														<ZTextArea name="message" />
+														<button type="submit" className="rts-btn btn-primary mt--20">
+															{isLoading ? 'Sending...' : 'Send Message'}
+														</button>
+													</ZForm>
+												</div>
 											</div>
 										</div>
 										<div className="col-lg-5 mt_md--30 mt_sm--30">
