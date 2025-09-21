@@ -1,16 +1,23 @@
 'use client';
 import {useState, useRef, useEffect} from 'react';
 import Image from 'next/image';
+import {useAppDispatch, useAppSelector} from '@/redux/hooks';
+import {clearUser, selectUser} from '@/redux/features/user/userSlice';
+import {removeToken} from '@/services/token/getToken';
+import {useRouter} from 'next/navigation';
 
 interface HeaderProps {
 	onToggleSidebar: () => void;
 }
 
 export default function Header({onToggleSidebar}: HeaderProps) {
+	const [user, setUser] = useState<ReturnType<typeof selectUser> | null>(null);
+	const currentUser = useAppSelector(selectUser);
 	const [activePopup, setActivePopup] = useState<string | null>(null);
 	const popupRef = useRef<HTMLDivElement>(null);
 	const searchInputRef = useRef<HTMLInputElement>(null);
-
+	const dispatch = useAppDispatch();
+	const router = useRouter();
 	// Close popups when clicking outside
 	useEffect(() => {
 		function handleClickOutside(event: MouseEvent) {
@@ -27,21 +34,17 @@ export default function Header({onToggleSidebar}: HeaderProps) {
 		return () => {
 			document.removeEventListener('mousedown', handleClickOutside);
 		};
-	}, []);
+	}, [currentUser]);
 
 	const togglePopup = (popupName: string) => {
 		setActivePopup(activePopup === popupName ? null : popupName);
 	};
 
-	const notifications = [
-		{
-			id: 1,
-			avatar: '/assets/images/avatar/user.svg',
-			name: 'MR.Crow Kader',
-			time: '1.3 hrs ago',
-			message: 'Lorem ipsum dolor amet cosec...',
-		},
-	];
+	const onclickLogout = async () => {
+		dispatch(clearUser());
+		await removeToken();
+		router.push('/');
+	};
 
 	const languages = ['English', 'Bangla', 'Hindi', 'Latin'];
 	const profileMenu = [
@@ -63,9 +66,16 @@ export default function Header({onToggleSidebar}: HeaderProps) {
 				</div>
 			</div>
 			<div className="header-right">
-				<div className="action-interactive-area__header" ref={popupRef}>
-					{/* Search */}
-					<div
+				<button
+					className="btn btn-danger"
+					style={{width: '100px', height: '36px', fontSize: '18px'}}
+					onClick={onclickLogout}
+				>
+					Logout
+					<i className="fa-light fa-arrow-right ms-1" />
+				</button>
+				{/* Search */}
+				{/* <div
 						className={`single_action__haeader search-action ${
 							activePopup === 'search' ? 'active' : ''
 						}`}
@@ -90,10 +100,10 @@ export default function Header({onToggleSidebar}: HeaderProps) {
 							/>
 							<i className="fa-solid fa-magnifying-glass" />
 						</div>
-					</div>
+					</div> */}
 
-					{/* Notification */}
-					<div
+				{/* Notification */}
+				{/* <div
 						className={`single_action__haeader notification ${
 							activePopup === 'notification' ? 'active' : ''
 						}`}
@@ -226,10 +236,10 @@ export default function Header({onToggleSidebar}: HeaderProps) {
 								</ul>
 							</div>
 						</div>
-					</div>
+					</div> */}
 
-					{/* Language Selector */}
-					<div
+				{/* Language Selector */}
+				{/* <div
 						className={`single_action__haeader language user_avatar__information ${
 							activePopup === 'language' ? 'active' : ''
 						}`}
@@ -255,17 +265,22 @@ export default function Header({onToggleSidebar}: HeaderProps) {
 								))}
 							</ul>
 						</div>
-					</div>
+					</div> */}
 
-					{/* User Profile */}
-					<div
+				{/* User Profile */}
+				{/* <div
 						className={`single_action__haeader user_avatar__information ${
 							activePopup === 'profile' ? 'active' : ''
 						}`}
 						onClick={() => togglePopup('profile')}
 					>
 						<div className="avatar">
-							<Image src="/assets/images/avatar/01.png" alt="User Avatar" width={40} height={40} />
+							<Image
+								src="/assets/images-dashboard/icons/05.svg"
+								alt="User Avatar"
+								width={20}
+								height={20}
+							/>
 						</div>
 						<div
 							className="user_information_main_wrapper slide-down__click"
@@ -276,11 +291,11 @@ export default function Header({onToggleSidebar}: HeaderProps) {
 									<Image src="/assets/images/avatar/user-2.svg" alt="User" width={60} height={60} />
 								</div>
 								<div className="user_naim-information">
-									<h3 className="title">MR.Crow Kader</h3>
-									<span className="desig">CEO, Valo How Masud</span>
+									<h3 className="title">{user?.name ?? 'User Name'}</h3>
+									<span className="desig">{user?.role ?? ''}</span>
 								</div>
 							</div>
-							<div className="user_body_content">
+							{/* <div className="user_body_content">
 								<ul className="items">
 									{profileMenu.map((item, index) => (
 										<li className="single_items" key={index}>
@@ -290,17 +305,16 @@ export default function Header({onToggleSidebar}: HeaderProps) {
 											</a>
 										</li>
 									))}
-								</ul>
-							</div>
-							<div className="popup-footer-btn">
-								<a href="#" className="geex-content__header__popup__footer__link">
+								</ul> 
+						</div> */}
+				{/* <div className="popup-footer-btn mt-5">
+								<span className="geex-content__header__popup__footer__link ">
 									Logout
 									<i className="fa-light fa-arrow-right" />
-								</a>
+								</span>
 							</div>
 						</div>
-					</div>
-				</div>
+					</div>  */}
 			</div>
 		</header>
 	);
