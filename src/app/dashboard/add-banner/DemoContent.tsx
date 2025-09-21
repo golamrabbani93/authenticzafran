@@ -42,7 +42,6 @@ const AddProductPage = () => {
 			formData.append(key, data[key]);
 		}
 		const result = await createBanner(formData);
-		console.log('🚀🚀 ~ handleSubmit ~ result:', result);
 		if (result.data?.id) {
 			setUploadedImages([]);
 		}

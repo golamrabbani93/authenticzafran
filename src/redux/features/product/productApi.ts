@@ -15,7 +15,6 @@ const productManagementApi = baseApi.injectEndpoints({
 		}),
 		updateProduct: builder.mutation({
 			query: ({id, data}) => {
-				console.log(data);
 				return {
 					url: `zafran1Product/${id}`,
 					method: 'PUT',

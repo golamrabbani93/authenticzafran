@@ -2,9 +2,11 @@
 
 import DeleteModal from '@/components/DeleteModal/DeleteModal';
 import DashboardLoader from '@/components/Loader/DashboardLoader/DashboardLoader';
-import {useDeleteBannerMutation, useGetAllBannersQuery} from '@/redux/features/banner/bannerApi';
-import {useGetAllBottomBannersQuery} from '@/redux/features/bottomBanner/bottomBannerApi';
-import React, {useState, useEffect} from 'react';
+import {
+	useDeleteBottomBannerMutation,
+	useGetAllBottomBannersQuery,
+} from '@/redux/features/bottomBanner/bottomBannerApi';
+import React, {useState} from 'react';
 import DataTable, {TableColumn} from 'react-data-table-component';
 
 interface Banner {
@@ -18,7 +20,7 @@ interface Banner {
 
 const BannerTable = () => {
 	const {data: banners, isLoading} = useGetAllBottomBannersQuery(undefined);
-	const [deleteBanner, {isLoading: isDeleting}] = useDeleteBannerMutation();
+	const [deleteBanner, {isLoading: isDeleting}] = useDeleteBottomBannerMutation();
 	const [isModalOpen, setModalOpen] = useState(false);
 	const [selectedBannerId, setSelectedBannerId] = useState<string | null>(null);
 

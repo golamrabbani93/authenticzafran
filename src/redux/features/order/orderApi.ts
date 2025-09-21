@@ -4,7 +4,6 @@ const orderManagementApi = baseApi.injectEndpoints({
 	endpoints: (builder) => ({
 		createOrder: builder.mutation({
 			query: (data) => {
-				console.log(data);
 				return {
 					url: `zafran1Order/new`,
 					method: 'POST',

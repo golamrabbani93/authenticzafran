@@ -121,7 +121,6 @@ function HeaderFive() {
 	}, [searchTerm]);
 
 	const handleSuggestionClick = (suggestion: Product) => {
-		// console.log('🚀🚀 ~ handleSuggestionClick ~ suggestion:', suggestion);
 		// setSearchTerm(suggestion.name);
 		setShowSuggestions(false);
 		// router.push(`/shop/${suggestion.slug}`);

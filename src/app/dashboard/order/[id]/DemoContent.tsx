@@ -29,7 +29,6 @@ const DemoContent: React.FC = () => {
 	});
 	const shippingCost = orderData?.provider == 'Outside Dhaka' ? 120 : 60;
 	const [status, setStatus] = useState(orderData?.order_status);
-	console.log('🚀🚀 ~ DemoContent ~ status:', status);
 	useEffect(() => {
 		if (orderData) {
 			setStatus(orderData.order_status);
