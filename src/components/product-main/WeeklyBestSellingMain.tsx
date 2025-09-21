@@ -14,8 +14,8 @@ interface IProduct {
 	slug: string;
 	offer: string;
 	discountPrice: number;
-	originalPrice: number;
-	image: string;
+	original_price: string;
+	image1: string;
 	weight: string;
 }
 
@@ -28,9 +28,7 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 		name: ProductTitle,
 		slug: Slug,
 		discountPrice: Price,
-		image: ProductImage,
-		originalPrice,
-		weight,
+		image1: ProductImage,
 		offer,
 	} = product;
 	type ModalType = 'one' | 'two' | 'three' | null;
@@ -42,13 +40,13 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 	const {addToWishlist} = useWishlist();
 	const [added, setAdded] = useState(false);
 	const [wishlisted, setWishlisted] = useState(false);
-
+	const original_Price = product.original_price?.split('.')[0] || 0; // Default to 0 if undefined
 	const handleAdd = () => {
 		addToCart({
 			id,
 			image: ProductImage,
 			title: ProductTitle ?? 'Default Product Title',
-			price: Price > 0 ? Price : originalPrice,
+			price: Price > 0 ? Price : Number(original_Price),
 			quantity: quantity,
 			active: true,
 		});
@@ -62,7 +60,7 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 			id: id,
 			image: ProductImage,
 			title: ProductTitle ?? 'Default Product Title',
-			price: Price > 0 ? Price : originalPrice,
+			price: Price > 0 ? Price : Number(original_Price),
 			quantity: quantity,
 		});
 		setWishlisted(true);
@@ -124,13 +122,13 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 								<span className="tk">TK</span>
 							</span>
 							<div className="previous">
-								{`${originalPrice}`}
+								{`${original_Price}`}
 								<span className="tk">TK</span>
 							</div>
 						</>
 					) : (
 						<div className="current">
-							{`${originalPrice}`} <span className="tk">TK</span>
+							{`${original_Price}`} <span className="tk">TK</span>
 						</div>
 					)}
 				</div>
