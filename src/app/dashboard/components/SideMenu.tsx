@@ -62,15 +62,11 @@ const menuItems: MenuItem[] = [
 	// 	icon: '/assets/images-dashboard/icons/17.svg',
 	// 	href: '/dashboard/payment',
 	// },
-	// {
-	// 	title: 'User Profile',
-	// 	icon: '/assets/images-dashboard/icons/05.svg',
-	// 	children: [
-	// 		{title: 'Profile Setting', href: '/dashboard/profile-setting'},
-	// 		{title: 'Log In', href: '/dashboard/log-in'},
-	// 		{title: 'Registration', href: '/dashboard/registration'},
-	// 	],
-	// },
+	{
+		title: 'Users',
+		icon: '/assets/images-dashboard/icons/05.svg',
+		children: [{title: 'User List', href: '/dashboard/user-list'}],
+	},
 ];
 
 const SidebarMenu = () => {

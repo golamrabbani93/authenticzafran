@@ -44,8 +44,32 @@ const userManagementApi = baseApi.injectEndpoints({
 				return response;
 			},
 		}),
+		getAllUsers: builder.query({
+			query: () => ({
+				url: 'zafran1User/',
+				method: 'GET',
+			}),
+			providesTags: ['user'],
+			transformResponse: (response) => response,
+		}),
+		deleteUser: builder.mutation({
+			query: (id) => ({
+				url: `zafran1User/${id}`,
+				method: 'DELETE',
+			}),
+			invalidatesTags: ['user'],
+			transformResponse: (response) => {
+				toast.success('User deleted successfully');
+				return response;
+			},
+		}),
 	}),
 });
 
-export const {useGetMyProfileQuery, useUpdateMyProfileMutation, useUpdateMyProfilePhotoMutation} =
-	userManagementApi;
+export const {
+	useGetMyProfileQuery,
+	useUpdateMyProfileMutation,
+	useUpdateMyProfilePhotoMutation,
+	useGetAllUsersQuery,
+	useDeleteUserMutation,
+} = userManagementApi;
