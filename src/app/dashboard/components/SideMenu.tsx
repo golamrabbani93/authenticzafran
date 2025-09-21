@@ -71,7 +71,7 @@ const menuItems: MenuItem[] = [
 		title: 'Banners',
 		icon: '/assets/images-dashboard/icons/10.svg',
 		children: [
-			{title: 'Banner List', href: '/dashboard/banner-list'},
+			{title: 'Banner List', href: '/dashboard/banner'},
 			{title: 'Add Banner', href: '/dashboard/add-banner'},
 		],
 	},
