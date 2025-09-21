@@ -1,6 +1,6 @@
 'use client';
 
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import ShortService from '@/components/service/ShortService';
 import RelatedProduct from '@/components/product/RelatedProduct';
 import FooterOne from '@/components/footer/FooterOne';
@@ -13,26 +13,27 @@ import 'react-toastify/dist/ReactToastify.css';
 import HeaderFive from '@/components/header/HeaderFive';
 import FooterThree from '@/components/footer/FooterThree';
 import {useWishlist} from '@/components/header/WishlistContext';
+import {useGetAllProductsQuery} from '@/redux/features/product/productApi';
+import {IProduct} from '@/types/product.types';
+import MainLoader from '@/components/Loader/MainLoader/MainLoader';
 
 const CompareElements: React.FC = () => {
 	const {slug} = useParams(); // Get the slug from URL parameters
-	const blogPost = Products.find((post) => post.slug === slug);
+	const {data: products, isLoading} = useGetAllProductsQuery(undefined);
+	const blogPost = products?.find((post: IProduct) => post.slug === slug);
 	const [quantity, setQuantity] = useState(1);
 	const {addToWishlist} = useWishlist();
 	const [wishlisted, setWishlisted] = useState(false);
-	if (!blogPost) {
-		return <div>Post not found Man!</div>;
-	}
-
+	const originalPrice = blogPost?.original_price?.split('.')[0] || '0'; // Default to '0' if undefined
 	const {addToCart} = useCart();
 	const [added, setAdded] = useState(false);
 
 	const handleAdd = () => {
 		addToCart({
 			id: Date.now(),
-			image: `${blogPost.image}`,
+			image: `${blogPost.image1}`,
 			title: blogPost.name ?? 'Default Product Title',
-			price: blogPost.discountPrice > 0 ? blogPost.discountPrice : blogPost.originalPrice,
+			price: blogPost.discount_price > 0 ? blogPost.discount_price : Number(originalPrice),
 			quantity: quantity,
 			active: true,
 		});
@@ -44,9 +45,9 @@ const CompareElements: React.FC = () => {
 	const handleWishlist = () => {
 		addToWishlist({
 			id: blogPost.id,
-			image: blogPost.image,
+			image: blogPost.image1,
 			title: blogPost.name ?? 'Default Product Title',
-			price: blogPost.discountPrice > 0 ? blogPost.discountPrice : blogPost.originalPrice,
+			price: blogPost.discount_price > 0 ? blogPost.discount_price : Number(originalPrice),
 			quantity: quantity,
 		});
 		setWishlisted(true);
@@ -54,48 +55,28 @@ const CompareElements: React.FC = () => {
 		setTimeout(() => setWishlisted(false), 3000);
 	};
 	const wishList = () => toast('Successfully Add To Wishlist !');
-	const [activeTab, setActiveTab] = useState<string>('tab1');
-	type ModalType = 'one' | 'two' | 'three' | null;
-	const [activeModal, setActiveModal] = useState<ModalType>(null);
-	const handleClose = () => setActiveModal(null);
+	const [thumbnails, setThumbnails] = useState<{id: number; src: string; alt: string}[]>([]);
 
-	const [activeImage, setActiveImage] = useState(`${blogPost.image}`);
-	const thumbnails = [
-		{
-			id: 'one',
-			src: `${blogPost.image}`,
-			alt: blogPost.name,
-		},
-		{
-			id: 'two',
-			src: `${blogPost.image}`,
-			alt: 'product-thumb-filter',
-		},
-		{
-			id: 'three',
-			src: `${blogPost.image}`,
-			alt: 'product-thumb-filter',
-		},
-	];
+	const [activeImage, setActiveImage] = useState(blogPost?.image1);
+	useEffect(() => {
+		setActiveImage(blogPost?.image1);
 
+		const thumbnails = Object.entries(blogPost ?? {})
+			.filter(([key, value]) => /^image\d+$/.test(key) && value) // keys like image1, image2 with non-null value
+			.map(([key, value], index) => ({
+				id: index,
+				src: value as string,
+				alt: `Thumbnail ${index + 1}`,
+			}));
+		setThumbnails(thumbnails);
+	}, [blogPost]);
+
+	if (isLoading) {
+		return <MainLoader />;
+	}
 	return (
 		<div>
 			<HeaderFive />
-			{/* <div className="rts-navigation-area-breadcrumb bg_light-1">
-				<div className="container">
-					<div className="row">
-						<div className="col-lg-12">
-							<div className="navigator-breadcrumb-wrapper">
-								<a href="/">Home</a>
-								<i className="fa-regular fa-chevron-right" />
-								<a className="current" href="#">
-									Product Details
-								</a>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div> */}
 
 			<div className="section-seperator bg_light-1">
 				<div className="container">
@@ -116,7 +97,7 @@ const CompareElements: React.FC = () => {
 													<div className="cursor" />
 													<div className="thumb-wrapper one filterd-items figure">
 														<div className="product-thumb">
-															<img src={activeImage} alt={blogPost.name} />
+															<img src={activeImage} alt={blogPost?.name} />
 														</div>
 													</div>
 													<div className="product-thumb-filter-group">
@@ -157,14 +138,15 @@ const CompareElements: React.FC = () => {
 														className="product-price mb--15 d-block"
 														style={{color: '#DC2626', fontWeight: 600}}
 													>
-														{blogPost.discountPrice > 0
-															? blogPost.discountPrice
-															: blogPost.originalPrice}
+														{blogPost.discount_price > 0
+															? blogPost.discount_price
+															: blogPost.original_price.split('.')[0]}{' '}
 														<span className="tk">tk</span>
-
-														{blogPost.discountPrice > 0 && (
+														{blogPost.discount_price > 0 && (
 															<>
-																<span className="old-price ml--15">{blogPost.originalPrice}</span>
+																<span className="old-price ml--15">
+																	{blogPost.original_price.split('.')[0]}
+																</span>
 																<span className="tk" style={{color: '#cfcfcf'}}>
 																	tk
 																</span>
@@ -176,12 +158,12 @@ const CompareElements: React.FC = () => {
 														{/* <span className="sku product-unipue mb--10">
 															<strong>ID:</strong> {blogPost.id}
 														</span> */}
-														<span className="catagorys product-unipue mb--10">
+														{/* <span className="catagorys product-unipue mb--10">
 															<strong>Categories:</strong> {blogPost.categories.join(', ')}
-														</span>
-														<span className="tags product-unipue mb--10">
+														</span> */}
+														{/* <span className="tags product-unipue mb--10">
 															<strong>Tags:</strong> {blogPost.tags.join(', ')}
-														</span>
+														</span> */}
 														<span className="tags product-unipue mb--10">
 															<strong>Weight:</strong> {blogPost.weight}
 														</span>

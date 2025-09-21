@@ -3,13 +3,17 @@ import React, {useEffect, useState} from 'react';
 import {Swiper, SwiperSlide} from 'swiper/react';
 import {Navigation, Autoplay} from 'swiper/modules';
 import WeeklyBestSellingMain from '@/components/product-main/WeeklyBestSellingMain';
-import products from '@/data/products.json';
+import {useGetAllProductsQuery} from '@/redux/features/product/productApi';
+import {IProduct} from '@/types/product.types';
 
 function FeatureProduct({type}: {type?: string | undefined}) {
+	const {data: products} = useGetAllProductsQuery(undefined);
 	const [displayProducts, setDisplayProducts] = useState<any[]>([]);
 
 	useEffect(() => {
-		let filtered = type ? products.filter((product) => product.type === type) : [...products];
+		let filtered = type
+			? products.filter((product: IProduct) => product.type === type)
+			: [...products];
 		let result = [...filtered];
 		// Add random products until we have at least 8
 		while (result.length < 8 && products.length > 0) {

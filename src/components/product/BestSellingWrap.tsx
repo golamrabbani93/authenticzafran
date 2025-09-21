@@ -1,8 +1,9 @@
 'use client';
 import WeeklyBestSellingMain from '@/components/product-main/WeeklyBestSellingMain';
-import products from '@/data/products.json';
-
+import {useGetAllProductsQuery} from '@/redux/features/product/productApi';
+import {IProduct} from '@/types/product.types';
 const WeeklyBestSelling = () => {
+	const {data: products} = useGetAllProductsQuery(undefined);
 	return (
 		<div>
 			<div className="popular-product-col-7-area rts-section-gapBottom container">
@@ -21,7 +22,7 @@ const WeeklyBestSelling = () => {
 									<div className="row">
 										<div className="col-lg-12">
 											<div className="row ">
-												{products?.map((product, index) => (
+												{products?.map((product: IProduct, index: number) => (
 													<div className="col-lg-2 col-md-4 col-6 " key={index}>
 														<div className="single-shopping-card-one">
 															<WeeklyBestSellingMain product={product} />

@@ -7,17 +7,7 @@ import {useCart} from '@/components/header/CartContext';
 import {useWishlist} from '@/components/header/WishlistContext';
 import {toast} from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-
-interface IProduct {
-	id: number;
-	name: string;
-	slug: string;
-	offer: string;
-	discountPrice: number;
-	original_price: string;
-	image1: string;
-	weight: string;
-}
+import {IProduct} from '@/types/product.types';
 
 const BlogGridMain = ({product}: {product: IProduct}) => {
 	if (!product) {
@@ -27,7 +17,7 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 		id,
 		name: ProductTitle,
 		slug: Slug,
-		discountPrice: Price,
+		discount_price: Price,
 		image1: ProductImage,
 		offer,
 	} = product;
@@ -44,7 +34,7 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 	const handleAdd = () => {
 		addToCart({
 			id,
-			image: ProductImage,
+			image: ProductImage ?? '',
 			title: ProductTitle ?? 'Default Product Title',
 			price: Price > 0 ? Price : Number(original_Price),
 			quantity: quantity,
@@ -58,7 +48,7 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 	const handleWishlist = () => {
 		addToWishlist({
 			id: id,
-			image: ProductImage,
+			image: ProductImage ?? '',
 			title: ProductTitle ?? 'Default Product Title',
 			price: Price > 0 ? Price : Number(original_Price),
 			quantity: quantity,
