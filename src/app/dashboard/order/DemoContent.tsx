@@ -20,17 +20,27 @@ interface DataRow {
 	provider: string;
 }
 const DemoContent: React.FC = () => {
-	const {data: orders} = useGetAllOrdersQuery(undefined);
-	console.log('🚀🚀 ~ DemoContent ~ orders:', orders);
+	const {
+		data: orders,
+		isLoading,
+		isFetching,
+	} = useGetAllOrdersQuery(undefined, {
+		refetchOnMountOrArgChange: true,
+		pollingInterval: 100000, // Refetch data every 100 seconds
+	});
 	const [selectedRows, setSelectedRows] = useState<DataRow[]>([]);
 	const [toggleCleared, setToggleCleared] = useState(false);
 	const [filterText, setFilterText] = useState('');
 	const [rowsPerPage, setRowsPerPage] = useState<number>(5);
 	const [activeFilter, setActiveFilter] = useState<string>('All');
 
+	const filteredOrders = orders?.filter((order: any) => {
+		if (activeFilter === 'All') return true;
+		return order.order_status.toLowerCase() === activeFilter.toLowerCase();
+	});
 	// ✅ Transform API orders into DataRow[]
 	const data: DataRow[] =
-		orders?.map((order: any) => ({
+		filteredOrders?.map((order: any) => ({
 			id: order.id,
 			orderNo: `#${order.id}`,
 			customer: order.customer_name,
@@ -79,7 +89,12 @@ const DemoContent: React.FC = () => {
 			cell: (row) => (
 				<span
 					style={{
-						color: row.status === 'pending' ? 'red' : 'green',
+						color:
+							row.status === 'cancelled'
+								? '#dc3545'
+								: row.status === 'pending'
+								? '#ffc107'
+								: '#28a745',
 						fontWeight: 600,
 					}}
 				>
@@ -102,10 +117,6 @@ const DemoContent: React.FC = () => {
 			),
 		},
 	];
-
-	const handleRowSelected = useCallback((state: {selectedRows: DataRow[]}) => {
-		setSelectedRows(state.selectedRows);
-	}, []);
 
 	const handleFilter = (e: ChangeEvent<HTMLInputElement>) => {
 		setFilterText(e.target.value);
@@ -135,9 +146,9 @@ const DemoContent: React.FC = () => {
 				</div>
 
 				<div className="product-top-filter-area-l">
-					<div className="left-area-button-fiulter">
-						{['All', 'Pending', 'Delivered', 'Cancelled'].map((filter) => (
-							<div
+					<div className="left-area-button-fiulter order">
+						{['All', 'Pending', 'Confirmed', 'Shipped', 'Delivered', 'Cancelled'].map((filter) => (
+							<button
 								key={filter}
 								className={`signle-product-single-button ${
 									activeFilter === filter ? 'active' : ''
@@ -145,7 +156,7 @@ const DemoContent: React.FC = () => {
 								onClick={() => handleFilterChange(filter)}
 							>
 								<span>{filter}</span>
-							</div>
+							</button>
 						))}
 					</div>
 				</div>
@@ -187,7 +198,7 @@ const DemoContent: React.FC = () => {
 
 								<DataTable
 									columns={columns}
-									data={filteredItems}
+									data={filteredItems.reverse()}
 									pagination
 									paginationPerPage={rowsPerPage}
 									paginationRowsPerPageOptions={[5, 10, 15, 20]}
@@ -197,27 +208,12 @@ const DemoContent: React.FC = () => {
 									}}
 									noDataComponent="No orders found"
 									className="table table-hover dataTable no-footer"
+									progressPending={isLoading || isFetching}
 								/>
 							</div>
 						</div>
 					</div>
 				</div>
-			</div>
-			<div className="footer-copyright">
-				<div className="left">
-					<p>Copyright © 2025 All Right Reserved.</p>
-				</div>
-				<ul>
-					<li>
-						<a href="#">Terms</a>
-					</li>
-					<li>
-						<a href="#">Privacy</a>
-					</li>
-					<li>
-						<a href="#">Help</a>
-					</li>
-				</ul>
 			</div>
 		</div>
 	);

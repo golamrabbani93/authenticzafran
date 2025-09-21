@@ -27,7 +27,30 @@ const orderManagementApi = baseApi.injectEndpoints({
 			},
 			transformResponse: (response) => response,
 		}),
+		getSingleOrder: builder.query({
+			query: (id) => {
+				return {
+					url: `zafran1Order/${id}`,
+					method: 'GET',
+				};
+			},
+			transformResponse: (response) => response,
+		}),
+		updateOrderStatus: builder.mutation({
+			query: ({id, data}) => ({
+				url: `zafran1Order/${id}`,
+				method: 'PUT',
+				body: data,
+			}),
+			invalidatesTags: ['order'],
+			transformResponse: (response) => response,
+		}),
 	}),
 });
 
-export const {useCreateOrderMutation, useGetAllOrdersQuery} = orderManagementApi;
+export const {
+	useCreateOrderMutation,
+	useGetAllOrdersQuery,
+	useGetSingleOrderQuery,
+	useUpdateOrderStatusMutation,
+} = orderManagementApi;

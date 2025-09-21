@@ -29,10 +29,7 @@ const menuItems: MenuItem[] = [
 	{
 		title: 'Order',
 		icon: '/assets/images-dashboard/icons/09.svg',
-		children: [
-			{title: 'Order', href: '/dashboard/order'},
-			{title: 'Order Details', href: '/dashboard/order-details'},
-		],
+		children: [{title: 'Order', href: '/dashboard/order'}],
 	},
 
 	// {

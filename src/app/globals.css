@@ -215,3 +215,7 @@ textarea::placeholder {
 ul.submenu.mm-collapse.mm-show {
 	display: block !important;
 }
+.order .active > span {
+	background: var(--color-primary) !important;
+	color: #fff !important;
+}
