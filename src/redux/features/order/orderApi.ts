@@ -21,7 +21,7 @@ const orderManagementApi = baseApi.injectEndpoints({
 		getAllOrders: builder.query({
 			query: () => {
 				return {
-					url: `zafran1Order/`,
+					url: `zafran1Order`,
 					method: 'GET',
 				};
 			},
