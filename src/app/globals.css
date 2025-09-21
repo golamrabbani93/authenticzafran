@@ -146,6 +146,9 @@ input::placeholder,
 textarea::placeholder {
 	color: #aaa !important;
 }
+.mobile-search-input {
+	border: none !important;
+}
 .conformation .card {
 	max-width: 500px;
 	margin: 0 auto;

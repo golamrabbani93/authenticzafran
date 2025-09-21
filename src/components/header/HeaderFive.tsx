@@ -325,6 +325,7 @@ function HeaderFive() {
 										<i className="fa-light fa-magnifying-glass" />
 									</span>
 									<input
+										className="mobile-search-input"
 										ref={inputRef}
 										type="text"
 										placeholder="Search in Zafran"
