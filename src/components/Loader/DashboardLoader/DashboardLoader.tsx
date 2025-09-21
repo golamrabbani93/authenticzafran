@@ -1,7 +1,7 @@
 const DashboardLoader = () => {
 	return (
 		<div className="d-flex justify-content-center align-items-center vh-100">
-			<div style={{width: '100px', height: '100px'}}>
+			<div style={{width: '50px', height: '50px'}}>
 				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150">
 					<path
 						fill="none"

@@ -221,13 +221,13 @@ function HeaderFive() {
 												<div className="row">
 													<div className="col-lg-12">
 														<div className="logo-search-category-wrapper style-five-call-us">
-															<a href="/" className="logo-area">
+															<Link href="/" className="logo-area">
 																<img
 																	src="/assets/images/logo/zafran-logo.png"
 																	alt="logo-main"
 																	className="logo"
 																/>
-															</a>
+															</Link>
 															<div className="category-search-wrapper style-five">
 																<form className="search-header" autoComplete="off">
 																	<input

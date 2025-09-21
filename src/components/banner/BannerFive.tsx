@@ -3,19 +3,16 @@
 import React from 'react';
 import {Swiper, SwiperSlide} from 'swiper/react';
 import {Autoplay} from 'swiper/modules';
+import {useGetAllBannersQuery} from '@/redux/features/banner/bannerApi';
+import DashboardLoader from '../Loader/DashboardLoader/DashboardLoader';
 function BannerFive() {
-	const bannerSliders = [
-		{
-			img: '/assets/images/banner/slider/1.png',
-		},
-		{
-			img: '/assets/images/banner/slider/2.png',
-		},
-		{
-			img: '/assets/images/banner/slider/3.png',
-		},
-	];
-
+	const {data: allBanners, isLoading} = useGetAllBannersQuery('');
+	const bannerSliders = allBanners?.map((banner: any) => ({
+		img: banner.image,
+	}));
+	if (isLoading) {
+		return <DashboardLoader />; // or a loading indicator
+	}
 	return (
 		<div>
 			<>
@@ -34,11 +31,11 @@ function BannerFive() {
 										}}
 										speed={1000}
 									>
-										{bannerSliders?.map((slider, index) => (
+										{bannerSliders?.map((slider: {img: string}, index: number) => (
 											<SwiperSlide key={index}>
 												<div
 													className="banner-left-five-area-start bg_image"
-													style={{backgroundImage: `url(${slider.img})`}}
+													style={{backgroundImage: `url(${slider?.img})`}}
 												>
 													<div className="inner-content-banner-five ">
 														<a href="#" className="rts-btn radious-sm with-icon">
