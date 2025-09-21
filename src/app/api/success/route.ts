@@ -12,7 +12,7 @@ export async function POST(req: NextRequest) {
 		const phone = searchParams.get('phone');
 		const address = searchParams.get('address');
 		const product = searchParams.get('product');
-
+		const provider = searchParams.get('provider');
 		//update order in database here
 		const res = await fetch('https://fitback.shop/zafran1Order/new', {
 			method: 'POST',
@@ -22,15 +22,16 @@ export async function POST(req: NextRequest) {
 				customer_email: email,
 				customer_name: name,
 				payment_amount: amount,
-				total_amount: amount,
+				total_amount: amount, //60 is shipping cost
 				customer_phone: phone,
 				delivery_address: address,
-				items_data: product,
+				items_data: JSON.parse(decodeURIComponent(product || '[]')),
 				order_status: 'pending',
 				transaction_id: tran_id,
 				payment_status: 'paid',
 				paid_at: new Date().toISOString(),
 				payment_method: 'sslcommerz',
+				provider: provider,
 			}),
 		});
 		const data = await res.json();

@@ -23,6 +23,7 @@ export default function CheckOutMain() {
 	const [DEFAULT_SHIPPING_COST, setShippingCost] = useState<number | null>(null);
 	const [onlinePaymentSelected, setOnlinePaymentSelected] = useState(false);
 	const [optionalUserData, setOptionalUserData] = useState<Partial<TUser>>({});
+	const [redirecting, setRedirecting] = useState(false);
 	//add order api
 	const [createOrder, {isLoading: isCreatingOrder}] = useCreateOrderMutation();
 	useEffect(() => {
@@ -97,6 +98,7 @@ export default function CheckOutMain() {
 	const total = subtotal + shippingCost;
 
 	const handlePayment = async () => {
+		setRedirecting(true);
 		try {
 			// Decide source of customer data
 			const customer = currentUser?.id ? userData : optionalUserData;
@@ -117,7 +119,12 @@ export default function CheckOutMain() {
 					phone: customer.phone,
 					address: customer.address,
 					id: customer.id,
-					product: cartItems.map((item) => item.id),
+					items_data: cartItems.map((item) => ({
+						product_id: item.id,
+						quantity: item.quantity,
+						price: item.price,
+					})),
+					provider: DEFAULT_SHIPPING_COST === 60 ? 'Inside Dhaka' : 'Outside Dhaka',
 				}),
 			});
 
@@ -129,6 +136,8 @@ export default function CheckOutMain() {
 			}
 		} catch (error) {
 			console.error(error);
+		} finally {
+			setRedirecting(false);
 		}
 	};
 
@@ -141,12 +150,14 @@ export default function CheckOutMain() {
 			total_amount: total,
 			customer_phone: customer.phone,
 			delivery_address: customer.address,
-			items_data: cartItems
-				.map((item) => item.id)
-				.join(',')
-				.toString(),
+			items_data: cartItems.map((item) => ({
+				product_id: item.id,
+				quantity: item.quantity,
+				price: item.price,
+			})),
 			order_status: 'pending',
 			payment_method: 'cod',
+			provider: DEFAULT_SHIPPING_COST === 60 ? 'Inside Dhaka' : 'Outside Dhaka',
 		};
 		if (currentUser?.id) {
 			// Logged-in user
@@ -298,7 +309,7 @@ export default function CheckOutMain() {
 
 								{onlinePaymentSelected ? (
 									<button type="submit" className="rts-btn btn-primary" onClick={handlePlaceOrder}>
-										Place Order
+										{redirecting && redirecting ? 'Placing Order...' : 'Place Order'}
 									</button>
 								) : (
 									<button
@@ -306,7 +317,7 @@ export default function CheckOutMain() {
 										type="submit"
 										className="rts-btn btn-primary"
 									>
-										{isCreatingOrder ? 'Placing Order...' : 'Place Order'}
+										{isCreatingOrder && isCreatingOrder ? 'Placing Order...' : 'Place Order'}
 									</button>
 								)}
 							</div>
