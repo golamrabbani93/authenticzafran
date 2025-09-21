@@ -14,7 +14,7 @@ const productManagementApi = baseApi.injectEndpoints({
 			transformResponse: (response) => response,
 		}),
 		updateProduct: builder.mutation({
-			query: ({id, ...data}) => {
+			query: ({id, data}) => {
 				console.log(data);
 				return {
 					url: `zafran1Product/${id}`,
@@ -54,6 +54,19 @@ const productManagementApi = baseApi.injectEndpoints({
 			providesTags: ['product'],
 			transformResponse: (response) => response,
 		}),
+		deleteProduct: builder.mutation({
+			query: (id) => {
+				return {
+					url: `zafran1Product/${id}`,
+					method: 'DELETE',
+				};
+			},
+			invalidatesTags: ['product'],
+			transformResponse: (response) => {
+				toast.success('Product deleted successfully');
+				return response;
+			},
+		}),
 	}),
 });
 
@@ -62,4 +75,5 @@ export const {
 	useUpdateProductMutation,
 	useCreateProductMutation,
 	useGetAllProductsQuery,
+	useDeleteProductMutation,
 } = productManagementApi;
