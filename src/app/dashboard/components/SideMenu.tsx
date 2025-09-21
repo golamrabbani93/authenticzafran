@@ -67,6 +67,14 @@ const menuItems: MenuItem[] = [
 		icon: '/assets/images-dashboard/icons/05.svg',
 		children: [{title: 'User List', href: '/dashboard/user-list'}],
 	},
+	{
+		title: 'Banners',
+		icon: '/assets/images-dashboard/icons/10.svg',
+		children: [
+			{title: 'Banner List', href: '/dashboard/banner-list'},
+			{title: 'Add Banner', href: '/dashboard/add-banner'},
+		],
+	},
 ];
 
 const SidebarMenu = () => {
