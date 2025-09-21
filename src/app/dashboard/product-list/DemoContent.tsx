@@ -1,9 +1,15 @@
 'use client';
 
-import {useGetAllProductsQuery} from '@/redux/features/product/productApi';
+import DeleteModal from '@/components/DeleteModal/DeleteModal';
+import DashboardLoader from '@/components/Loader/DashboardLoader/DashboardLoader';
+import {
+	useDeleteProductMutation,
+	useGetAllProductsQuery,
+} from '@/redux/features/product/productApi';
 import Link from 'next/link';
-import React, {useState, useRef, useEffect} from 'react';
+import React, {useState, useEffect} from 'react';
 import DataTable, {TableColumn} from 'react-data-table-component';
+import {toast} from 'react-toastify';
 
 interface Product {
 	id: number;
@@ -18,6 +24,9 @@ const ProductTable = () => {
 
 	const [products, setProducts] = useState<Product[]>([]);
 	const [filterText, setFilterText] = useState('');
+	const [isModalOpen, setModalOpen] = useState(false);
+	const [deleteProduct, {isLoading: isDeleting}] = useDeleteProductMutation();
+	const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
 
 	// Update products state when productsData changes
 	useEffect(() => {
@@ -26,11 +35,20 @@ const ProductTable = () => {
 		}
 	}, [productsData]);
 
-	const handleDelete = (id: number) => {
-		const updatedProducts = products.filter((product) => product.id !== id);
-		setProducts(updatedProducts);
+	const openDeleteModal = (id: string) => {
+		setModalOpen(true);
+		setSelectedProductId(id);
 	};
-
+	const closeDeleteModal = () => {
+		setModalOpen(false);
+	};
+	const confirmDelete = () => {
+		if (!selectedProductId) return;
+		deleteProduct(selectedProductId);
+		if (!isDeleting) {
+			closeDeleteModal();
+		}
+	};
 	const columns: TableColumn<Product>[] = [
 		{
 			name: 'Product Name',
@@ -65,17 +83,20 @@ const ProductTable = () => {
 			name: 'Action',
 			cell: (row) => (
 				<>
+					<Link href={`/dashboard/edit-product/${row.id}`}>
+						<button
+							className="edit-button btn btn-primary"
+							style={{height: '36px', width: '100px', fontSize: '14px'}}
+						>
+							Edit
+						</button>
+					</Link>
 					<button
-						className="edit-button btn btn-primary me-3 "
+						onClick={() => openDeleteModal(row.id.toString())}
+						className="delete-button btn btn-danger ms-3"
 						style={{height: '36px', width: '100px', fontSize: '14px'}}
 					>
-						Edit{' '}
-					</button>
-					<button
-						className="delete-button btn btn-danger"
-						style={{height: '36px', width: '100px', fontSize: '14px'}}
-					>
-						Delete{' '}
+						Delete
 					</button>
 				</>
 			),
@@ -87,7 +108,7 @@ const ProductTable = () => {
 	);
 
 	if (isLoading) {
-		return <div>Loading products...</div>;
+		return <DashboardLoader />;
 	}
 
 	if (isError) {
@@ -126,6 +147,13 @@ const ProductTable = () => {
 					</div>
 				</div>
 			</div>
+			<DeleteModal
+				isOpen={isModalOpen}
+				onClose={closeDeleteModal}
+				onConfirm={confirmDelete}
+				itemName="this product"
+				loader={isDeleting}
+			/>
 		</div>
 	);
 };
