@@ -14,25 +14,24 @@ const menuItems: MenuItem[] = [
 	{
 		title: 'Dashboard',
 		icon: '/assets/images-dashboard/icons/01.svg',
-		children: [
-			{title: 'Main Demo', href: '/dashboard'},
-			{title: 'Coming Soon', href: '#'},
-		],
+		href: '/dashboard',
+		children: [{title: 'Dashboard', href: '/dashboard'}],
 	},
-	// {
-	// 	title: 'Order',
-	// 	icon: '/assets/images-dashboard/icons/09.svg',
-	// 	children: [
-	// 		{title: 'Order', href: '/dashboard/order'},
-	// 		{title: 'Order Details', href: '/dashboard/order-details'},
-	// 	],
-	// },
+
 	{
 		title: 'Product',
 		icon: '/assets/images-dashboard/icons/02.svg',
 		children: [
 			{title: 'Product List', href: '/dashboard/product-list'},
 			{title: 'Add Product', href: '/dashboard/add-product'},
+		],
+	},
+	{
+		title: 'Order',
+		icon: '/assets/images-dashboard/icons/09.svg',
+		children: [
+			{title: 'Order', href: '/dashboard/order'},
+			{title: 'Order Details', href: '/dashboard/order-details'},
 		],
 	},
 
@@ -85,7 +84,7 @@ const SidebarMenu = () => {
 		// Find the index of the menu item that has a child matching the current path
 		const activeIndex = menuItems.findIndex((item) => {
 			return item.children?.some((child) => {
-				return pathname === child.href || (child.title === 'Main Demo' && pathname === '/index');
+				return pathname === child.href || (child.title === 'dashboard' && pathname === '/index');
 			});
 		});
 
