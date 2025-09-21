@@ -8,6 +8,7 @@ const messageManagementApi = baseApi.injectEndpoints({
 				url: `zafran1Contact`,
 				method: 'GET',
 			}),
+			providesTags: ['message'],
 			transformResponse: (response) => response,
 		}),
 		deleteMessage: builder.mutation({

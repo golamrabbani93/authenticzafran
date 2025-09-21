@@ -52,11 +52,11 @@ const menuItems: MenuItem[] = [
 	// 	icon: '/assets/images-dashboard/icons/07.svg',
 	// 	href: '/dashboard/review',
 	// },
-	// {
-	// 	title: 'Brand',
-	// 	icon: '/assets/images-dashboard/icons/16.svg',
-	// 	href: '/dashboard/brand',
-	// },
+	{
+		title: 'Messages',
+		icon: '/assets/images-dashboard/icons/07.svg',
+		children: [{title: 'All Messages', href: '/dashboard/message'}],
+	},
 	// {
 	// 	title: 'Payment',
 	// 	icon: '/assets/images-dashboard/icons/17.svg',
