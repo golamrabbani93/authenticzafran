@@ -7,12 +7,15 @@ import {useGetAllBannersQuery} from '@/redux/features/banner/bannerApi';
 import DashboardLoader from '../Loader/DashboardLoader/DashboardLoader';
 function BannerFive() {
 	const {data: allBanners, isLoading} = useGetAllBannersQuery('');
-	const bannerSliders = allBanners?.map((banner: any) => ({
-		img: banner.image,
-	}));
-	if (isLoading) {
-		return <DashboardLoader />; // or a loading indicator
-	}
+	const bannerSliders =
+		allBanners && Array.isArray(allBanners)
+			? allBanners.map((banner: {image: string | null}) => ({
+					img: banner.image ?? '/assets/images/banner/slider/2.png',
+			  }))
+			: [{img: '/assets/images/banner/slider/1.png'}, {img: '/assets/images/banner/slider/2.png'}];
+	// if (isLoading) {
+	// 	return <DashboardLoader />; // or a loading indicator
+	// }
 	return (
 		<div>
 			<>
