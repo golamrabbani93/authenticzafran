@@ -103,7 +103,7 @@ const menuItems: MenuItem[] = [
 		title: 'Company Contact',
 		icon: '/assets/images-dashboard/icons/10.svg',
 		children: [
-			{title: 'Company Contact', href: '/dashboard/company'},
+			{title: 'Company Contact', href: '/dashboard/company-contact'},
 			{title: 'Add Company Contact', href: '/dashboard/add-company-contact'},
 		],
 	},

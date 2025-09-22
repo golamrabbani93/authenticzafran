@@ -53,7 +53,7 @@ const AddProductPage = () => {
 									</div>
 									<div className="single-input ">
 										<label htmlFor="productName">Address</label>
-										<ZInput name="adress" label="Enter Address" type="text" />
+										<ZInput name="address" label="Enter Address" type="text" />
 									</div>
 
 									{/* <div className="row">
