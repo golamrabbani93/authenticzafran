@@ -6,6 +6,7 @@ import {clearUser, selectUser} from '@/redux/features/user/userSlice';
 import {removeToken} from '@/services/token/getToken';
 import {useRouter} from 'next/navigation';
 import Link from 'next/link';
+import {toast} from 'react-toastify';
 
 interface HeaderProps {
 	onToggleSidebar: () => void;
@@ -44,7 +45,8 @@ export default function Header({onToggleSidebar}: HeaderProps) {
 	const onclickLogout = async () => {
 		dispatch(clearUser());
 		await removeToken();
-		router.push('/');
+		window.location.href = '/';
+		toast.success('Logged out successfully');
 	};
 
 	const languages = ['English', 'Bangla', 'Hindi', 'Latin'];
@@ -71,7 +73,6 @@ export default function Header({onToggleSidebar}: HeaderProps) {
 					<button
 						className="btn btn-primary rounded-30 logout-button me-4"
 						style={{width: '100px', height: '36px', fontSize: '18px'}}
-						onClick={onclickLogout}
 					>
 						Home
 						<i className="fas fa-home ms-1" />

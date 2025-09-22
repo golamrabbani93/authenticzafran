@@ -11,6 +11,7 @@ import {checkoutSchema} from '@/schemas/checkout.schema';
 import {removeToken} from '@/services/token/getToken';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {useState} from 'react';
+import {toast} from 'react-toastify';
 
 const AccountTabs = () => {
 	const currentUser = useAppSelector(selectUser);
@@ -25,6 +26,7 @@ const AccountTabs = () => {
 			(a: {created_at: string}, b: {created_at: string}) =>
 				new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
 		);
+	console.log('🚀🚀 ~ AccountTabs ~ getMyOrders:', getMyOrders);
 
 	const [activeTab, setActiveTab] = useState('dashboard');
 
@@ -40,6 +42,7 @@ const AccountTabs = () => {
 		dispatch(clearUser());
 		await removeToken();
 		window.location.href = '/';
+		toast.success('Logged out successfully');
 	};
 	if (isLoading) return <MainLoader />;
 	return (
@@ -92,7 +95,7 @@ const AccountTabs = () => {
 											<table className="table">
 												<thead>
 													<tr>
-														<th>Order</th>
+														<th>Order ID</th>
 														<th>Date</th>
 														<th>Status</th>
 														<th>Total</th>
@@ -102,11 +105,11 @@ const AccountTabs = () => {
 												<tbody>
 													{getMyOrders?.map((order: any) => (
 														<tr key={order.id}>
-															<td>{order.id}</td>
-															<td>{new Date(order.created_at).toLocaleDateString()}</td>
-															<td>{order.order_status}</td>
+															<td>#{order.id}</td>
+															<td>{new Date(order?.created_at).toLocaleDateString()}</td>
+															<td>{order?.order_status}</td>
 															<td>
-																{order.items_data.split(',').length} items - {order.total_amount} ৳
+																{order?.items_data?.length} items - {order.total_amount} ৳
 															</td>
 															<td>
 																{order.payment_method === 'cod'
