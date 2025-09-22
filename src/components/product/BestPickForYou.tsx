@@ -2,6 +2,7 @@
 import WeeklyBestSellingMain from '@/components/product-main/WeeklyBestSellingMain';
 import {useGetAllProductsQuery} from '@/redux/features/product/productApi';
 import DashboardLoader from '../Loader/DashboardLoader/DashboardLoader';
+import BestPickSkeleton from '../Loader/Skeleton/BestPickSkeleton/BestPickSkeleton';
 
 const BestPickForYou = () => {
 	const {data: allProducts, isLoading} = useGetAllProductsQuery(undefined);
@@ -19,7 +20,7 @@ const BestPickForYou = () => {
 	];
 
 	if (isLoading) {
-		return <DashboardLoader />;
+		return <BestPickSkeleton />;
 	}
 	return (
 		<div className="popular-product-col-7-area rts-section-gapBottom container">
