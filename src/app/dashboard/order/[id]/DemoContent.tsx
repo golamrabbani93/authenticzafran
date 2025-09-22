@@ -231,7 +231,7 @@ const DemoContent: React.FC = () => {
 						</tbody>
 					</table>
 
-					<div className="buttons-area-invoice no-print mb--30">
+					{/* <div className="buttons-area-invoice no-print mb--30">
 						<button
 							className="rts-btn btn-primary radious-sm with-icon"
 							onClick={handlePrint}
@@ -258,7 +258,7 @@ const DemoContent: React.FC = () => {
 								<i className="fa-thin fa-download" />
 							</div>
 						</a>
-					</div>
+					</div> */}
 				</div>
 			</div>
 		</div>

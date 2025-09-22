@@ -13,14 +13,14 @@ interface MenuItem {
 const menuItems: MenuItem[] = [
 	{
 		title: 'Dashboard',
-		icon: '/assets/images-dashboard/icons/01.svg',
+		icon: 'far fa-game-board',
 		href: '/dashboard',
 		children: [{title: 'Dashboard', href: '/dashboard'}],
 	},
 
 	{
 		title: 'Product',
-		icon: '/assets/images-dashboard/icons/02.svg',
+		icon: 'fab fa-product-hunt',
 		children: [
 			{title: 'Product List', href: '/dashboard/product-list'},
 			{title: 'Add Product', href: '/dashboard/add-product'},
@@ -28,48 +28,24 @@ const menuItems: MenuItem[] = [
 	},
 	{
 		title: 'Order',
-		icon: '/assets/images-dashboard/icons/09.svg',
+		icon: 'far fa-box',
 		children: [{title: 'Order', href: '/dashboard/order'}],
 	},
 
-	// {
-	// 	title: 'Vendor',
-	// 	icon: '/assets/images-dashboard/icons/04.svg',
-	// 	children: [
-	// 		{title: 'Vendor Grid', href: '/dashboard/vendor-grid'},
-	// 		{title: 'Vendor List', href: '/dashboard/vendor-list'},
-	// 		{title: 'Vendor Details', href: '/dashboard/vendor-details'},
-	// 		{title: 'Create Vendors', href: '/dashboard/create-vendors'},
-	// 	],
-	// },
-	// {
-	// 	title: 'Transactions',
-	// 	icon: '/assets/images-dashboard/icons/06.svg',
-	// 	href: '/dashboard/transaction',
-	// },
-	// {
-	// 	title: 'Reviews',
-	// 	icon: '/assets/images-dashboard/icons/07.svg',
-	// 	href: '/dashboard/review',
-	// },
 	{
 		title: 'Messages',
-		icon: '/assets/images-dashboard/icons/07.svg',
+		icon: 'far fa-envelope',
 		children: [{title: 'All Messages', href: '/dashboard/message'}],
 	},
-	// {
-	// 	title: 'Payment',
-	// 	icon: '/assets/images-dashboard/icons/17.svg',
-	// 	href: '/dashboard/payment',
-	// },
+
 	{
 		title: 'Users',
-		icon: '/assets/images-dashboard/icons/05.svg',
+		icon: 'far fa-user',
 		children: [{title: 'User List', href: '/dashboard/user-list'}],
 	},
 	{
 		title: 'Banners',
-		icon: '/assets/images-dashboard/icons/10.svg',
+		icon: 'fas fa-photo-video',
 		children: [
 			{title: 'Banner List', href: '/dashboard/banner'},
 			{title: 'Add Banner', href: '/dashboard/add-banner'},
@@ -77,7 +53,7 @@ const menuItems: MenuItem[] = [
 	},
 	{
 		title: 'Bottom Banners',
-		icon: '/assets/images-dashboard/icons/10.svg',
+		icon: 'fas fa-photo-video',
 		children: [
 			{title: 'Banner List', href: '/dashboard/bottom-banner'},
 			{title: 'Add Banner', href: '/dashboard/add-bottom-banner'},
@@ -85,7 +61,7 @@ const menuItems: MenuItem[] = [
 	},
 	{
 		title: 'Videos',
-		icon: '/assets/images-dashboard/icons/10.svg',
+		icon: 'fas fa-video',
 		children: [
 			{title: 'Video List', href: '/dashboard/video'},
 			{title: 'Add Video', href: '/dashboard/create-video'},
@@ -93,7 +69,7 @@ const menuItems: MenuItem[] = [
 	},
 	{
 		title: 'Blogs',
-		icon: '/assets/images-dashboard/icons/10.svg',
+		icon: 'fas fa-blog',
 		children: [
 			{title: 'Blog List', href: '/dashboard/blog'},
 			{title: 'Add Blog', href: '/dashboard/add-blog'},
@@ -101,7 +77,7 @@ const menuItems: MenuItem[] = [
 	},
 	{
 		title: 'Company Contact',
-		icon: '/assets/images-dashboard/icons/10.svg',
+		icon: 'fas fa-address-book',
 		children: [
 			{title: 'Company Contact', href: '/dashboard/company-contact'},
 			{title: 'Add Company Contact', href: '/dashboard/add-company-contact'},
@@ -147,12 +123,11 @@ const SidebarMenu = () => {
 									handleToggle(index);
 								}}
 							>
-								<img src={item.icon} alt="icon" className="icon" />
+								<i className={item.icon}></i>
 								<p>{item.title}</p>
 							</Link>
 						) : (
 							<Link href={item.href || '#'}>
-								<img src={item.icon} alt="icon" className="icon" />
 								<p>{item.title}</p>
 							</Link>
 						)}

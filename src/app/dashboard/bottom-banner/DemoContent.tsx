@@ -45,7 +45,7 @@ const BannerTable = () => {
 						<img
 							src={row.image}
 							alt={row.name}
-							style={{width: '80px', height: '80px', objectFit: 'cover'}}
+							style={{width: '150px', height: '80px', objectFit: 'contain'}}
 						/>
 					) : (
 						<div

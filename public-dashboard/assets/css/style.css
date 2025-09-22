@@ -15004,9 +15004,9 @@ body {
 	}
 }
 
-/* .sidebar_left {
-	position: fixed;
-} */
+.sidebar_left {
+	position: absolute;
+}
 
 .sidebar_left .logo {
 	padding: 10px 26px;

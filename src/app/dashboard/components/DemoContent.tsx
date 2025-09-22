@@ -1,30 +1,25 @@
-import React from 'react'
-import ApexChartOne from "./ApexChartOne";
-import ApexChartTwo from "./ApexChartTwo";
-import TopProductCountries from "./TopProductCountries";
-import OtherBestSeller from "./OtherBestSeller";
+import React from 'react';
+import ApexChartOne from './ApexChartOne';
+import ApexChartTwo from './ApexChartTwo';
+import TopProductCountries from './TopProductCountries';
+import OtherBestSeller from './OtherBestSeller';
 
 function DemoContent() {
-    return (
-        <div>
-            <div className='body-root-inner'>
-                <div className='transection'>
-                    <div className="title-right-actioin-btn-wrapper-product-list">
-                        <h3 className="title">Overview</h3>
-                        <div className="button-wrapper">
-                            <div className="single-select">
-                                <select className="nice-select">
-                                    <option>Week</option>
-                                    <option>Month</option>
-                                    <option>Year</option>
-                                    <option>6 Month</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-                <div className="row g-5">
+	return (
+		<div>
+			<div className="body-root-inner">
+				<div className="transection">
+					<div className="title-right-actioin-btn-wrapper-product-list">
+						<h3 className="title">Zafran Admin Dashboard</h3>
+					</div>
+					<div className="row g-5">
+						<h4>
+							From your admin dashboard you can manage products, view and update orders, handle
+							customer inquiries, and oversee company information.
+						</h4>
+					</div>
+				</div>
+				{/* <div className="row g-5">
                     <div className="col-xl-3 col-lg-4 col-md-6 col-sm-6 col-12">
                         <div className="single-over-fiew-card">
                             <span className="top-main">Revenue</span>
@@ -92,9 +87,9 @@ function DemoContent() {
                     <ApexChartTwo />
                     <TopProductCountries />
                     <OtherBestSeller />
-                </div>
+                </div> */}
 
-                <div className="footer-copyright">
+				{/* <div className="footer-copyright">
                     <div className="left">
                         <p>Copyright © 2025 All Right Reserved.</p>
                     </div>
@@ -109,12 +104,10 @@ function DemoContent() {
                             <a href="#">Help</a>
                         </li>
                     </ul>
-                </div>
-
-
-            </div>
-        </div>
-    )
+                </div> */}
+			</div>
+		</div>
+	);
 }
 
-export default DemoContent
+export default DemoContent;

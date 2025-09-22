@@ -5,6 +5,7 @@ import {useAppDispatch, useAppSelector} from '@/redux/hooks';
 import {clearUser, selectUser} from '@/redux/features/user/userSlice';
 import {removeToken} from '@/services/token/getToken';
 import {useRouter} from 'next/navigation';
+import Link from 'next/link';
 
 interface HeaderProps {
 	onToggleSidebar: () => void;
@@ -66,13 +67,23 @@ export default function Header({onToggleSidebar}: HeaderProps) {
 				</div>
 			</div>
 			<div className="header-right">
+				<Link href="/" target="_blank">
+					<button
+						className="btn btn-primary rounded-30 logout-button me-4"
+						style={{width: '100px', height: '36px', fontSize: '18px'}}
+						onClick={onclickLogout}
+					>
+						Home
+						<i className="fas fa-home ms-1" />
+					</button>
+				</Link>
 				<button
-					className="btn btn-danger"
+					className="btn btn-danger rounded-30 logout-button"
 					style={{width: '100px', height: '36px', fontSize: '18px'}}
 					onClick={onclickLogout}
 				>
 					Logout
-					<i className="fa-light fa-arrow-right ms-1" />
+					<i className="fas fa-arrow-right ms-1" />
 				</button>
 				{/* Search */}
 				{/* <div
