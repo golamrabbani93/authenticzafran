@@ -2,88 +2,80 @@
 
 import DeleteModal from '@/components/DeleteModal/DeleteModal';
 import DashboardLoader from '@/components/Loader/DashboardLoader/DashboardLoader';
-import {
-	useDeleteProductMutation,
-	useGetAllProductsQuery,
-} from '@/redux/features/product/productApi';
+import {useDeleteBlogMutation, useGetAllBlogsQuery} from '@/redux/features/blog/blogApi';
 import Link from 'next/link';
 import React, {useState, useEffect} from 'react';
 import DataTable, {TableColumn} from 'react-data-table-component';
-import {toast} from 'react-toastify';
 
-interface Product {
+interface Blog {
 	id: number;
-	name: string;
-	original_price: string;
-	image1: string;
+	title: string;
+	slug: string;
+	cover_image: string;
+	author_name: string;
+	meta_title: string;
 }
 
-const ProductTable = () => {
-	// Get all product data from database
-	const {data: productsData, isLoading, isError} = useGetAllProductsQuery('');
-
-	const [products, setProducts] = useState<Product[]>([]);
+const BlogTable = () => {
+	// Get all blogs from API
+	const {data: blogsData, isLoading, isError} = useGetAllBlogsQuery('');
+	const [blogs, setBlogs] = useState<Blog[]>([]);
 	const [filterText, setFilterText] = useState('');
 	const [isModalOpen, setModalOpen] = useState(false);
-	const [deleteProduct, {isLoading: isDeleting}] = useDeleteProductMutation();
-	const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
+	const [deleteBlog, {isLoading: isDeleting}] = useDeleteBlogMutation();
+	const [selectedBlogId, setSelectedBlogId] = useState<string | null>(null);
 
-	// Update products state when productsData changes
 	useEffect(() => {
-		if (productsData && Array.isArray(productsData)) {
-			setProducts(productsData);
+		if (blogsData && Array.isArray(blogsData)) {
+			setBlogs(blogsData);
 		}
-	}, [productsData]);
+	}, [blogsData]);
 
+	// Modal handlers
 	const openDeleteModal = (id: string) => {
 		setModalOpen(true);
-		setSelectedProductId(id);
+		setSelectedBlogId(id);
 	};
 	const closeDeleteModal = () => {
 		setModalOpen(false);
 	};
 	const confirmDelete = () => {
-		if (!selectedProductId) return;
-		deleteProduct(selectedProductId);
-		if (!isDeleting) {
-			closeDeleteModal();
-		}
+		if (!selectedBlogId) return;
+		deleteBlog(selectedBlogId);
+		closeDeleteModal();
 	};
-	const columns: TableColumn<Product>[] = [
+
+	// Table columns
+	const columns: TableColumn<Blog>[] = [
 		{
-			name: 'Product Name',
-			selector: (row) => row.name,
+			name: 'Blog Title',
+			selector: (row) => row.title,
 			cell: (row) => (
 				<div className="item-image-and-name editable">
 					<img
-						src={row.image1}
-						alt="grocery"
+						src={row.cover_image}
+						alt="blog cover"
 						style={{width: '80px', height: '80px', objectFit: 'cover'}}
 					/>
-
-					<p>{row.name}</p>
+					<p>{row.title}</p>
 				</div>
 			),
 		},
-
 		{
-			name: 'Price',
-
-			selector: (row) => parseFloat(row.original_price).toFixed(2).split('.')[0],
-			cell: (row) => (
-				<>
-					<span style={{fontWeight: 'bold', fontSize: '16px'}}>
-						{parseFloat(row.original_price).toFixed(2).split('.')[0]}
-					</span>
-					৳
-				</>
-			),
+			name: 'Author',
+			selector: (row) => row.author_name,
+			cell: (row) => <span>{row.author_name}</span>,
+		},
+		{
+			name: 'Meta Title',
+			selector: (row) => row.meta_title,
+			cell: (row) => <span>{row.meta_title}</span>,
 		},
 		{
 			name: 'Action',
 			cell: (row) => (
 				<>
-					<Link href={`/dashboard/edit-product/${row.id}`}>
+					<Link href={`/dashboard/edit-blog/${row.id}`}>
 						<button
 							className="edit-button btn btn-primary"
 							style={{height: '36px', width: '100px', fontSize: '14px'}}
@@ -103,8 +95,9 @@ const ProductTable = () => {
 		},
 	];
 
-	const filteredItems = products.filter((item) =>
-		item.name.toLowerCase().includes(filterText.toLowerCase()),
+	// Filter blogs
+	const filteredItems = blogs.filter((item) =>
+		item.title.toLowerCase().includes(filterText.toLowerCase()),
 	);
 
 	if (isLoading) {
@@ -112,24 +105,25 @@ const ProductTable = () => {
 	}
 
 	if (isError) {
-		return <div>Error loading products.</div>;
+		return <div>Error loading blogs.</div>;
 	}
 
 	return (
 		<div className="body-root-inner">
 			<div className="transection">
 				<div className="title-right-actioin-btn-wrapper-product-list">
-					<h3 className="title">Product</h3>
+					<h3 className="title">Blogs</h3>
 					<div className="button-wrapper">
-						<Link href="/dashboard/add-product">
-							<button className="rts-btn btn-primary">+ Add Product</button>
+						<Link href="/dashboard/add-blog">
+							<button className="rts-btn btn-primary">+ Add Blog</button>
 						</Link>
 					</div>
 				</div>
+
 				<div className="product-top-filter-area-l">
 					<div className="left-area-button-fiulter">
 						<div className="signle-product-single-button">
-							<span>All {products.length}</span>
+							<span>All {blogs.length}</span>
 						</div>
 					</div>
 					<div className="right-area-search">
@@ -141,21 +135,24 @@ const ProductTable = () => {
 						/>
 					</div>
 				</div>
+
 				<div className="vendor-list-main-wrapper product-wrapper">
 					<div className="table-responsive">
-						<DataTable columns={columns} data={filteredItems} noDataComponent="No products found" />
+						<DataTable columns={columns} data={filteredItems} noDataComponent="No blogs found" />
 					</div>
 				</div>
 			</div>
+
+			{/* Delete Modal */}
 			<DeleteModal
 				isOpen={isModalOpen}
 				onClose={closeDeleteModal}
 				onConfirm={confirmDelete}
-				itemName="this product"
+				itemName="this blog"
 				loader={isDeleting}
 			/>
 		</div>
 	);
 };
 
-export default ProductTable;
+export default BlogTable;

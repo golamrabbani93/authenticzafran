@@ -1,4 +1,5 @@
 import {baseApi} from '@/redux/baseApi';
+import {toast} from 'react-toastify';
 
 const blogManagementApi = baseApi.injectEndpoints({
 	endpoints: (builder) => ({
@@ -41,7 +42,12 @@ const blogManagementApi = baseApi.injectEndpoints({
 				body: data,
 			}),
 			invalidatesTags: ['blog'],
-			transformResponse: (response) => response,
+			transformResponse: (response) => {
+				if (response) {
+					toast.success('Blog updated successfully');
+					return response;
+				}
+			},
 		}),
 
 		deleteBlog: builder.mutation({
@@ -50,7 +56,12 @@ const blogManagementApi = baseApi.injectEndpoints({
 				method: 'DELETE',
 			}),
 			invalidatesTags: ['blog'],
-			transformResponse: (response) => response,
+			transformResponse: (response) => {
+				if (response) {
+					toast.success('Blog deleted successfully');
+					return response;
+				}
+			},
 		}),
 	}),
 });
