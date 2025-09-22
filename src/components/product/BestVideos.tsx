@@ -1,12 +1,17 @@
 'use client';
-
-import React, {useEffect, useState} from 'react';
 import {Swiper, SwiperSlide} from 'swiper/react';
 import {Navigation, Autoplay} from 'swiper/modules';
-import videos from '@/data/videos.json';
 import VideoCard from './VideoCard';
+import {useGetAllVideosQuery} from '@/redux/features/video/videoApi';
+import BestPickSkeleton from '../Loader/Skeleton/BestPickSkeleton/BestPickSkeleton';
+import {IVideo} from '@/types/video.types';
 
 const BestVideos = () => {
+	const {data: videos, isLoading} = useGetAllVideosQuery(undefined);
+
+	if (isLoading) {
+		return <BestPickSkeleton title="Zafran Video Gallery" />;
+	}
 	return (
 		<div className="popular-product-col-7-area rts-section-gapBottom container">
 			<div className="container cover-card-main-over-white">
@@ -17,37 +22,25 @@ const BestVideos = () => {
 								<div className="row">
 									<div className="col-lg-12">
 										<div className="title-area-between">
-											<h2 className="title-left m-0 mb-2 ms-lg-4">Zafran Video Gallery</h2>
+											<h2 className="title-left m-0 mb-lg-4 ms-lg-4">Zafran Video Gallery</h2>
+											<div className="next-prev-swiper-wrapper pt-4">
+												<div className="swiper-button-prev border border-1">
+													<i className="fa-regular fa-chevron-left" />
+												</div>
+												<div className="swiper-button-next border border-1">
+													<i className="fa-regular fa-chevron-right" />
+												</div>
+											</div>
 										</div>
 									</div>
-									{/* <div className="next-prev-swiper-wrapper">
-										<div className="swiper-button-prev">
-											<i className="fa-regular fa-chevron-left" />
-										</div>
-										<div className="swiper-button-next">
-											<i className="fa-regular fa-chevron-right" />
-										</div>
-									</div> */}
 								</div>
 								<div className="row overflow-hidden">
 									<div className="col-lg-12">
 										<div>
 											<div className="row  ms-lg-2">
-												{/* {videos?.map((video, index) => (
-													<div className="col-lg-3 col-md-4 col-sm-6 col-12" key={index}>
-														<div className="single-video-card-one">
-															<VideoCard video={video} />
-														</div>
-													</div>
-												))} */}
 												<Swiper
-													// modules={[Navigation, Autoplay]}
-													// scrollbar={{hide: true}}
-													autoplay={{
-														delay: 3000,
-														disableOnInteraction: false,
-														pauseOnMouseEnter: true,
-													}}
+													modules={[Navigation, Autoplay]}
+													scrollbar={{hide: true}}
 													loop={true}
 													navigation={{
 														nextEl: '.swiper-button-next',
@@ -62,7 +55,7 @@ const BestVideos = () => {
 														840: {slidesPerView: 4, spaceBetween: 30},
 													}}
 												>
-													{videos.map((post, index) => (
+													{videos.map((post: IVideo, index: number) => (
 														<SwiperSlide key={index}>
 															<div className="single-video-card-one">
 																<VideoCard video={post} />

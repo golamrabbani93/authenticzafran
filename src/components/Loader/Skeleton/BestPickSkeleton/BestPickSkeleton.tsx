@@ -1,6 +1,6 @@
 import CardSkeleton from '../CardSkeleton';
 
-const BestPickSkeleton = () => {
+const BestPickSkeleton = ({title}: {title: string}) => {
 	return (
 		<div className="popular-product-col-7-area rts-section-gapBottom container">
 			<div className="container cover-card-main-over-white">
@@ -11,7 +11,7 @@ const BestPickSkeleton = () => {
 								<div className="row">
 									<div className="col-lg-12">
 										<div className="title-area-between">
-											<h2 className="title-left m-0 mb-2 ms-lg-4">Zafran Flash Sale</h2>
+											<h2 className="title-left m-0 mb-2 ms-lg-4">{title}</h2>
 										</div>
 									</div>
 								</div>

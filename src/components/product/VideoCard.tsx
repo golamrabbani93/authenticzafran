@@ -4,6 +4,7 @@ import {useState} from 'react';
 import YouTube, {YouTubeProps} from 'react-youtube';
 
 const VideoPlayer = ({video}: any) => {
+	console.log('🚀🚀 ~ VideoPlayer ~ video:', video);
 	const [isEnded, setIsEnded] = useState(false);
 	const [autoPlay, setAutoPlay] = useState(0);
 	const onEnd: YouTubeProps['onEnd'] = () => {
@@ -30,7 +31,7 @@ const VideoPlayer = ({video}: any) => {
 	return (
 		<div className="video-card">
 			{!isEnded ? (
-				<YouTube videoId={video.videoId} opts={opts} onEnd={onEnd} />
+				<YouTube videoId={video.video_id} opts={opts} onEnd={onEnd} />
 			) : (
 				<div className="thumbnail-container" onClick={handlePlayClick}>
 					<img src={video.thumbnail} alt={video.title} className="video-thumbnail" />

@@ -149,6 +149,9 @@ textarea::placeholder {
 .mobile-search-input {
 	border: none !important;
 }
+.quantity-edit input {
+	border: none !important;
+}
 .conformation .card {
 	max-width: 500px;
 	margin: 0 auto;

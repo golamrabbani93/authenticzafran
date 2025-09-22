@@ -20,7 +20,7 @@ const BestPickForYou = () => {
 	];
 
 	if (isLoading) {
-		return <BestPickSkeleton />;
+		return <BestPickSkeleton title="Zafran Flash Sale" />;
 	}
 	return (
 		<div className="popular-product-col-7-area rts-section-gapBottom container">

@@ -6,7 +6,7 @@ import BestPickSkeleton from '../Loader/Skeleton/BestPickSkeleton/BestPickSkelet
 const WeeklyBestSelling = () => {
 	const {data: products, isLoading} = useGetAllProductsQuery(undefined);
 	if (isLoading) {
-		return <BestPickSkeleton />;
+		return <BestPickSkeleton title="Zafran Products" />;
 	}
 	return (
 		<div>
