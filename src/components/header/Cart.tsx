@@ -6,15 +6,12 @@ import Image from 'next/image';
 import {useCart} from './CartContext';
 
 const CartDropdown: React.FC = () => {
-	const {cartItems, removeFromCart} = useCart();
+	const {cartItems} = useCart();
 
 	const activeItems = cartItems.filter((item) => item.active);
-	const total = activeItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
-	const freeShippingThreshold = 125;
-	const remaining = freeShippingThreshold - total;
 
 	return (
-		<a href="/wishlist">
+		<a href="/cart">
 			<div className="btn-border-only cart category-hover-header">
 				<i className="fa-sharp fa-regular fa-cart-shopping" />
 				{/* <span className="text">Cart</span> */}

@@ -15,6 +15,7 @@ import {zodResolver} from '@hookform/resolvers/zod';
 import {checkoutSchema} from '@/schemas/checkout.schema';
 import {TUser} from '@/types/user.types';
 import {useCreateOrderMutation} from '@/redux/features/order/orderApi';
+import SuccessModal from './SuccessModal';
 
 export default function CheckOutMain() {
 	const currentUser = useAppSelector(selectUser);
@@ -142,6 +143,7 @@ export default function CheckOutMain() {
 	};
 
 	const caseOnDelivery = async () => {
+		const modalOpen = document.getElementById('open-modal');
 		const customer = currentUser?.id ? userData : optionalUserData;
 		const data = {
 			user_id: customer.id,
@@ -164,167 +166,178 @@ export default function CheckOutMain() {
 			await createOrder(data);
 			toast.success('Order placed successfully! Please prepare the payment upon delivery.');
 			localStorage.removeItem('cart');
-			window.location.href = '/account';
+			setTimeout(() => {
+				modalOpen?.click();
+			}, 1000);
 		} else {
 			// Guest user
 			await createOrder(data);
 			toast.success('Order placed successfully! Please prepare the payment upon delivery.');
 			localStorage.removeItem('cart');
-			window.location.href = '/';
+			setTimeout(() => {
+				modalOpen?.click();
+			}, 1000);
 		}
 	};
 	if (isLoading) return <MainLoader />;
 	return (
-		<div className="checkout-area rts-section-gap">
-			<div className="container">
-				<div className="row">
-					{/* Create Account */}
-					{!currentUser?.id && (
-						<div className="col-lg-12">
-							<div className="create-account mb--30">
-								Don't Have an account?{' '}
-								<Link href="/register" className="text-decoration-underline">
-									Create an account?
-								</Link>
+		<>
+			<div className="checkout-area rts-section-gap">
+				<div className="container">
+					<div className="row">
+						{/* Create Account */}
+						{!currentUser?.id && (
+							<div className="col-lg-12">
+								<div className="create-account mb--30">
+									Don't Have an account?{' '}
+									<Link href="/register" className="text-decoration-underline">
+										Create an account?
+									</Link>
+								</div>
+							</div>
+						)}
+						{/* Left: Billing Details */}
+						<div className="col-lg-8 pr--40 order-1 order-xl-1">
+							{/* Billing Form */}
+							<div className="rts-billing-details-area">
+								<h3 className="title">Billing Details</h3>
+								<ZForm
+									onSubmit={handleInputChange}
+									defaultValues={currentUser?.id ? userData : optionalUserData}
+									resolver={zodResolver(checkoutSchema)}
+								>
+									<div className="single-input">
+										<label>Name</label>
+										<ZInput name="name" type="text" label="Your Name" />
+									</div>
+
+									<div className="single-input">
+										<label>Email</label>
+										<ZInput name="email" type="email" label="Your Email" />
+									</div>
+									<div className="single-input">
+										<label>Phone</label>
+										<ZInput name="phone" type="tel" label="Your Phone" />
+									</div>
+									<div className="single-input">
+										<label>Address</label>
+										<ZInput name="address" type="text" label="Your Address" />
+									</div>
+									<button type="submit" className="rts-btn btn-primary mb-5 mb-md-0">
+										{isUpdating ? 'Wait Updating...' : 'Update Details'}
+									</button>
+								</ZForm>
 							</div>
 						</div>
-					)}
-					{/* Left: Billing Details */}
-					<div className="col-lg-8 pr--40 order-1 order-xl-1">
-						{/* Billing Form */}
-						<div className="rts-billing-details-area">
-							<h3 className="title">Billing Details</h3>
-							<ZForm
-								onSubmit={handleInputChange}
-								defaultValues={currentUser?.id ? userData : optionalUserData}
-								resolver={zodResolver(checkoutSchema)}
-							>
-								<div className="single-input">
-									<label>Name</label>
-									<ZInput name="name" type="text" label="Your Name" />
+
+						{/* Right: Order Summary */}
+						<div className="col-lg-4 order-2 order-xl-2">
+							<h3 className="title-checkout">Your Order</h3>
+							<div className="right-card-sidebar-checkout">
+								<div className="top-wrapper">
+									<div className="product">Products</div>
+									<div className="price">Price</div>
 								</div>
 
-								<div className="single-input">
-									<label>Email</label>
-									<ZInput name="email" type="email" label="Your Email" />
-								</div>
-								<div className="single-input">
-									<label>Phone</label>
-									<ZInput name="phone" type="tel" label="Your Phone" />
-								</div>
-								<div className="single-input">
-									<label>Address</label>
-									<ZInput name="address" type="text" label="Your Address" />
-								</div>
-								<button type="submit" className="rts-btn btn-primary mb-5 mb-md-0">
-									{isUpdating ? 'Wait Updating...' : 'Update Details'}
-								</button>
-							</ZForm>
-						</div>
-					</div>
-
-					{/* Right: Order Summary */}
-					<div className="col-lg-4 order-2 order-xl-2">
-						<h3 className="title-checkout">Your Order</h3>
-						<div className="right-card-sidebar-checkout">
-							<div className="top-wrapper">
-								<div className="product">Products</div>
-								<div className="price">Price</div>
-							</div>
-
-							{cartItems.length === 0 ? (
-								<p>Your cart is empty.</p>
-							) : (
-								cartItems.map((item) => (
-									<div className="single-shop-list" key={item.id}>
-										<div className="left-area">
-											<img
-												src={item.image}
-												alt={item.title}
-												style={{
-													borderRadius: '8px',
-													objectFit: 'cover',
-													width: '50px',
-													height: '50px',
-												}}
-											/>
-											<span className="title">
-												{item.title} × {item.quantity}
+								{cartItems.length === 0 ? (
+									<p>Your cart is empty.</p>
+								) : (
+									cartItems.map((item) => (
+										<div className="single-shop-list" key={item.id}>
+											<div className="left-area">
+												<img
+													src={item.image}
+													alt={item.title}
+													style={{
+														borderRadius: '8px',
+														objectFit: 'cover',
+														width: '50px',
+														height: '50px',
+													}}
+												/>
+												<span className="title">
+													{item.title} × {item.quantity}
+												</span>
+											</div>
+											<span className="price " style={{width: '80px', textAlign: 'right'}}>
+												{item.price * item.quantity} ৳
 											</span>
 										</div>
-										<span className="price " style={{width: '80px', textAlign: 'right'}}>
-											{item.price * item.quantity} ৳
-										</span>
-									</div>
-								))
-							)}
-
-							<div className="single-shop-list">
-								<div className="left-area">
-									<span>Subtotal</span>
-								</div>
-								<span className="price">{subtotal + ' ৳'}</span>
-							</div>
-
-							<div className="single-shop-list">
-								<div className="left-area">
-									<span>Shipping</span>
-								</div>
-								<span className="price">{shippingCost} ৳</span>
-							</div>
-
-							<div className="single-shop-list">
-								<div className="left-area">
-									<span style={{fontWeight: 600, color: '#2C3C28'}}>Total Price:</span>
-								</div>
-								<span className="price" style={{color: '#629D23'}}>
-									{total} ৳
-								</span>
-							</div>
-
-							{/* Payment methods */}
-							<div className="cottom-cart-right-area">
-								<ul>
-									<li onClick={() => setOnlinePaymentSelected(false)}>
-										<input
-											type="radio"
-											id="cod"
-											name="payment"
-											checked={!onlinePaymentSelected}
-											onChange={() => setOnlinePaymentSelected(false)}
-										/>
-										<label htmlFor="cod">Cash On Delivery</label>
-									</li>
-									<li onClick={() => setOnlinePaymentSelected(true)}>
-										<input
-											type="radio"
-											id="online"
-											name="payment"
-											checked={onlinePaymentSelected}
-											onChange={() => setOnlinePaymentSelected(true)}
-										/>
-										<label htmlFor="online">Online Payment</label>
-									</li>
-								</ul>
-
-								{onlinePaymentSelected ? (
-									<button type="submit" className="rts-btn btn-primary" onClick={handlePlaceOrder}>
-										{redirecting && redirecting ? 'Placing Order...' : 'Place Order'}
-									</button>
-								) : (
-									<button
-										onClick={() => handlePlaceOrder()}
-										type="submit"
-										className="rts-btn btn-primary"
-									>
-										{isCreatingOrder && isCreatingOrder ? 'Placing Order...' : 'Place Order'}
-									</button>
+									))
 								)}
+
+								<div className="single-shop-list">
+									<div className="left-area">
+										<span>Subtotal</span>
+									</div>
+									<span className="price">{subtotal + ' ৳'}</span>
+								</div>
+
+								<div className="single-shop-list">
+									<div className="left-area">
+										<span>Shipping</span>
+									</div>
+									<span className="price">{shippingCost} ৳</span>
+								</div>
+
+								<div className="single-shop-list">
+									<div className="left-area">
+										<span style={{fontWeight: 600, color: '#2C3C28'}}>Total Price:</span>
+									</div>
+									<span className="price" style={{color: '#629D23'}}>
+										{total} ৳
+									</span>
+								</div>
+
+								{/* Payment methods */}
+								<div className="cottom-cart-right-area">
+									<ul>
+										<li onClick={() => setOnlinePaymentSelected(false)}>
+											<input
+												type="radio"
+												id="cod"
+												name="payment"
+												checked={!onlinePaymentSelected}
+												onChange={() => setOnlinePaymentSelected(false)}
+											/>
+											<label htmlFor="cod">Cash On Delivery</label>
+										</li>
+										<li onClick={() => setOnlinePaymentSelected(true)}>
+											<input
+												type="radio"
+												id="online"
+												name="payment"
+												checked={onlinePaymentSelected}
+												onChange={() => setOnlinePaymentSelected(true)}
+											/>
+											<label htmlFor="online">Online Payment</label>
+										</li>
+									</ul>
+
+									{onlinePaymentSelected ? (
+										<button
+											type="submit"
+											className="rts-btn btn-primary"
+											onClick={handlePlaceOrder}
+										>
+											{redirecting && redirecting ? 'Placing Order...' : 'Place Order'}
+										</button>
+									) : (
+										<button
+											onClick={() => handlePlaceOrder()}
+											type="submit"
+											className="rts-btn btn-primary"
+										>
+											{isCreatingOrder && isCreatingOrder ? 'Placing Order...' : 'Place Order'}
+										</button>
+									)}
+								</div>
 							</div>
 						</div>
 					</div>
 				</div>
 			</div>
-		</div>
+			<SuccessModal />
+		</>
 	);
 }
