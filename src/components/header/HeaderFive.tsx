@@ -10,48 +10,54 @@ import {useCompare} from '@/components/header/CompareContext';
 import {useRouter} from 'next/navigation';
 import Link from 'next/link';
 import products from '@/data/products.json';
+import {useAppSelector} from '@/redux/hooks';
+import {selectUser} from '@/redux/features/user/userSlice';
 
 function HeaderFive() {
 	const {compareItems} = useCompare();
+	const [user, setUser] = useState<any>(null);
+	const userdata = useAppSelector(selectUser);
 	// Countdown setup
 	useEffect(() => {
-		const countDownElements = document.querySelectorAll<HTMLElement>('.countDown');
-		const endDates: Date[] = [];
+		// const countDownElements = document.querySelectorAll<HTMLElement>('.countDown');
+		// const endDates: Date[] = [];
 
-		countDownElements.forEach((el) => {
-			const match = el.innerText.match(
-				/([0-9]{1,2})\/([0-9]{1,2})\/([0-9]{4}) ([0-9]{2}):([0-9]{2}):([0-9]{2})/,
-			);
-			if (!match) return;
+		// countDownElements.forEach((el) => {
+		// 	const match = el.innerText.match(
+		// 		/([0-9]{1,2})\/([0-9]{1,2})\/([0-9]{4}) ([0-9]{2}):([0-9]{2}):([0-9]{2})/,
+		// 	);
+		// 	if (!match) return;
 
-			const end = new Date(+match[3], +match[1] - 1, +match[2], +match[4], +match[5], +match[6]);
-			if (end > new Date()) {
-				endDates.push(end);
-				const next = calcTime(end.getTime() - new Date().getTime());
-				el.innerHTML = renderDisplay(next);
-			} else {
-				el.innerHTML = `<p class="end">Sorry, your session has expired.</p>`;
-			}
-		});
+		// 	const end = new Date(+match[3], +match[1] - 1, +match[2], +match[4], +match[5], +match[6]);
+		// 	if (end > new Date()) {
+		// 		endDates.push(end);
+		// 		const next = calcTime(end.getTime() - new Date().getTime());
+		// 		el.innerHTML = renderDisplay(next);
+		// 	} else {
+		// 		el.innerHTML = `<p class="end">Sorry, your session has expired.</p>`;
+		// 	}
+		// });
 
-		const interval = setInterval(() => {
-			countDownElements.forEach((el, i) => {
-				const end = endDates[i];
-				if (!end) return;
-				const now = new Date();
-				const diff = end.getTime() - now.getTime();
+		// const interval = setInterval(() => {
+		// 	countDownElements.forEach((el, i) => {
+		// 		const end = endDates[i];
+		// 		if (!end) return;
+		// 		const now = new Date();
+		// 		const diff = end.getTime() - now.getTime();
 
-				if (diff <= 0) {
-					el.innerHTML = `<p class="end">Sorry, your session has expired.</p>`;
-				} else {
-					const next = calcTime(diff);
-					el.innerHTML = renderDisplay(next);
-				}
-			});
-		}, 1000);
+		// 		if (diff <= 0) {
+		// 			el.innerHTML = `<p class="end">Sorry, your session has expired.</p>`;
+		// 		} else {
+		// 			const next = calcTime(diff);
+		// 			el.innerHTML = renderDisplay(next);
+		// 		}
+		// 	});
+		// }, 1000);
 
-		return () => clearInterval(interval);
-	}, []);
+		setUser(userdata);
+
+		// return () => clearInterval(interval);
+	}, [userdata]);
 
 	const calcTime = (milliseconds: number) => {
 		const secondsTotal = Math.floor(milliseconds / 1000);
@@ -192,7 +198,7 @@ function HeaderFive() {
 												<Link className="me-3" href="/contact">
 													SUPPORT
 												</Link>
-												<Link className="me-3" href="#">
+												<Link className="me-3" href="/blog">
 													BLOGS
 												</Link>
 												<Link className="me-3" href="/login">
@@ -287,10 +293,21 @@ function HeaderFive() {
 																</form>
 															</div>
 															<div className="accont-wishlist-cart-area-header">
-																<a href="/account" className="btn-border-only account">
-																	<i className="fa-light fa-user" />
-																	{/* Account */}
-																</a>
+																{user?.role === 'admin' ? (
+																	<Link
+																		className="btn-border-only account"
+																		href="/dashboard"
+																		target="_blank"
+																	>
+																		<i className="fas fa-user-cog"></i>
+																	</Link>
+																) : (
+																	<Link href="/account" className="btn-border-only account">
+																		<i className="fa-light fa-user" />
+																		{/* Account */}
+																	</Link>
+																)}
+
 																{/* <a
 																	href="/shop-compare"
 																	className="btn-border-only account compare-number"
@@ -298,6 +315,7 @@ function HeaderFive() {
 																	<i className="fa-regular fa-code-compare"></i>
 																	<span className="number">{compareItems.length}</span>
 																</a> */}
+
 																<WishList />
 																<Cart />
 															</div>
