@@ -57,10 +57,8 @@ const blogManagementApi = baseApi.injectEndpoints({
 			}),
 			invalidatesTags: ['blog'],
 			transformResponse: (response) => {
-				if (response) {
-					toast.success('Blog deleted successfully');
-					return response;
-				}
+				toast.success('Blog deleted successfully');
+				return response;
 			},
 		}),
 	}),
