@@ -83,6 +83,14 @@ const menuItems: MenuItem[] = [
 			{title: 'Add Banner', href: '/dashboard/add-bottom-banner'},
 		],
 	},
+	{
+		title: 'Videos',
+		icon: '/assets/images-dashboard/icons/10.svg',
+		children: [
+			{title: 'Video List', href: '/dashboard/video'},
+			{title: 'Add Video', href: '/dashboard/create-video'},
+		],
+	},
 ];
 
 const SidebarMenu = () => {
