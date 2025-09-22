@@ -16,7 +16,7 @@ const AddProductPage = () => {
 
 		const modifyData = {
 			title: data.title,
-			id: data.url.split('v=')[1].split('&')[0],
+			video_id: data.url.split('v=')[1].split('&')[0],
 			slug: data.title
 				.toLowerCase()
 				.replace(/ /g, '-')
