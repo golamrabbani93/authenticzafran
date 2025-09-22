@@ -99,6 +99,14 @@ const menuItems: MenuItem[] = [
 			{title: 'Add Blog', href: '/dashboard/add-blog'},
 		],
 	},
+	{
+		title: 'Company Contact',
+		icon: '/assets/images-dashboard/icons/10.svg',
+		children: [
+			{title: 'Company Contact', href: '/dashboard/company'},
+			{title: 'Add Company Contact', href: '/dashboard/add-company-contact'},
+		],
+	},
 ];
 
 const SidebarMenu = () => {

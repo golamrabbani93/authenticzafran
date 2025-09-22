@@ -14972,7 +14972,7 @@ body {
 }
 
 .sidebar_left {
-	height: 100vh;
+	height: auto;
 	padding: 16px 0;
 	border-right: 1px solid #e2e2e2;
 	width: 273px;
@@ -15004,9 +15004,9 @@ body {
 	}
 }
 
-.sidebar_left {
+/* .sidebar_left {
 	position: fixed;
-}
+} */
 
 .sidebar_left .logo {
 	padding: 10px 26px;
