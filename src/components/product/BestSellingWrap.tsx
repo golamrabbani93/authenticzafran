@@ -2,8 +2,12 @@
 import WeeklyBestSellingMain from '@/components/product-main/WeeklyBestSellingMain';
 import {useGetAllProductsQuery} from '@/redux/features/product/productApi';
 import {IProduct} from '@/types/product.types';
+import BestPickSkeleton from '../Loader/Skeleton/BestPickSkeleton/BestPickSkeleton';
 const WeeklyBestSelling = () => {
-	const {data: products} = useGetAllProductsQuery(undefined);
+	const {data: products, isLoading} = useGetAllProductsQuery(undefined);
+	if (isLoading) {
+		return <BestPickSkeleton />;
+	}
 	return (
 		<div>
 			<div className="popular-product-col-7-area rts-section-gapBottom container">
