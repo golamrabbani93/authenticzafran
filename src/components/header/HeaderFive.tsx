@@ -12,11 +12,14 @@ import Link from 'next/link';
 import products from '@/data/products.json';
 import {useAppSelector} from '@/redux/hooks';
 import {selectUser} from '@/redux/features/user/userSlice';
+import {useGetAllProductsQuery} from '@/redux/features/product/productApi';
+import {IProduct} from '@/types/product.types';
 
 function HeaderFive() {
 	const {compareItems} = useCompare();
 	const [user, setUser] = useState<any>(null);
 	const userdata = useAppSelector(selectUser);
+	const {data: products} = useGetAllProductsQuery(undefined);
 	// Countdown setup
 	useEffect(() => {
 		// const countDownElements = document.querySelectorAll<HTMLElement>('.countDown');
@@ -115,10 +118,10 @@ function HeaderFive() {
 	const inputRef = useRef<HTMLInputElement>(null);
 	useEffect(() => {
 		if (searchTerm.trim().length > 0) {
-			const filtered = products.filter((item) =>
+			const filtered = products.filter((item: IProduct) =>
 				item.name.toLowerCase().includes(searchTerm.toLowerCase()),
 			);
-			setSuggestions(filtered.slice(0, 5).map((item) => item));
+			setSuggestions(filtered.slice(0, 5).map((item: IProduct) => item));
 			setShowSuggestions(true);
 		} else {
 			setSuggestions([]);
