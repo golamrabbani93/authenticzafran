@@ -1,6 +1,10 @@
+import {useGetAllCompanyContactsQuery} from '@/redux/features/companyContact/companyContact';
 import React from 'react';
+import Skeleton from 'react-loading-skeleton';
+import {toast} from 'react-toastify';
 
 function FooterThree() {
+	const {data: companyContact, isLoading} = useGetAllCompanyContactsQuery('');
 	return (
 		<div>
 			<div className="rts-footer-area pt--80 bg_blue-footer">
@@ -10,7 +14,7 @@ function FooterThree() {
 							<div className="footer-main-content-wrapper pb--70">
 								{/* single footer area wrapper */}
 								<div className="single-footer-wized">
-									<h3 className="footer-title animated fadeIn">About Company</h3>
+									<h3 className="footer-title animated fadeIn"> Company Contact</h3>
 									<div className="call-area">
 										<div className="icon">
 											<i className="fa-solid fa-phone-rotary" />
@@ -18,48 +22,28 @@ function FooterThree() {
 										<div className="info">
 											<span>Have Question? Call Us 24/7</span>
 											<a href="#" className="number">
-												+8801711113039
+												{isLoading ? 'Loading...' : companyContact[1]?.phone || '01905050505'}
 											</a>
 										</div>
 									</div>
 									<div className="opening-hour">
 										<div className="single">
-											<p>zafranoil@yahoo.com</p>
+											{isLoading ? (
+												<Skeleton className="w-full h-4 rounded-md d-block" />
+											) : (
+												<p style={{width: '80%'}}>{companyContact[1]?.address || 'Loading...'}</p>
+											)}
 										</div>
 										<div className="single">
-											<p>
-												98/A, 3rd Colony, Mazar Road, Mirpur,
-												<br />
-												Dhaka 1216, Bangladesh
-											</p>
+											{isLoading ? (
+												<Skeleton className="w-full h-4 rounded-md d-block bg-white" />
+											) : (
+												<p> Email: {companyContact[1]?.email || 'Loading...'}</p>
+											)}
 										</div>
 									</div>
 								</div>
-								{/* single footer area wrapper */}
-								{/* single footer area wrapper */}
-								{/* <div className="single-footer-wized">
-									<h3 className="footer-title animated fadeIn">Our Stores</h3>
-									<div className="footer-nav">
-										<ul>
-											<li>
-												<a href="#">Delivery Information</a>
-											</li>
-											<li>
-												<a href="#">Privacy Policy</a>
-											</li>
-											<li>
-												<a href="#">Terms &amp; Conditions</a>
-											</li>
-											<li>
-												<a href="#">Support Center</a>
-											</li>
-											<li>
-												<a href="#">Careers</a>
-											</li>
-										</ul>
-									</div>
-								</div> */}
-								{/* single footer area wrapper */}
+
 								{/* single footer area wrapper */}
 								<div className="single-footer-wized">
 									<h3 className="footer-title animated fadeIn">Pages</h3>
@@ -80,8 +64,7 @@ function FooterThree() {
 										</ul>
 									</div>
 								</div>
-								{/* single footer area wrapper */}
-								{/* single footer area wrapper */}
+
 								<div className="single-footer-wized">
 									<h3 className="footer-title animated fadeIn">Useful Links</h3>
 									<div className="footer-nav">
@@ -103,8 +86,15 @@ function FooterThree() {
 										Subscribe to the mailing list to receive updates one <br /> the new arrivals and
 										other discounts
 									</p>
-									<form className="footersubscribe-form" action="#">
-										<input type="email" placeholder="Your email address" />
+									<form
+										className="footersubscribe-form"
+										onSubmit={(e) => {
+											e.preventDefault();
+											toast.success('Subscribed Successfully');
+											(e.target as HTMLFormElement).reset();
+										}}
+									>
+										<input type="email" placeholder="Your email address" className="text-white" />
 										<button className="rts-btn btn-primary">Subscribe</button>
 									</form>
 									<p className="dsic">I would like to receive news and special offer</p>

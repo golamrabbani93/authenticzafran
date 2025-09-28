@@ -9,8 +9,13 @@ import {zodResolver} from '@hookform/resolvers/zod';
 import {messageSchema} from '@/schemas/message.schema';
 import {FieldValues} from 'react-hook-form';
 import {useCreateMessageMutation} from '@/redux/features/message/messageApi';
+import {useGetAllCompanyContactsQuery} from '@/redux/features/companyContact/companyContact';
+import {ICompanyContact} from '@/types/companyContact.types';
+import Skeleton from 'react-loading-skeleton';
 
 export default function Home() {
+	const {data, isLoading: contactInfoLoading} = useGetAllCompanyContactsQuery('');
+
 	const [createMessage, {isLoading}] = useCreateMessageMutation();
 	const handleSubmit = async (data: FieldValues) => {
 		await createMessage(data);
@@ -48,36 +53,40 @@ export default function Home() {
 										Contact us for all your questions and opinions, or you can solve your problems
 										in a shorter time with our contact offices.
 									</p>
-									<div className="location-single-card">
-										<div className="icon">
-											<i className="fa-light fa-location-dot" />
-										</div>
-										<div className="information">
-											<h3 className="title">Head Office</h3>
-											<p>New: House # 35,Road # 16, Old: 17 Dhanmondi R/A, Dhaka</p>
-											<a href="#" className="number">
-												+88019-05050505
-											</a>
-											<a href="#" className="email">
-												zafranoil@yahoo.com
-											</a>
-										</div>
-									</div>
-									<div className="location-single-card">
-										<div className="icon">
-											<i className="fa-light fa-location-dot" />
-										</div>
-										<div className="information">
-											<h3 className="title">Factory Address</h3>
-											<p>98/A, 3rd Colony, Mazar Road, Mirpur, Dhaka 1216, Bangladesh</p>
-											<a href="#" className="number">
-												+8801711113039
-											</a>
-											<a href="#" className="email">
-												zafranoil@yahoo.com
-											</a>
-										</div>
-									</div>
+									{contactInfoLoading ? (
+										<>
+											<Skeleton
+												className=" w-full h-40 rounded-md d-block mb-3"
+												style={{height: '150px', width: '100%', backgroundColor: '#f3f4f6'}}
+											/>
+											<Skeleton
+												className="w-full h-40 rounded-md  d-block mb-3"
+												style={{height: '150px', width: '100%', backgroundColor: '#f3f4f6'}}
+											/>
+										</>
+									) : data && data.length > 0 ? (
+										<>
+											{data.map((contact: ICompanyContact) => (
+												<div key={contact.id} className="location-single-card">
+													<div className="icon">
+														<i className="fa-light fa-location-dot" />
+													</div>
+													<div className="information">
+														<h3 className="title">{contact.company_name} </h3>
+														<p>{contact.address}</p>
+														<a href={`tel:${contact.phone}`} className="number">
+															{contact.phone}
+														</a>
+														<a href={`mailto:${contact.email}`} className="email">
+															{contact.email}
+														</a>
+													</div>
+												</div>
+											))}
+										</>
+									) : (
+										<p>No contact information available.</p>
+									)}
 								</div>
 							</div>
 							<div className="col-lg-8 pl--50 pl_sm--5 pl_md--5">
