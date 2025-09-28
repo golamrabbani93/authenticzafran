@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
 		const product = searchParams.get('product');
 		const provider = searchParams.get('provider');
 		//update order in database here
-		const res = await fetch('https://fitback.shop/zafran1Order/new', {
+		const res = await fetch('https://fitback.shop/zafran3Order/new', {
 			method: 'POST',
 			headers: {'Content-Type': 'application/json'},
 			body: JSON.stringify({

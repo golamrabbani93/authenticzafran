@@ -8,7 +8,7 @@ const authManagementApi = baseApi.injectEndpoints({
 		userRegister: builder.mutation({
 			query: (data) => {
 				return {
-					url: `zafran1User/new`,
+					url: `Zafran3User/new`,
 					method: 'POST',
 					body: data,
 				};
@@ -26,7 +26,7 @@ const authManagementApi = baseApi.injectEndpoints({
 				try {
 					// 1. Fetch all users
 					const response = await baseQuery({
-						url: `zafran1User/`,
+						url: `Zafran3User/`,
 						method: 'GET',
 					});
 
