@@ -47,25 +47,25 @@
 @import url('https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 :root {
-	--color-primary: linear-gradient(135deg, #fe702f 0%, #fc5781 100%);
-	--color-secondary: #2c0b0b;
-	--color-body: #fc5781;
-	--color-heading-1: #3f1c1c;
-	--color-white: #fff5f5;
-	--color-success: #3eb75e;
-	--color-danger: #dc2626;
-	--color-warning: #ff8f3c;
-	--color-info: #1ba2db;
-	--color-facebook: #3b5997;
-	--color-twitter: #1ba1f2;
-	--color-youtube: #ed4141;
-	--color-linkedin: #0077b5;
-	--color-pinterest: #e60022;
-	--color-instagram: #c231a1;
-	--color-vimeo: #00adef;
-	--color-twitch: #6441a3;
+	--color-primary: #1E88E5;
+	--color-secondary: #0D1B2A;
+	--color-body: #778DA9;
+	--color-heading-1: #1B263B;
+	--color-white: #F5F7FA;
+	--color-success: #3EB75E;
+	--color-danger: #DC2626;
+	--color-warning: #FF8F3C;
+	--color-info: #1BA2DB;
+	--color-facebook: #3B5997;
+	--color-twitter: #1BA1F2;
+	--color-youtube: #ED4141;
+	--color-linkedin: #0077B5;
+	--color-pinterest: #E60022;
+	--color-instagram: #C231A1;
+	--color-vimeo: #00ADEF;
+	--color-twitch: #6441A3;
 	--color-discord: #7289da;
-	--color-border: #ffe1e1;
+	--color-border: #d1e3f0;
 	--p-light: 300;
 	--p-regular: 400;
 	--p-medium: 500;
@@ -15534,7 +15534,7 @@ li.with-megamenu:hover .rts-megamenu {
 	text-transform: uppercase;
 }
 .single-category-one:hover {
-	border: 1px solid #629d23;
+	border: 1px solid var(--color-primary);
 }
 
 .cover-card-main-over {
@@ -17413,7 +17413,7 @@ li.with-megamenu:hover .rts-megamenu {
 	margin-bottom: 0;
 }
 .comment-replay-area-start .single-comment-area .comment-information .top-area .replay {
-	color: #629d23;
+	color: var(--color-primary);
 	text-transform: uppercase;
 	font-size: 14px;
 	font-weight: 600;
@@ -17478,7 +17478,7 @@ li.with-megamenu:hover .rts-megamenu {
 	color: #74787c;
 }
 .single-footer-wized .call-area .info .number {
-	color: #629d23;
+	color: var(--color-primary);
 	font-size: 24px;
 	font-weight: 600;
 }
@@ -18473,7 +18473,7 @@ body.modal-open {
 }
 .single-new-offer-area .new-offer-wized-title-between .rts-btn:hover {
 	background: var(--color-heading-1);
-	color: #629d23;
+	color: var(--color-primary);
 	border: 1px solid #2c3c28;
 }
 .single-new-offer-area .new-offer-wized-title-between .title {
@@ -19255,7 +19255,7 @@ body.modal-open {
 	}
 }
 .single-store-area-start .right-content .location-area .icon {
-	background: #629d23;
+	background: var(--color-primary);
 	height: 60px;
 	width: 60px;
 	border-radius: 50%;
@@ -19276,7 +19276,7 @@ body.modal-open {
 	height: 60px;
 	width: 60px;
 	border-radius: 50%;
-	background: #629d23;
+	background: var(--color-primary);
 	content: '';
 	position: absolute;
 	left: 50%;
@@ -19667,8 +19667,8 @@ body.modal-open {
 	font-size: 14px;
 	padding: 6px 4px !important;
 	background: transparent;
-	color: #629d23;
-	border: 1px solid #629d23;
+	color: var(--color-primary);
+	border: 1px solid var(--color-primary);
 }
 
 .category-active-menu-sidebar {
@@ -20402,7 +20402,7 @@ body.modal-open {
 }
 
 .cart-total-area-start-right {
-	border: 2px solid #629d23;
+	border: 2px solid var(--color-primary);
 	border-radius: 6px;
 }
 .cart-total-area-start-right .title {
