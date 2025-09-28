@@ -5,10 +5,11 @@ import VideoCard from './VideoCard';
 import {useGetAllVideosQuery} from '@/redux/features/video/videoApi';
 import BestPickSkeleton from '../Loader/Skeleton/BestPickSkeleton/BestPickSkeleton';
 import {IVideo} from '@/types/video.types';
+import {useGetAllWebsiteTitlesQuery} from '@/redux/features/companyTitle/companyTitle';
 
 const BestVideos = () => {
 	const {data: videos, isLoading} = useGetAllVideosQuery(undefined);
-
+	const {data: allTitle, isLoading: titleLoading} = useGetAllWebsiteTitlesQuery(undefined);
 	if (isLoading) {
 		return <BestPickSkeleton title="Zafran Video Gallery" />;
 	}
@@ -22,7 +23,7 @@ const BestVideos = () => {
 								<div className="row">
 									<div className="col-lg-12">
 										<div className="title-area-between">
-											<h2 className="title-left m-0 mb-lg-4 ms-lg-4">Zafran Video Gallery</h2>
+											<h2 className="title-left m-0 mb-lg-4 ms-lg-4">{allTitle?.[1]?.title}</h2>
 											<div className="next-prev-swiper-wrapper pt-4">
 												<div className="swiper-button-prev border border-1">
 													<i className="fa-regular fa-chevron-left" />

@@ -3,8 +3,10 @@ import WeeklyBestSellingMain from '@/components/product-main/WeeklyBestSellingMa
 import {useGetAllProductsQuery} from '@/redux/features/product/productApi';
 import DashboardLoader from '../Loader/DashboardLoader/DashboardLoader';
 import BestPickSkeleton from '../Loader/Skeleton/BestPickSkeleton/BestPickSkeleton';
+import {useGetAllWebsiteTitlesQuery} from '@/redux/features/companyTitle/companyTitle';
 
 const BestPickForYou = () => {
+	const {data: allTitle, isLoading: titleLoading} = useGetAllWebsiteTitlesQuery(undefined);
 	const {data: allProducts, isLoading} = useGetAllProductsQuery(undefined);
 
 	const limit = 6;
@@ -32,7 +34,7 @@ const BestPickForYou = () => {
 								<div className="row">
 									<div className="col-lg-12">
 										<div className="title-area-between">
-											<h2 className="title-left m-0 mb-2 ms-lg-4">Zafran Flash Sale</h2>
+											<h2 className="title-left m-0 mb-2 ms-lg-4">{allTitle?.[0]?.title}</h2>
 										</div>
 									</div>
 								</div>

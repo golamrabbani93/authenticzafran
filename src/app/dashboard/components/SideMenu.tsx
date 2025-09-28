@@ -83,6 +83,14 @@ const menuItems: MenuItem[] = [
 			{title: 'Add Company Contact', href: '/dashboard/add-company-contact'},
 		],
 	},
+	{
+		title: 'Home Page Title',
+		icon: 'fas fa-heading',
+		children: [
+			{title: 'Title List', href: '/dashboard/title-list'},
+			{title: 'Add Title', href: '/dashboard/add-title'},
+		],
+	},
 ];
 
 const SidebarMenu = () => {

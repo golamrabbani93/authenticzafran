@@ -1,10 +1,25 @@
 import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
-	/* config options here */
-	// fitback.shop domain
 	images: {
-		domains: ['fitback.shop', 'localhost', 'res.cloudinary.com', 'images.unsplash.com'],
+		remotePatterns: [
+			{
+				protocol: 'https',
+				hostname: 'fitback.shop',
+			},
+			{
+				protocol: 'http',
+				hostname: 'localhost',
+			},
+			{
+				protocol: 'https',
+				hostname: 'res.cloudinary.com',
+			},
+			{
+				protocol: 'https',
+				hostname: 'images.unsplash.com',
+			},
+		],
 	},
 };
 

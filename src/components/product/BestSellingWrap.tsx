@@ -3,8 +3,10 @@ import WeeklyBestSellingMain from '@/components/product-main/WeeklyBestSellingMa
 import {useGetAllProductsQuery} from '@/redux/features/product/productApi';
 import {IProduct} from '@/types/product.types';
 import BestPickSkeleton from '../Loader/Skeleton/BestPickSkeleton/BestPickSkeleton';
+import {useGetAllWebsiteTitlesQuery} from '@/redux/features/companyTitle/companyTitle';
 const WeeklyBestSelling = () => {
 	const {data: products, isLoading} = useGetAllProductsQuery(undefined);
+	const {data: allTitle, isLoading: titleLoading} = useGetAllWebsiteTitlesQuery(undefined);
 	if (isLoading) {
 		return <BestPickSkeleton title="Zafran Products" />;
 	}
@@ -19,7 +21,7 @@ const WeeklyBestSelling = () => {
 									<div className="row">
 										<div className="col-lg-12">
 											<div className="title-area-between">
-												<h2 className="title-left m-0 mb-2 ms-lg-4">Zafran Products</h2>
+												<h2 className="title-left m-0 mb-2 ms-lg-4">{allTitle?.[2]?.title}</h2>
 											</div>
 										</div>
 									</div>
