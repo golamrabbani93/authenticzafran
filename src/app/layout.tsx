@@ -7,7 +7,6 @@ import '../../public/assets/css/style.css';
 
 import {CartProvider} from '../components/header/CartContext';
 import {WishlistProvider} from '../components/header/WishlistContext';
-import {CompareProvider} from '../components/header/CompareContext';
 
 import 'react-toastify/dist/ReactToastify.css';
 import {ToastContainer} from 'react-toastify';
@@ -53,15 +52,13 @@ export default function RootLayout({
 			>
 				<Providers>
 					<ThemeProvider>
-						<CompareProvider>
-							<WishlistProvider>
-								<CartProvider>
-									{children}
-									<BottomNav />
-									<ToastContainer position="top-right" autoClose={3000} />
-								</CartProvider>
-							</WishlistProvider>
-						</CompareProvider>
+						<WishlistProvider>
+							<CartProvider>
+								{children}
+								<BottomNav />
+								<ToastContainer position="top-right" autoClose={3000} />
+							</CartProvider>
+						</WishlistProvider>
 					</ThemeProvider>
 				</Providers>
 			</body>

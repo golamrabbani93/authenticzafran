@@ -1,5 +1,4 @@
 'use client';
-import CategoryMenu from './CategoryMenu';
 import MobileMenu from './MobileMenu';
 import {useState} from 'react';
 
@@ -60,13 +59,13 @@ const Sidebar = () => {
 								{/* mobile menu area end */}
 							</div>
 						)}
-						{activeTab === 'tab2' && (
+						{/* {activeTab === 'tab2' && (
 							<div>
 								<div className="category-btn category-hover-header menu-category">
 									<CategoryMenu />
 								</div>
 							</div>
-						)}
+						)} */}
 					</div>
 				</div>
 				{/* button area wrapper start */}

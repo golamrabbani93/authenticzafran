@@ -1,12 +1,10 @@
 'use client';
 import {useState, useEffect, useRef} from 'react';
 import Nav from './Nav';
-import CategoryMenu from './CategoryMenu';
 import Cart from './Cart';
 import WishList from './WishList';
 import BackToTop from '@/components/common/BackToTop';
 import Sidebar from './Sidebar';
-import {useCompare} from '@/components/header/CompareContext';
 import {useRouter} from 'next/navigation';
 import Link from 'next/link';
 import products from '@/data/products.json';
@@ -16,7 +14,6 @@ import {useGetAllProductsQuery} from '@/redux/features/product/productApi';
 import {IProduct} from '@/types/product.types';
 
 function HeaderFive() {
-	const {compareItems} = useCompare();
 	const [user, setUser] = useState<any>(null);
 	const userdata = useAppSelector(selectUser);
 	const {data: products} = useGetAllProductsQuery(undefined);

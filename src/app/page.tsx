@@ -22,7 +22,6 @@ export default function Home() {
 				<CartProvider>
 					<div className="index-five">
 						<ToastContainer position="top-right" autoClose={3000} />
-
 						<HeaderFive />
 						<BannerFive />
 						<FeatureCard />
@@ -31,12 +30,9 @@ export default function Home() {
 						<BestVideos />
 						{/* <FeatureCategory /> */}
 						{/* <BestDiscount /> */}
-
 						<BestSellingWrap />
-
 						{/* <RecentlyAddedTwo /> */}
 						{/* <BlogFive /> */}
-
 						<ShortService />
 						<FooterThree />
 						<BackToTop />
