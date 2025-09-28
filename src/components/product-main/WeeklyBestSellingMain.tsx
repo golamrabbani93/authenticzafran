@@ -101,7 +101,9 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 
 			<div className="body-content">
 				<a href={`/shop/${Slug}`}>
-					<h4 className="title">{ProductTitle ?? 'How to growing your business'}</h4>
+					<h4 className="title">
+						{ProductTitle.length > 35 ? `${ProductTitle.slice(0, 35)}.....` : ProductTitle}
+					</h4>
 				</a>
 				{/* <span className="availability">{weight} Pack</span> */}
 				<div className="price-area">

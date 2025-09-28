@@ -1,3 +1,4 @@
+'use client';
 import {useGetAllCompanyContactsQuery} from '@/redux/features/companyContact/companyContact';
 import React from 'react';
 import Skeleton from 'react-loading-skeleton';
@@ -107,7 +108,7 @@ function FooterThree() {
 									<ul>
 										<li>
 											<a
-												href="https://www.instagram.com/zafran_hair_growth_therapy/"
+												href={companyContact && !isLoading ? companyContact[1]?.instagram : '#'}
 												target="_blank"
 											>
 												<i className="fa-brands fa-instagram" />
@@ -119,20 +120,26 @@ function FooterThree() {
 											</a>
 										</li>
 										<li>
-											<a href="https://www.youtube.com/@zafranbangladesh" target="_blank">
+											<a
+												href={companyContact && !isLoading ? companyContact[1]?.youtube : '#'}
+												target="_blank"
+											>
 												<i className="fa-brands fa-youtube" />
 											</a>
 										</li>
 										<li>
 											<a
-												href="https://api.whatsapp.com/send?phone=8801905050505&app_absent=0"
+												href={companyContact && !isLoading ? companyContact[1]?.facebook : '#'}
 												target="_blank"
 											>
 												<i className="fa-brands fa-whatsapp" />
 											</a>
 										</li>
 										<li>
-											<a href="https://www.pinterest.com/zafranoil/" target="_blank">
+											<a
+												href={companyContact && !isLoading ? companyContact[1]?.linkedin : '#'}
+												target="_blank"
+											>
 												<i className="fa-brands fa-pinterest" />
 											</a>
 										</li>

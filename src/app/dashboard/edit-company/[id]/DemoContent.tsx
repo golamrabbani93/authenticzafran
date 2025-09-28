@@ -65,20 +65,24 @@ const AddProductPage = () => {
 										<ZInput name="address" label="Enter Address" type="text" />
 									</div>
 
-									{/* <div className="row">
-										<div className="single-input col-md-4">
-											<label htmlFor="productName">Facebook Url</label>
-											<ZInput name="facebook" label="Facebook URL" type="text" />
+									<div className="row">
+										<div className="single-input col-md-6">
+											<label htmlFor="productName">WhatsApp Url</label>
+											<ZInput name="facebook" label="WhatsApp URL" type="text" />
 										</div>
-										<div className="single-input col-md-4">
+										<div className="single-input col-md-6">
 											<label htmlFor="productName">Instagram Url</label>
 											<ZInput name="instagram" label="Instagram URL" type="text" />
 										</div>
-										<div className="single-input col-md-4">
+										<div className="single-input col-md-6">
 											<label htmlFor="productName">Youtube Url</label>
 											<ZInput name="youtube" label="Youtube URL" type="text" />
 										</div>
-									</div> */}
+										<div className="single-input col-md-6">
+											<label htmlFor="productName">Pinterest Url</label>
+											<ZInput name="linkedin" label="Pinterest URL" type="text" />
+										</div>
+									</div>
 
 									<div className="button-area-botton-wrapper-p-list">
 										<button type="submit" className="rts-btn btn-primary" disabled={isLoading}>

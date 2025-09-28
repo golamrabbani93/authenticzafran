@@ -18,8 +18,8 @@ const ProductDetails: React.FC<ModalProps> = ({show, handleClose, product}) => {
 		name: ProductTitle,
 		slug: Slug,
 		discountPrice: Price,
-		image: ProductImage,
-		originalPrice,
+		image1: ProductImage,
+		original_price: originalPrice,
 		description,
 		weight,
 		offer,
@@ -31,7 +31,7 @@ const ProductDetails: React.FC<ModalProps> = ({show, handleClose, product}) => {
 	const increaseQuantity = () => setQuantity((prev) => prev + 1);
 	const decreaseQuantity = () => setQuantity((prev) => (prev > 1 ? prev - 1 : 1));
 
-	const priceNumber = parseFloat(Price) || 0;
+	const priceNumber = parseFloat(originalPrice) || 0;
 	const totalPrice = (priceNumber * quantity).toFixed(2);
 
 	const addcart = () => toast.success('Successfully Added To Cart!');
