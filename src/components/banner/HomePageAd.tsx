@@ -1,10 +1,17 @@
 'use client';
 import {useGetAllBottomBannersQuery} from '@/redux/features/bottomBanner/bottomBannerApi';
 import Image from 'next/image';
+import Skeleton from 'react-loading-skeleton';
 
 const HomePageAd = () => {
-	const {data} = useGetAllBottomBannersQuery(undefined);
-
+	const {data, isLoading} = useGetAllBottomBannersQuery(undefined);
+	if (isLoading) {
+		return (
+			<div className="container rounded-lg overflow-hidden ">
+				<Skeleton height={150} width="100%" className=" rounded-lg" />
+			</div>
+		);
+	}
 	return (
 		<div className="container  rounded-lg overflow-hidden">
 			<Image
