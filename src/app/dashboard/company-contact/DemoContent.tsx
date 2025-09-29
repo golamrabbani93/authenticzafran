@@ -116,7 +116,7 @@ const CompanyTable = () => {
 						<span className="d-block">Do Not Delete Only Update</span>
 					</div>
 					<div className="button-wrapper d-block">
-						<Link href="/dashboard/add-company">
+						<Link href="/dashboard/add-company-contact">
 							<button className="rts-btn btn-primary">+ Add Company</button>
 						</Link>
 					</div>
