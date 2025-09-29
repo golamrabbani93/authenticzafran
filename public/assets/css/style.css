@@ -22880,7 +22880,7 @@ header.header-three .sub-dropdown .submenu.third-lvl.base {
 .rts-product-details-section .details-product-area .rating-stars-group span {
 	font-size: 14px;
 	font-weight: 400;
-	color: #61b163;
+	color:var(--color-primary);
 }
 .rts-product-details-section .details-product-area .product-title {
 	font-size: 26px;
@@ -22979,7 +22979,7 @@ header.header-three .sub-dropdown .submenu.third-lvl.base {
 }
 .rts-product-details-section .details-product-area .action-item2 .category-item .category-title {
 	font-size: 14px;
-	color: #61b163;
+	color:var(--color-primary);
 	font-weight: 500;
 }
 .rts-product-details-section .details-product-area .action-item2 .category-item i {
@@ -23002,7 +23002,7 @@ header.header-three .sub-dropdown .submenu.third-lvl.base {
 }
 .rts-product-details-section .details-product-area .action-item2 .category-item .sub-categorys a {
 	font-size: 14px;
-	color: #61b163;
+	color:var(--color-primary);
 	font-weight: 500;
 }
 .rts-product-details-section
@@ -23069,7 +23069,7 @@ header.header-three .sub-dropdown .submenu.third-lvl.base {
 	background: #d4d4d4;
 }
 .rts-product-details-section .details-product-area .action-item2 .color-item2 .color.green {
-	background: #61b163;
+	background:var(--color-primary);
 }
 .rts-product-details-section .details-product-area .action-item2 .color-item2 .color.red {
 	background: #ff6262;
@@ -23079,7 +23079,7 @@ header.header-three .sub-dropdown .submenu.third-lvl.base {
 }
 .rts-product-details-section .details-product-area .action-item2 .color-item2 .color-name {
 	font-size: 14px;
-	color: #61b163;
+	color:var(--color-primary);
 }
 .rts-product-details-section .details-product-area .action-item2 .color-item2 .color-arrow {
 	margin-left: auto;
@@ -23114,7 +23114,7 @@ header.header-three .sub-dropdown .submenu.third-lvl.base {
 }
 .rts-product-details-section .details-product-area .action-item2 .product-brands a {
 	font-size: 14px;
-	color: #61b163;
+	color:var(--color-primary);
 	margin-bottom: 10px;
 	font-weight: 500;
 }
@@ -23173,7 +23173,7 @@ header.header-three .sub-dropdown .submenu.third-lvl.base {
 }
 .rts-product-details-section .details-product-area .action-item3 .category-item .category-title {
 	font-size: 14px;
-	color: #61b163;
+	color:var(--color-primary);
 	font-weight: 500;
 }
 .rts-product-details-section .details-product-area .action-item3 .category-item i {
@@ -23196,7 +23196,7 @@ header.header-three .sub-dropdown .submenu.third-lvl.base {
 }
 .rts-product-details-section .details-product-area .action-item3 .category-item .sub-categorys a {
 	font-size: 14px;
-	color: #61b163;
+	color:var(--color-primary);
 	font-weight: 500;
 }
 .rts-product-details-section
@@ -23251,7 +23251,7 @@ header.header-three .sub-dropdown .submenu.third-lvl.base {
 }
 .rts-product-details-section .details-product-area .action-item3 .color-item2 .color-name {
 	font-size: 14px;
-	color: #61b163;
+	color:var(--color-primary);
 }
 .rts-product-details-section .details-product-area .action-item3 .color-item2 .color-arrow {
 	margin-left: auto;
@@ -23286,7 +23286,7 @@ header.header-three .sub-dropdown .submenu.third-lvl.base {
 }
 .rts-product-details-section .details-product-area .action-item3 .product-brands a {
 	font-size: 14px;
-	color: #61b163;
+	color:var(--color-primary);
 	margin-bottom: 10px;
 	font-weight: 500;
 }

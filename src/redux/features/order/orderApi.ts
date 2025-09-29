@@ -5,7 +5,7 @@ const orderManagementApi = baseApi.injectEndpoints({
 		createOrder: builder.mutation({
 			query: (data) => {
 				return {
-					url: `zafran3Order/new`,
+					url: `Zafran3Order/new`,
 					method: 'POST',
 					body: data,
 				};
@@ -20,7 +20,7 @@ const orderManagementApi = baseApi.injectEndpoints({
 		getAllOrders: builder.query({
 			query: () => {
 				return {
-					url: `zafran3Order`,
+					url: `Zafran3Order`,
 					method: 'GET',
 				};
 			},
@@ -29,7 +29,7 @@ const orderManagementApi = baseApi.injectEndpoints({
 		getSingleOrder: builder.query({
 			query: (id) => {
 				return {
-					url: `zafran3Order/${id}`,
+					url: `Zafran3Order/${id}`,
 					method: 'GET',
 				};
 			},
@@ -37,7 +37,7 @@ const orderManagementApi = baseApi.injectEndpoints({
 		}),
 		updateOrderStatus: builder.mutation({
 			query: ({id, data}) => ({
-				url: `zafran3Order/${id}`,
+				url: `Zafran3Order/${id}`,
 				method: 'PUT',
 				body: data,
 			}),

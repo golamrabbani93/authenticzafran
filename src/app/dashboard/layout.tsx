@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-	title: 'Zafran Brand Dashboard',
+	title: 'Authentic Zafran Dashboard',
 	description: 'Bangladesh No. 1 Online Hair Oil Shop',
 	icons: {
 		icon: [

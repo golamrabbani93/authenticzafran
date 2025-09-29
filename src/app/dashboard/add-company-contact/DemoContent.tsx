@@ -77,7 +77,7 @@ const AddProductPage = () => {
 
 									<div className="button-area-botton-wrapper-p-list">
 										<button type="submit" className="rts-btn btn-primary" disabled={isLoading}>
-											{isLoading ? 'Saving...' : 'Save Product'}
+											{isLoading ? 'Saving...' : 'Save Contact Info'}
 										</button>
 									</div>
 								</ZForm>
