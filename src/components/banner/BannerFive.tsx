@@ -4,7 +4,7 @@ import React from 'react';
 import {Swiper, SwiperSlide} from 'swiper/react';
 import {Autoplay} from 'swiper/modules';
 import {useGetAllBannersQuery} from '@/redux/features/banner/bannerApi';
-import DashboardLoader from '../Loader/DashboardLoader/DashboardLoader';
+import BannerSkeleton from './BannerSkeleton';
 function BannerFive() {
 	const {data: allBanners, isLoading} = useGetAllBannersQuery('');
 	const bannerSliders =
@@ -13,9 +13,9 @@ function BannerFive() {
 					img: banner.image ?? '/assets/images/banner/slider/2.png',
 			  }))
 			: [{img: '/assets/images/banner/slider/1.png'}, {img: '/assets/images/banner/slider/2.png'}];
-	// if (isLoading) {
-	// 	return <DashboardLoader />; // or a loading indicator
-	// }
+	if (isLoading) {
+		return <BannerSkeleton />; // or a loading indicator
+	}
 	return (
 		<div>
 			<>
@@ -59,24 +59,9 @@ function BannerFive() {
 							</div>
 							<div className="col-lg-2">
 								<div className="banner-five-right-content bg_image">
-									{/* <div className="content-area">
-										<a href="#" className="rts-btn btn-primary">
-											Weekend Discount
-										</a>
-										<h3 className="title">
-											Strawberry Water Drinks
-											<span>Flavors Awesome</span>
-										</h3>
-										<a href="/shop" className="shop-now-goshop-btn">
-											<span className="text">Shop Now</span>
-											<div className="plus-icon">
-												<i className="fa-sharp fa-regular fa-plus" />
-											</div>
-											<div className="plus-icon">
-												<i className="fa-sharp fa-regular fa-plus" />
-											</div>
-										</a>
-									</div> */}
+									<video autoPlay loop muted playsInline className="video-bg">
+										<source src="/assets/images/banner/zafran-side-2.mp4" type="video/mp4" />
+									</video>
 								</div>
 							</div>
 						</div>
