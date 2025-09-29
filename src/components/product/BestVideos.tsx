@@ -11,7 +11,7 @@ const BestVideos = () => {
 	const {data: videos, isLoading} = useGetAllVideosQuery(undefined);
 	const {data: allTitle, isLoading: titleLoading} = useGetAllWebsiteTitlesQuery(undefined);
 	if (isLoading) {
-		return <BestPickSkeleton title="Zafran Video Gallery" />;
+		return <BestPickSkeleton />;
 	}
 	return (
 		<div className="popular-product-col-7-area rts-section-gapBottom container">

@@ -5,7 +5,7 @@ const videoManagementApi = baseApi.injectEndpoints({
 	endpoints: (builder) => ({
 		getAllVideos: builder.query({
 			query: () => ({
-				url: `zafran1Video`,
+				url: `Zafran3Video`,
 				method: 'GET',
 			}),
 			providesTags: ['video'],
@@ -13,7 +13,7 @@ const videoManagementApi = baseApi.injectEndpoints({
 		}),
 		deleteVideo: builder.mutation({
 			query: (id) => ({
-				url: `zafran1Video/${id}`,
+				url: `Zafran3Video/${id}`,
 				method: 'DELETE',
 			}),
 			invalidatesTags: ['video'],
@@ -24,7 +24,7 @@ const videoManagementApi = baseApi.injectEndpoints({
 		}),
 		createVideo: builder.mutation({
 			query: (data) => ({
-				url: `zafran1Video/new`,
+				url: `Zafran3Video/new`,
 				method: 'POST',
 				body: data,
 			}),

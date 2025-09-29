@@ -8,7 +8,7 @@ const WeeklyBestSelling = () => {
 	const {data: products, isLoading} = useGetAllProductsQuery(undefined);
 	const {data: allTitle, isLoading: titleLoading} = useGetAllWebsiteTitlesQuery(undefined);
 	if (isLoading) {
-		return <BestPickSkeleton title="Zafran Products" />;
+		return <BestPickSkeleton />;
 	}
 	return (
 		<div>

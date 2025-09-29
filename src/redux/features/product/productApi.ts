@@ -6,7 +6,7 @@ const productManagementApi = baseApi.injectEndpoints({
 		getSingleProduct: builder.query({
 			query: (id) => {
 				return {
-					url: `zafran1Product/${id}`,
+					url: `Zafran3Product/${id}`,
 					method: 'GET',
 				};
 			},
@@ -16,7 +16,7 @@ const productManagementApi = baseApi.injectEndpoints({
 		updateProduct: builder.mutation({
 			query: ({id, data}) => {
 				return {
-					url: `zafran1Product/${id}`,
+					url: `Zafran3Product/${id}`,
 					method: 'PUT',
 					body: data,
 				};
@@ -32,7 +32,7 @@ const productManagementApi = baseApi.injectEndpoints({
 		createProduct: builder.mutation({
 			query: (data) => {
 				return {
-					url: `zafran1Product/new`,
+					url: `Zafran3Product/new`,
 					method: 'POST',
 					body: data,
 				};
@@ -46,7 +46,7 @@ const productManagementApi = baseApi.injectEndpoints({
 		getAllProducts: builder.query({
 			query: () => {
 				return {
-					url: `zafran1Product`,
+					url: `Zafran3Product`,
 					method: 'GET',
 				};
 			},
@@ -56,7 +56,7 @@ const productManagementApi = baseApi.injectEndpoints({
 		deleteProduct: builder.mutation({
 			query: (id) => {
 				return {
-					url: `zafran1Product/${id}`,
+					url: `Zafran3Product/${id}`,
 					method: 'DELETE',
 				};
 			},

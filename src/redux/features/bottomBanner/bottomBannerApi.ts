@@ -5,7 +5,7 @@ const bottomBannerManagementApi = baseApi.injectEndpoints({
 	endpoints: (builder) => ({
 		getAllBottomBanners: builder.query({
 			query: () => ({
-				url: `zafran1BottomBanner`,
+				url: `Zafran3BottomBanner`,
 				method: 'GET',
 			}),
 			providesTags: ['BottomBanners'],
@@ -13,7 +13,7 @@ const bottomBannerManagementApi = baseApi.injectEndpoints({
 		}),
 		deleteBottomBanner: builder.mutation({
 			query: (id) => ({
-				url: `zafran1BottomBanner/${id}`,
+				url: `Zafran3BottomBanner/${id}`,
 				method: 'DELETE',
 			}),
 			invalidatesTags: ['BottomBanners'],
@@ -24,7 +24,7 @@ const bottomBannerManagementApi = baseApi.injectEndpoints({
 		}),
 		createBottomBanner: builder.mutation({
 			query: (data) => ({
-				url: `zafran1BottomBanner/new`,
+				url: `Zafran3BottomBanner/new`,
 				method: 'POST',
 				body: data,
 			}),
