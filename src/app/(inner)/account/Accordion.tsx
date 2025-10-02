@@ -26,7 +26,6 @@ const AccountTabs = () => {
 			(a: {created_at: string}, b: {created_at: string}) =>
 				new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
 		);
-	console.log('🚀🚀 ~ AccountTabs ~ getMyOrders:', getMyOrders);
 
 	const [activeTab, setActiveTab] = useState('dashboard');
 

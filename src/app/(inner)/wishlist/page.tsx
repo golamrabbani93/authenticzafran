@@ -1,8 +1,8 @@
 'use client';
-import HeaderOne from '@/components/header/HeaderOne';
+
 import ShortService from '@/components/service/ShortService';
 import CartMain from './CartMain';
-import FooterOne from '@/components/footer/FooterOne';
+
 import HeaderFive from '@/components/header/HeaderFive';
 import FooterThree from '@/components/footer/FooterThree';
 

@@ -1,7 +1,7 @@
 'use client';
-import HeaderOne from '@/components/header/HeaderOne';
+
 import ShortService from '@/components/service/ShortService';
-import FooterOne from '@/components/footer/FooterOne';
+
 import {useParams} from 'next/navigation';
 import {useGetAllBlogsQuery} from '@/redux/features/blog/blogApi';
 import DashboardLoader from '@/components/Loader/DashboardLoader/DashboardLoader';

@@ -3,8 +3,6 @@
 import {useEffect, useState} from 'react';
 import ShortService from '@/components/service/ShortService';
 import RelatedProduct from '@/components/product/RelatedProduct';
-import FooterOne from '@/components/footer/FooterOne';
-import Products from '@/data/products.json';
 import {useParams} from 'next/navigation';
 
 import {useCart} from '@/components/header/CartContext';
