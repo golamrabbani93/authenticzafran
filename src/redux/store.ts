@@ -12,7 +12,7 @@ import {
 } from 'redux-persist';
 import createWebStorage from 'redux-persist/lib/storage/createWebStorage';
 import {baseApi} from './baseApi';
-
+import languageReducer from './features/language/languageSlice';
 // Create a noop storage for non-browser environments
 const createNoopStorage = () => {
 	return {
@@ -33,6 +33,7 @@ const storage = typeof window !== 'undefined' ? createWebStorage('local') : crea
 // Combine all reducers
 const rootReducer = combineReducers({
 	user: userSlice,
+	language: languageReducer,
 	[baseApi.reducerPath]: baseApi.reducer,
 });
 
@@ -40,7 +41,7 @@ const rootReducer = combineReducers({
 const persistConfig = {
 	key: 'root',
 	storage,
-	whitelist: ['wishlistJobs', 'user'], // Only persist these slices
+	whitelist: ['wishlistJobs', 'user', 'language'], // Only persist these slices
 };
 
 // Create a persisted reducer

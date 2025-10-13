@@ -1,14 +1,16 @@
 'use client';
 import WeeklyBestSellingMain from '@/components/product-main/WeeklyBestSellingMain';
 import {useGetAllProductsQuery} from '@/redux/features/product/productApi';
-import DashboardLoader from '../Loader/DashboardLoader/DashboardLoader';
+
 import BestPickSkeleton from '../Loader/Skeleton/BestPickSkeleton/BestPickSkeleton';
 import {useGetAllWebsiteTitlesQuery} from '@/redux/features/companyTitle/companyTitle';
+import {useAppSelector} from '@/redux/hooks';
+import {selectLanguage} from '@/redux/features/language/languageSlice';
 
 const BestPickForYou = () => {
 	const {data: allTitle, isLoading: titleLoading} = useGetAllWebsiteTitlesQuery(undefined);
 	const {data: allProducts, isLoading} = useGetAllProductsQuery(undefined);
-
+	const language = useAppSelector(selectLanguage);
 	const limit = 6;
 	const hairProducts = Array.isArray(allProducts)
 		? allProducts.filter((product) => product.type.toLowerCase() === 'hair')
@@ -22,7 +24,7 @@ const BestPickForYou = () => {
 	];
 
 	if (isLoading) {
-		return <BestPickSkeleton />;
+		return <BestPickSkeleton title="Zafran Flash Sale" />;
 	}
 	return (
 		<div className="popular-product-col-7-area rts-section-gapBottom container">
@@ -34,7 +36,9 @@ const BestPickForYou = () => {
 								<div className="row">
 									<div className="col-lg-12">
 										<div className="title-area-between">
-											<h2 className="title-left m-0 mb-2 ms-lg-4">{allTitle?.[0]?.title}</h2>
+											<h2 className="title-left m-0 mb-2 ms-lg-4">
+												{language === 'en' ? allTitle?.[0]?.title : allTitle?.[0]?.b_title}
+											</h2>
 										</div>
 									</div>
 								</div>

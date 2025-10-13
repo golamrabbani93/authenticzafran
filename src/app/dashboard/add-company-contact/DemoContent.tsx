@@ -38,22 +38,34 @@ const AddProductPage = () => {
 							<div className="input-main-wrapper">
 								<ZForm onSubmit={handleSubmit}>
 									<div className="row">
-										<div className="single-input col-md-4">
-											<label htmlFor="productName">Office Name</label>
+										<div className="single-input col-md-6">
+											<label htmlFor="productName">English Office Name</label>
 											<ZInput name="company_name" label="Office Name" type="text" />
 										</div>
-										<div className="single-input col-md-4">
-											<label htmlFor="productName">Phone </label>
+										<div className="single-input col-md-6">
+											<label htmlFor="productName">Bangla Office Name</label>
+											<ZInput name="b_company_name" label="Office Name" type="text" />
+										</div>
+										<div className="single-input col-md-6">
+											<label htmlFor="productName">English Phone </label>
 											<ZInput name="phone" label="Phone" type="text" />
 										</div>
-										<div className="single-input col-md-4">
-											<label htmlFor="productName">email </label>
+										<div className="single-input col-md-6">
+											<label htmlFor="productName">Bangla Phone </label>
+											<ZInput name="b_phone" label="Phone" type="text" />
+										</div>
+										<div className="single-input col-md-12">
+											<label htmlFor="productName">Email </label>
 											<ZInput name="email" label="Email" type="text" />
 										</div>
-									</div>
-									<div className="single-input ">
-										<label htmlFor="productName">Address</label>
-										<ZInput name="address" label="Enter Address" type="text" />
+										<div className="single-input col-md-6">
+											<label htmlFor="productName">English Address</label>
+											<ZInput name="address" label="Enter Address" type="text" />
+										</div>
+										<div className="single-input col-md-6">
+											<label htmlFor="productName">Bangla Address</label>
+											<ZInput name="b_address" label="Enter Address" type="text" />
+										</div>
 									</div>
 
 									<div className="row">

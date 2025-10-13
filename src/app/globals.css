@@ -225,3 +225,28 @@ ul.submenu.mm-collapse.mm-show {
 	background: var(--color-primary) !important;
 	color: #fff !important;
 }
+
+.language-select {
+	padding: 0.5rem 1rem;
+	border-radius: 8px;
+	color: white;
+	font-weight: 500 !important;
+	border: none !important;
+	cursor: pointer !important;
+	transition: opacity 0.3s ease, transform 0.2s ease !important;
+	outline: none !important;
+}
+
+.language-select:hover {
+	transform: scale(1.02) !important;
+	cursor: pointer !important;
+}
+.language-select > option {
+	color: #0a0a0a;
+	cursor: pointer !important;
+}
+
+.language-selector-container {
+	display: flex;
+	align-items: center;
+}

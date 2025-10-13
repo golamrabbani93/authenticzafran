@@ -1,6 +1,8 @@
 export interface IProduct {
 	id: number;
 	name: string;
+	b_name: string;
+	b_description: string;
 	slug: string;
 	offer?: string;
 	discount_price?: any;

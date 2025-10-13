@@ -41,7 +41,11 @@ export const getCurrentUser = async () => {
 		// Optional: fetch additional user info
 		const userInformation = await fetchUserInformation(decoded.id);
 
-		if (userInformation && userInformation.role === decoded.role) {
+		if (
+			userInformation &&
+			userInformation.role === decoded.role &&
+			userInformation.email === decoded.email
+		) {
 			return userInformation; // return user object
 		}
 

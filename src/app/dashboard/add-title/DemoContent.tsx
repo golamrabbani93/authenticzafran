@@ -39,13 +39,17 @@ const AddProductPage = () => {
 							<div className="input-main-wrapper">
 								<ZForm onSubmit={handleSubmit}>
 									<div className="row">
-										<div className="single-input col-md-6">
+										<div className="single-input col-md-12">
 											<label htmlFor="productName">Page name</label>
 											<ZInput name="page_name" label="Page Name" type="text" />
 										</div>
 										<div className="single-input col-md-6">
-											<label htmlFor="productName">Title </label>
+											<label htmlFor="productName">English Title </label>
 											<ZInput name="title" label="Title" type="text" />
+										</div>
+										<div className="single-input col-md-6">
+											<label htmlFor="productName">Bangla Title </label>
+											<ZInput name="b_title" label="Title" type="text" />
 										</div>
 									</div>
 

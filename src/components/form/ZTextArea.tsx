@@ -26,7 +26,9 @@ export default function ZTextArea({name, isReadOnly = false, disabled = false}: 
 				className={`${disabled ? '!bg-gray-200' : ''}`}
 			/>
 			{errors[name]?.message && (
-				<span className="text-danger text-sm mt-1">{String(errors[name]?.message)}</span>
+				<span className="text-danger mt-1" style={{fontSize: '12px'}}>
+					{String(errors[name]?.message)}
+				</span>
 			)}
 		</div>
 	);

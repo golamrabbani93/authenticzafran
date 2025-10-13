@@ -9,12 +9,14 @@ import {IBlog} from '@/types/blog.types';
 import HeaderFive from '@/components/header/HeaderFive';
 import FooterThree from '@/components/footer/FooterThree';
 import Link from 'next/link';
+import {useAppSelector} from '@/redux/hooks';
+import {selectLanguage} from '@/redux/features/language/languageSlice';
 
 export default function Home() {
 	const {slug} = useParams(); // Get the slug from URL parameters
 	const {data: Posts, isLoading} = useGetAllBlogsQuery(undefined);
 	const blogPost = Posts?.find((post: IBlog) => post.slug === slug);
-
+	const language = useAppSelector(selectLanguage);
 	if (isLoading) {
 		return <DashboardLoader />;
 	}
@@ -47,16 +49,26 @@ export default function Home() {
 										<div className="single">
 											<i className="fa-solid fa-clock" />
 											<span>
-												{new Date(blogPost.created_at).toLocaleDateString('en-US', {
-													year: 'numeric',
-													month: 'long',
-													day: 'numeric',
-												})}
+												{language === 'en'
+													? new Date(blogPost.created_at).toLocaleDateString('en-US', {
+															year: 'numeric',
+															month: 'long',
+															day: 'numeric',
+													  })
+													: new Date(blogPost.created_at).toLocaleDateString('bn-BD', {
+															year: 'numeric',
+															month: 'long',
+															day: 'numeric',
+													  })}
 											</span>
 										</div>
 									</div>
-									<h1 className="title">{blogPost.title}</h1>
-									<p className="disc">{blogPost.content || 'No description available.'}</p>
+									<h1 className="title">{language === 'en' ? blogPost.title : blogPost.b_title}</h1>
+									<p className="disc">
+										{language === 'en'
+											? blogPost.content
+											: blogPost.b_content || 'No description available.'}
+									</p>
 
 									{/* Author Info */}
 									<div className="blog-details-author">
@@ -79,7 +91,7 @@ export default function Home() {
 						{/* Sidebar */}
 						<div className="col-lg-4 pl--60 order-lg-2 order-md-2 order-sm-2 order-2 pl_md--10 pl_sm--10 rts-sticky-column-item">
 							<div className="blog-sidebar-single-wized with-title">
-								<h4 className="title">Latest Post</h4>
+								<h4 className="title">{language === 'en' ? 'Latest Post' : 'সর্বশেষ পোস্ট'}</h4>
 								<div className="latest-post-small-area-wrapper">
 									{[...Posts]?.reverse()?.map((post: IBlog, idx: number) => (
 										<div className="single-latest-post-area" key={idx}>
@@ -94,15 +106,23 @@ export default function Home() {
 												<div className="icon-top-area">
 													<i className="fa-light fa-clock" />
 													<span>
-														{new Date(post.created_at).toLocaleDateString('en-US', {
-															year: 'numeric',
-															month: '2-digit',
-															day: 'numeric',
-														})}
+														{language === 'en'
+															? new Date(post.created_at).toLocaleDateString('en-US', {
+																	year: 'numeric',
+																	month: '2-digit',
+																	day: 'numeric',
+															  })
+															: new Date(post.created_at).toLocaleDateString('bn-BD', {
+																	year: 'numeric',
+																	month: '2-digit',
+																	day: 'numeric',
+															  })}
 													</span>
 												</div>
 												<Link href={`/blog/${post.slug}`}>
-													<h5 className="title-sm-blog">{post.title}</h5>
+													<h5 className="title-sm-blog">
+														{language === 'en' ? post.title : post.b_title}
+													</h5>
 												</Link>
 											</div>
 										</div>

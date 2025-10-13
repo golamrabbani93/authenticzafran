@@ -48,6 +48,8 @@ const AddProductPage = () => {
 			cover_image: data.image1,
 			meta_title: data.title,
 			meta_description: data.title,
+			b_title: data.b_title,
+			b_content: data.b_content,
 		};
 
 		const formData = new FormData();
@@ -83,19 +85,27 @@ const AddProductPage = () => {
 							<div className="input-main-wrapper">
 								<ZForm onSubmit={handleSubmit} resolver={zodResolver(blogSchema)}>
 									<div className="row">
-										<div className="single-input col-md-6">
-											<label htmlFor="productName">Blog Title</label>
+										<div className="single-input col-md-4">
+											<label htmlFor="productName">English Blog Title</label>
 											<ZInput name="title" label="Blog Title" type="text" />
 										</div>
-										<div className="single-input col-md-6">
+										<div className="single-input col-md-4">
+											<label htmlFor="productName">Bangla Blog Title</label>
+											<ZInput name="b_title" label="Blog Title" type="text" />
+										</div>
+										<div className="single-input col-md-4">
 											<label htmlFor="productName">Author Name</label>
 											<ZInput name="author_name" label="Author Name" type="text" />
 										</div>
 									</div>
 
 									<div className="single-input">
-										<label htmlFor="productName">Blog Content</label>
+										<label htmlFor="productName">English Blog Content</label>
 										<ZTextArea name="content" />
+									</div>
+									<div className="single-input">
+										<label htmlFor="productName">Bangla Blog Content</label>
+										<ZTextArea name="b_content" />
 									</div>
 
 									<div className="row">

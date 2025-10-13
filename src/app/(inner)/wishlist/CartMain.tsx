@@ -5,10 +5,12 @@ import {useCart} from '@/components/header/CartContext';
 
 import {toast} from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import {useAppSelector} from '@/redux/hooks';
+import {selectLanguage} from '@/redux/features/language/languageSlice';
 
 const CartMain = () => {
 	const {wishlistItems, removeFromWishlist, updateItemQuantity} = useWishlist();
-
+	const language = useAppSelector(selectLanguage);
 	const [coupon, setCoupon] = useState('');
 	const [discount, setDiscount] = useState(0);
 	const [couponMessage, setCouponMessage] = useState('');
@@ -52,15 +54,16 @@ const CartMain = () => {
 	const {addToCart} = useCart();
 	const handleAdd = (item: any) => {
 		addToCart({
-			id: Date.now(),
+			id: item.id,
 			image: item.image,
-			title: item.name ?? 'Default Product Title',
+			title: item.title ?? 'Default Product Title',
 			price: parseFloat(item.price ?? '0'),
 			quantity: 1,
 			active: true,
+			b_name: item.b_name,
 		});
 	};
-	const addcart = () => toast('Successfully Add To Cart!');
+	const addcart = () => toast(language === 'en' ? 'Added to cart' : 'কার্টে যোগ করা হয়েছে');
 
 	return (
 		<div className="rts-cart-area rts-section-gap bg_light-1">
@@ -90,19 +93,19 @@ const CartMain = () => {
 						<div className="rts-cart-list-area">
 							<div className="single-cart-area-list head item-child">
 								<div className="product-main">
-									<p>Products</p>
+									<p>{language === 'en' ? 'Products' : 'পণ্য'}</p>
 								</div>
 								<div className="price">
-									<p>Price</p>
+									<p>{language === 'en' ? 'Price' : 'মূল্য'}</p>
 								</div>
 								<div className="quantity">
-									<p>Quantity</p>
+									<p>{language === 'en' ? 'Quantity' : 'পরিমাণ'}</p>
 								</div>
 								<div className="subtotal">
-									<p>SubTotal</p>
+									<p>{language === 'en' ? 'SubTotal' : 'সাবটোটাল'}</p>
 								</div>
 								<div className="subtotal">
-									<p>Add to Cart</p>
+									<p>{language === 'en' ? 'Add to Cart' : 'যোগ করুন'}</p>
 								</div>
 							</div>
 
@@ -119,12 +122,11 @@ const CartMain = () => {
 											<img src={item.image} alt="shop" />
 										</div>
 										<div className="information">
-											<h6 className="title">{item.title}</h6>
-											<span>SKU:SKUZNFER</span>
+											<h6 className="title">{language === 'en' ? item.title : item.b_name}</h6>
 										</div>
 									</div>
 									<div className="price">
-										<p>${item.price.toFixed(2)}</p>
+										<p>{item.price.toFixed(2)}৳</p>
 									</div>
 									<div className="quantity">
 										<div className="quantity-edit">
@@ -148,7 +150,7 @@ const CartMain = () => {
 										</div>
 									</div>
 									<div className="subtotal">
-										<p>${(item.price * item.quantity).toFixed(2)}</p>
+										<p>{(item.price * item.quantity).toFixed(2)}৳</p>
 									</div>
 									<div className="button-area">
 										<a
@@ -160,7 +162,9 @@ const CartMain = () => {
 												addcart();
 											}}
 										>
-											<div className="btn-text">Add to Cart</div>
+											<div className="btn-text">
+												{language === 'en' ? 'Add to Cart' : 'যোগ করুন'}
+											</div>
 											<div className="arrow-icon">
 												<i className="fa-regular fa-cart-shopping" />
 											</div>
@@ -175,7 +179,7 @@ const CartMain = () => {
 							{/* Coupon + Clear */}
 							<div className="bottom-cupon-code-cart-area">
 								<button onClick={clearCart} className="rts-btn btn-primary mr--50">
-									Clear All
+									{language === 'en' ? 'Clear Wishlist' : 'ইচ্ছেতালিকা পরিষ্কার করুন'}
 								</button>
 							</div>
 						</div>

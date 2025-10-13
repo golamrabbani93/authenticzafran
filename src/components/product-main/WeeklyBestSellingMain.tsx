@@ -8,14 +8,18 @@ import {useWishlist} from '@/components/header/WishlistContext';
 import {toast} from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import {IProduct} from '@/types/product.types';
+import {useAppSelector} from '@/redux/hooks';
+import {selectLanguage} from '@/redux/features/language/languageSlice';
 
 const BlogGridMain = ({product}: {product: IProduct}) => {
+	const language = useAppSelector(selectLanguage);
 	if (!product) {
 		return null;
 	}
 	const {
 		id,
 		name: ProductTitle,
+		b_name,
 		slug: Slug,
 		discount_price: Price,
 		image1: ProductImage,
@@ -39,6 +43,7 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 			price: Price > 0 ? Price : Number(original_Price),
 			quantity: quantity,
 			active: true,
+			b_name: b_name,
 		});
 		setAdded(true);
 		setQuantity(1);
@@ -52,14 +57,21 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 			title: ProductTitle ?? 'Default Product Title',
 			price: Price > 0 ? Price : Number(original_Price),
 			quantity: quantity,
+			b_name: b_name,
 		});
 		setWishlisted(true);
 		setQuantity(1);
 		setTimeout(() => setWishlisted(false), 3000);
 	};
 
-	const addcart = () => toast('Successfully Add To Cart !');
-	const wishList = () => toast('Successfully Add To Wishlist !');
+	const addcart = () =>
+		toast(language === 'en' ? 'Successfully Add To Cart !' : 'কার্টে সফলভাবে যোগ করা হয়েছে !');
+	const wishList = () =>
+		toast(
+			language === 'en'
+				? 'Successfully Add To Wishlist !'
+				: 'পছন্দের তালিকায় সফলভাবে যোগ করা হয়েছে !',
+		);
 
 	return (
 		<>
@@ -80,7 +92,7 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 					<span
 						className="single-action openuptip message-show-action"
 						data-flow="up"
-						title="Add To Wishlist"
+						title={language === 'en' ? 'Add To Wishlist' : 'পছন্দ করুন'}
 						onClick={() => {
 							handleWishlist();
 							wishList();
@@ -91,7 +103,7 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 					<span
 						className="single-action openuptip cta-quickview product-details-popup-btn ms-1"
 						data-flow="up"
-						title="Quick View"
+						title={language === 'en' ? 'Quick View' : 'দ্রুত দেখুন'}
 						onClick={() => setActiveModal('two')}
 					>
 						<i className="fa-regular fa-eye" />
@@ -102,7 +114,13 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 			<div className="body-content">
 				<a href={`/shop/${Slug}`}>
 					<h4 className="title">
-						{ProductTitle.length > 35 ? `${ProductTitle.slice(0, 35)}.....` : ProductTitle}
+						{language === 'en'
+							? ProductTitle.length > 35
+								? `${ProductTitle.slice(0, 35)}.....`
+								: ProductTitle
+							: b_name.length > 35
+							? `${b_name.slice(0, 35)}.....`
+							: b_name}
 					</h4>
 				</a>
 				{/* <span className="availability">{weight} Pack</span> */}
@@ -115,12 +133,12 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 							</span>
 							<div className="previous">
 								{`${original_Price}`}
-								<span className="tk">TK</span>
+								<span className="tk">৳</span>
 							</div>
 						</>
 					) : (
 						<div className="current">
-							{`${original_Price}`} <span className="tk">TK</span>
+							{`${original_Price}`} <span className="tk">৳</span>
 						</div>
 					)}
 				</div>
@@ -156,7 +174,12 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 							addcart();
 						}}
 					>
-						<div className="btn-text">{added ? 'Added' : 'Add'}</div>
+						{language === 'en' && <div className="btn-text">{added ? 'Added' : 'Add'}</div>}
+						{language === 'bn' && (
+							<div className="btn-text" style={{fontSize: '12px'}}>
+								কিনুন
+							</div>
+						)}
 						<div className="arrow-icon">
 							<i className={added ? 'fa-solid fa-check' : 'fa-regular fa-cart-shopping'} />
 						</div>

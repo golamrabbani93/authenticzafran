@@ -7,6 +7,7 @@ import {
 import {useGetAllProductsQuery} from '@/redux/features/product/productApi';
 import {ItemsDaum} from '@/types/order.types';
 import {IProduct} from '@/types/product.types';
+import Link from 'next/link';
 import {useParams} from 'next/navigation';
 import React, {useEffect, useRef, useState} from 'react';
 import {toast} from 'react-toastify';
@@ -231,10 +232,11 @@ const DemoContent: React.FC = () => {
 						</tbody>
 					</table>
 
-					{/* <div className="buttons-area-invoice no-print mb--30">
-						<button
+					<div className="buttons-area-invoice no-print mb--30">
+						<Link
+							href={`/invoice/${orderData.id}`}
+							target="_blank"
 							className="rts-btn btn-primary radious-sm with-icon"
-							onClick={handlePrint}
 							type="button"
 						>
 							<div className="btn-text">Print Now</div>
@@ -244,21 +246,8 @@ const DemoContent: React.FC = () => {
 							<div className="arrow-icon">
 								<i className="fa-regular fa-print" />
 							</div>
-						</button>
-						<a
-							href="/assets/images/invoice/invoice.pdf"
-							download="invoice.pdf"
-							className="rts-btn btn-primary radious-sm with-icon"
-						>
-							<div className="btn-text">Download</div>
-							<div className="arrow-icon">
-								<i className="fa-thin fa-download" />
-							</div>
-							<div className="arrow-icon">
-								<i className="fa-thin fa-download" />
-							</div>
-						</a>
-					</div> */}
+						</Link>
+					</div>
 				</div>
 			</div>
 		</div>

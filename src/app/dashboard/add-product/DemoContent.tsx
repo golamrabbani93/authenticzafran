@@ -62,9 +62,15 @@ const AddProductPage = () => {
 
 							<div className="input-main-wrapper">
 								<ZForm onSubmit={handleSubmit} resolver={zodResolver(productSchema)}>
-									<div className="single-input">
-										<label htmlFor="productName">Product Name</label>
-										<ZInput name="name" label="Product Name" type="text" />
+									<div className="row">
+										<div className="single-input col-md-6 col-12">
+											<label htmlFor="productName">Product English Name</label>
+											<ZInput name="name" label="Product English Name" type="text" />
+										</div>
+										<div className="single-input col-md-6 col-12">
+											<label htmlFor="productName">Product Bangla Name</label>
+											<ZInput name="b_name" label="Product Bangla Name" type="text" />
+										</div>
 									</div>
 									<div className="row">
 										<div className="single-input col-md-4">
@@ -81,9 +87,15 @@ const AddProductPage = () => {
 										</div>
 									</div>
 
-									<div className="single-input">
-										<label htmlFor="productName">Short Description</label>
-										<ZTextArea name="description" />
+									<div className="row">
+										<div className="single-input col-md-6 col-12">
+											<label htmlFor="productName">English Short Description</label>
+											<ZTextArea name="description" />
+										</div>
+										<div className="single-input col-md-6 col-12">
+											<label htmlFor="productName">Bangla Short Description</label>
+											<ZTextArea name="b_description" />
+										</div>
 									</div>
 									<h2 className="title">
 										Image Uploader

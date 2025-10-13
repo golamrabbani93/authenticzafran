@@ -2,10 +2,12 @@
 import React, {useState, useEffect, EventHandler} from 'react';
 import {useCart} from '@/components/header/CartContext';
 import {toast} from 'react-toastify';
+import {useAppSelector} from '@/redux/hooks';
+import {selectLanguage} from '@/redux/features/language/languageSlice';
 
 const CartMain = () => {
 	const {cartItems, removeFromCart, updateItemQuantity} = useCart();
-
+	const language = useAppSelector(selectLanguage);
 	const [coupon, setCoupon] = useState('');
 	const [discount, setDiscount] = useState(0);
 	const [couponMessage, setCouponMessage] = useState('');
@@ -76,16 +78,16 @@ const CartMain = () => {
 						<div className="rts-cart-list-area">
 							<div className="single-cart-area-list head">
 								<div className="product-main">
-									<p>Products</p>
+									<p>{language === 'en' ? 'Products' : 'পণ্য'}</p>
 								</div>
 								<div className="price">
-									<p>Price</p>
+									<p>{language === 'en' ? 'Price' : 'মূল্য'}</p>
 								</div>
 								<div className="quantity">
-									<p>Quantity</p>
+									<p>{language === 'en' ? 'Quantity' : 'পরিমাণ'}</p>
 								</div>
 								<div className="subtotal">
-									<p>SubTotal</p>
+									<p>{language === 'en' ? 'SubTotal' : 'সাবটোটাল'}</p>
 								</div>
 							</div>
 
@@ -102,8 +104,7 @@ const CartMain = () => {
 											<img src={item.image} alt="shop" />
 										</div>
 										<div className="information">
-											<h6 className="title">{item.title}</h6>
-											<span>SKU:SKUZNFER</span>
+											<h6 className="title">{language === 'en' ? item.title : item.b_name}</h6>
 										</div>
 									</div>
 									<div className="price">
@@ -158,7 +159,7 @@ const CartMain = () => {
 									)}
 								</form> */}
 								<button onClick={clearCart} className="rts-btn btn-primary mr--50">
-									Clear All
+									{language === 'en' ? 'Clear Cart' : 'কার্ট পরিষ্কার করুন'}
 								</button>
 							</div>
 						</div>
@@ -169,11 +170,11 @@ const CartMain = () => {
 						<div className="cart-total-area-start-right">
 							<h5 className="title">Cart Totals</h5>
 							<div className="subtotal">
-								<span>Subtotal</span>
+								<span>{language === 'en' ? 'Subtotal' : 'সাবটোটাল'}</span>
 								<h6 className="price">{subtotal} ৳</h6>
 							</div>
 							<div className="shipping">
-								<span>Shipping</span>
+								<span>{language === 'en' ? 'Shipping' : 'শিপিং'}</span>
 								<ul>
 									<li>
 										<input
@@ -184,7 +185,9 @@ const CartMain = () => {
 											checked={selectedOption === 60}
 											onChange={handleChange}
 										/>
-										<label htmlFor="s-option">Inside Dhaka-60৳</label>
+										<label htmlFor="s-option">
+											{language === 'en' ? 'Inside Dhaka-60৳' : 'ঢাকার ভিতরে-60৳'}
+										</label>
 									</li>
 									<li>
 										<input
@@ -195,13 +198,15 @@ const CartMain = () => {
 											checked={selectedOption === 120}
 											onChange={handleChange}
 										/>
-										<label htmlFor="t-option">Outside Dhaka-120৳</label>
+										<label htmlFor="t-option">
+											{language === 'en' ? 'Outside Dhaka-120৳' : 'ঢাকার বাইরে-120৳'}
+										</label>
 									</li>
 								</ul>
 							</div>
 							<div className="bottom">
 								<div className="wrapper">
-									<span>Total</span>
+									<span>{language === 'en' ? 'Total' : 'মোট'}</span>
 									<h6 className="price">{finalTotal} ৳</h6>
 								</div>
 								<div className="button-area">
@@ -210,11 +215,13 @@ const CartMain = () => {
 											className="rts-btn btn-primary w-100"
 											onClick={() => toast.error('Your cart is empty!')}
 										>
-											Proceed to Checkout
+											{language === 'en' ? 'Proceed to Checkout' : 'চেকআউট করুন'}
 										</button>
 									) : (
 										<a href={`/checkout`}>
-											<button className="rts-btn btn-primary w-100">Proceed to Checkout</button>
+											<button className="rts-btn btn-primary w-100">
+												{language === 'en' ? 'Proceed to Checkout' : 'চেকআউট করুন'}
+											</button>
 										</a>
 									)}
 								</div>

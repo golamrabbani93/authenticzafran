@@ -6,16 +6,18 @@ import ZForm from '@/components/form/ZForm';
 import ZInput from '@/components/form/ZInput';
 import ZTextArea from '@/components/form/ZTextArea';
 import {zodResolver} from '@hookform/resolvers/zod';
-import {messageSchema} from '@/schemas/message.schema';
+import {messageSchema, messageSchemaBangla} from '@/schemas/message.schema';
 import {FieldValues} from 'react-hook-form';
 import {useCreateMessageMutation} from '@/redux/features/message/messageApi';
 import {useGetAllCompanyContactsQuery} from '@/redux/features/companyContact/companyContact';
 import {ICompanyContact} from '@/types/companyContact.types';
 import Skeleton from 'react-loading-skeleton';
+import {useAppSelector} from '@/redux/hooks';
+import {selectLanguage} from '@/redux/features/language/languageSlice';
 
 export default function Home() {
 	const {data, isLoading: contactInfoLoading} = useGetAllCompanyContactsQuery('');
-
+	const language = useAppSelector(selectLanguage);
 	const [createMessage, {isLoading}] = useCreateMessageMutation();
 	const handleSubmit = async (data: FieldValues) => {
 		await createMessage(data);
@@ -29,10 +31,12 @@ export default function Home() {
 				<div className="rts-contact-main-wrapper-banner bg_image">
 					<div className="container">
 						<div className="row">
-							<div className="co-lg-12">
+							<div className="col-lg-12">
 								<div className="contact-banner-content">
-									<h1 className="title">Ask Us Question</h1>
-									{/* <p className="disc">
+									<h1 className="title">
+										{language === 'en' ? 'Ask Us Question' : 'আমাদের প্রশ্ন করুন'}
+									</h1>
+									{/* <p className="disc">  
 										Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque pretium mollis
 										ex, vel interdum augue faucibus sit amet. Proin tempor purus ac suscipit...
 									</p> */}
@@ -48,10 +52,15 @@ export default function Home() {
 						<div className="row">
 							<div className="col-lg-4">
 								<div className="contact-left-area-main-wrapper">
-									<h2 className="title">You can ask us questions !</h2>
+									<h2 className="title">
+										{language === 'en'
+											? 'You can ask us questions !'
+											: 'আপনি আমাদের কাছে প্রশ্ন করতে পারেন!'}
+									</h2>
 									<p className="disc">
-										Contact us for all your questions and opinions, or you can solve your problems
-										in a shorter time with our contact offices.
+										{language === 'en'
+											? 'Feel free to reach out to us with any questions or inquiries you may have. Our team is here to assist you and provide the information you need.'
+											: 'আপনার যেকোনো প্রশ্ন বা অনুসন্ধানের জন্য আমাদের সাথে যোগাযোগ করতে বিনা দ্বিধায়। আমাদের দল আপনাকে সহায়তা করতে এবং আপনার প্রয়োজনীয় তথ্য সরবরাহ করতে এখানে রয়েছে।'}
 									</p>
 									{contactInfoLoading ? (
 										<>
@@ -72,10 +81,12 @@ export default function Home() {
 														<i className="fa-light fa-location-dot" />
 													</div>
 													<div className="information">
-														<h3 className="title">{contact.company_name} </h3>
-														<p>{contact.address}</p>
+														<h3 className="title">
+															{language === 'en' ? contact.company_name : contact.b_company_name}{' '}
+														</h3>
+														<p>{language === 'en' ? contact.address : contact.b_address}</p>
 														<a href={`tel:${contact.phone}`} className="number">
-															{contact.phone}
+															{language === 'en' ? contact.phone : contact.b_phone || '01905050505'}
 														</a>
 														<a href={`mailto:${contact.email}`} className="email">
 															{contact.email}
@@ -112,23 +123,50 @@ export default function Home() {
 									<div className="row">
 										<div className="col-lg-7 pr--30 pr_md--10 pr_sm--5">
 											<div className="contact-form-wrapper-1">
-												<h3 className="title mb--50">Fill Up The Form If You Have Any Question</h3>
+												<h3 className="title mb--50">
+													{language === 'en'
+														? 'Fill Up The Form If You Have Any Question'
+														: 'যদি আপনার কোন প্রশ্ন থাকে তবে ফর্মটি পূরণ করুন'}
+												</h3>
 												<div className="contact-form-1">
-													<ZForm onSubmit={handleSubmit} resolver={zodResolver(messageSchema)}>
+													<ZForm
+														onSubmit={handleSubmit}
+														resolver={zodResolver(
+															language === 'en' ? messageSchema : messageSchemaBangla,
+														)}
+													>
 														<div className="contact-form-wrapper--half-area">
 															<div className="single">
-																<ZInput name="name" label="Name" type="text" />
+																<ZInput
+																	name="name"
+																	label={language === 'en' ? 'Name' : 'নাম'}
+																	type="text"
+																/>
 															</div>
 															<div className="single">
-																<ZInput name="email" label="Email" type="email" />
+																<ZInput
+																	name="email"
+																	label={language === 'en' ? 'Email' : 'ইমেইল'}
+																	type="email"
+																/>
 															</div>
 														</div>
 														<div className="single-select">
-															<ZInput name="subject" label="Subject" type="text" />
+															<ZInput
+																name="subject"
+																label={language === 'en' ? 'Subject' : 'বিষয়'}
+																type="text"
+															/>
 														</div>
 														<ZTextArea name="message" />
 														<button type="submit" className="rts-btn btn-primary mt--20">
-															{isLoading ? 'Sending...' : 'Send Message'}
+															{isLoading
+																? language === 'en'
+																	? 'Sending...'
+																	: 'পাঠানো হচ্ছে...'
+																: language === 'en'
+																? 'Send Message'
+																: 'বার্তা পাঠান'}
 														</button>
 													</ZForm>
 												</div>

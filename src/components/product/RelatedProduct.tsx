@@ -5,11 +5,13 @@ import {Navigation, Autoplay} from 'swiper/modules';
 import WeeklyBestSellingMain from '@/components/product-main/WeeklyBestSellingMain';
 import {useGetAllProductsQuery} from '@/redux/features/product/productApi';
 import {IProduct} from '@/types/product.types';
+import {useAppSelector} from '@/redux/hooks';
+import {selectLanguage} from '@/redux/features/language/languageSlice';
 
 function FeatureProduct({type}: {type?: string | undefined}) {
 	const {data: products} = useGetAllProductsQuery(undefined);
 	const [displayProducts, setDisplayProducts] = useState<any[]>([]);
-
+	const language = useAppSelector(selectLanguage);
 	useEffect(() => {
 		let filtered = type
 			? products.filter((product: IProduct) => product.type === type)
@@ -33,7 +35,9 @@ function FeatureProduct({type}: {type?: string | undefined}) {
 					<div className="row">
 						<div className="col-lg-12">
 							<div className="title-area-between">
-								<h2 className="title-left">Related Product</h2>
+								<h2 className="title-left">
+									{language === 'en' ? 'Related Product' : 'সম্পর্কিত পণ্য'}
+								</h2>
 								<div className="next-prev-swiper-wrapper">
 									<div className="swiper-button-prev">
 										<i className="fa-regular fa-chevron-left" />

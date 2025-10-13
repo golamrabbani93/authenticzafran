@@ -28,10 +28,8 @@ const DemoContent: React.FC = () => {
 		refetchOnMountOrArgChange: true,
 		pollingInterval: 100000, // Refetch data every 100 seconds
 	});
-	const [selectedRows, setSelectedRows] = useState<DataRow[]>([]);
-	const [toggleCleared, setToggleCleared] = useState(false);
 	const [filterText, setFilterText] = useState('');
-	const [rowsPerPage, setRowsPerPage] = useState<number>(5);
+	const [rowsPerPage, setRowsPerPage] = useState<number>(20);
 	const [activeFilter, setActiveFilter] = useState<string>('All');
 
 	const filteredOrders = orders?.filter((order: any) => {
@@ -174,7 +172,7 @@ const DemoContent: React.FC = () => {
 											value={rowsPerPage}
 											onChange={handleRowsPerPageChange}
 										>
-											{[5, 10, 15, 20].map((option) => (
+											{[5, 10, 15, 20, 25, 50, 'All'].map((option) => (
 												<option key={option} value={option}>
 													{option}
 												</option>
@@ -201,7 +199,7 @@ const DemoContent: React.FC = () => {
 									data={filteredItems.reverse()}
 									pagination
 									paginationPerPage={rowsPerPage}
-									paginationRowsPerPageOptions={[5, 10, 15, 20]}
+									paginationRowsPerPageOptions={[5, 10, 15, 20, 25, 50]}
 									paginationComponentOptions={{
 										rowsPerPageText: 'Show',
 										rangeSeparatorText: 'of',

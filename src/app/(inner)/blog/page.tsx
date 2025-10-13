@@ -47,6 +47,7 @@ export default function BlogGridPage() {
 										blogImage={post.cover_image}
 										blogTitle={post.title}
 										timestamp={post.created_at}
+										b_title={post.b_title}
 									/>
 								</div>
 							</div>

@@ -4,7 +4,6 @@ import {useState} from 'react';
 import YouTube, {YouTubeProps} from 'react-youtube';
 
 const VideoPlayer = ({video}: any) => {
-	console.log('🚀🚀 ~ VideoPlayer ~ video:', video);
 	const [isEnded, setIsEnded] = useState(false);
 	const [autoPlay, setAutoPlay] = useState(0);
 	const onEnd: YouTubeProps['onEnd'] = () => {

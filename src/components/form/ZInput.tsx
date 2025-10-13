@@ -34,7 +34,9 @@ export default function ZInput({
 				className={``}
 			/>
 			{errors[name]?.message && (
-				<span className="text-danger text-sm mt-1">{String(errors[name]?.message)}</span>
+				<span className="text-danger mt-1" style={{fontSize: '12px'}}>
+					{String(errors[name]?.message)}
+				</span>
 			)}
 		</div>
 	);

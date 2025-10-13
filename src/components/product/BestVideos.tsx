@@ -6,12 +6,15 @@ import {useGetAllVideosQuery} from '@/redux/features/video/videoApi';
 import BestPickSkeleton from '../Loader/Skeleton/BestPickSkeleton/BestPickSkeleton';
 import {IVideo} from '@/types/video.types';
 import {useGetAllWebsiteTitlesQuery} from '@/redux/features/companyTitle/companyTitle';
+import {useAppSelector} from '@/redux/hooks';
+import {selectLanguage} from '@/redux/features/language/languageSlice';
 
 const BestVideos = () => {
 	const {data: videos, isLoading} = useGetAllVideosQuery(undefined);
 	const {data: allTitle, isLoading: titleLoading} = useGetAllWebsiteTitlesQuery(undefined);
+	const language = useAppSelector(selectLanguage);
 	if (isLoading) {
-		return <BestPickSkeleton />;
+		return <BestPickSkeleton title="Zafran Video Gallery" />;
 	}
 	return (
 		<div className="popular-product-col-7-area rts-section-gapBottom container">
@@ -23,7 +26,9 @@ const BestVideos = () => {
 								<div className="row">
 									<div className="col-lg-12">
 										<div className="title-area-between">
-											<h2 className="title-left m-0 mb-lg-4 ms-lg-4">{allTitle?.[1]?.title}</h2>
+											<h2 className="title-left m-0 mb-lg-4 ms-lg-4">
+												{language === 'en' ? allTitle?.[1]?.title : allTitle?.[1]?.b_title}
+											</h2>
 											<div className="next-prev-swiper-wrapper pt-4">
 												<div className="swiper-button-prev border border-1">
 													<i className="fa-regular fa-chevron-left" />

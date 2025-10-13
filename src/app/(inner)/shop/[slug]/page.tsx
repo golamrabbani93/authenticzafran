@@ -3,6 +3,7 @@
 import {useEffect, useState} from 'react';
 import ShortService from '@/components/service/ShortService';
 import RelatedProduct from '@/components/product/RelatedProduct';
+import Products from '@/data/products.json';
 import {useParams} from 'next/navigation';
 
 import {useCart} from '@/components/header/CartContext';
@@ -14,6 +15,8 @@ import {useWishlist} from '@/components/header/WishlistContext';
 import {useGetAllProductsQuery} from '@/redux/features/product/productApi';
 import {IProduct} from '@/types/product.types';
 import MainLoader from '@/components/Loader/MainLoader/MainLoader';
+import {useAppSelector} from '@/redux/hooks';
+import {selectLanguage} from '@/redux/features/language/languageSlice';
 
 const CompareElements: React.FC = () => {
 	const {slug} = useParams(); // Get the slug from URL parameters
@@ -25,18 +28,19 @@ const CompareElements: React.FC = () => {
 	const originalPrice = blogPost?.original_price?.split('.')[0] || '0'; // Default to '0' if undefined
 	const {addToCart} = useCart();
 	const [added, setAdded] = useState(false);
-
+	const language = useAppSelector(selectLanguage);
 	const handleAdd = () => {
 		addToCart({
-			id: Date.now(),
+			id: blogPost.id,
 			image: `${blogPost.image1}`,
 			title: blogPost.name ?? 'Default Product Title',
 			price: blogPost.discount_price > 0 ? blogPost.discount_price : Number(originalPrice),
 			quantity: quantity,
+			b_name: blogPost.b_name,
 			active: true,
 		});
 		setAdded(true);
-		toast('Successfully Added To Cart!');
+		toast(language === 'en' ? 'Successfully Add To Cart !' : 'কার্টে সফলভাবে যোগ করা হয়েছে !');
 		setTimeout(() => setAdded(false), 5000);
 	};
 
@@ -47,12 +51,18 @@ const CompareElements: React.FC = () => {
 			title: blogPost.name ?? 'Default Product Title',
 			price: blogPost.discount_price > 0 ? blogPost.discount_price : Number(originalPrice),
 			quantity: quantity,
+			b_name: blogPost.b_name,
 		});
 		setWishlisted(true);
 		setQuantity(1);
 		setTimeout(() => setWishlisted(false), 3000);
 	};
-	const wishList = () => toast('Successfully Add To Wishlist !');
+	const wishList = () =>
+		toast(
+			language === 'en'
+				? 'Successfully Add To Wishlist !'
+				: 'পছন্দের তালিকায় সফলভাবে যোগ করা হয়েছে !',
+		);
 	const [thumbnails, setThumbnails] = useState<{id: number; src: string; alt: string}[]>([]);
 
 	const [activeImage, setActiveImage] = useState(blogPost?.image1);
@@ -130,8 +140,12 @@ const CompareElements: React.FC = () => {
 															<span>{blogPost.reviews.length} Reviews</span>
 														</div> */}
 													</div>
-													<h2 className="product-title">{blogPost.name}</h2>
-													<p className="mt--20 mb--20">{blogPost.description}</p>
+													<h2 className="product-title">
+														{language === 'en' ? blogPost.name : blogPost.b_name}
+													</h2>
+													<p className="mt--20 mb--20">
+														{language === 'en' ? blogPost.description : blogPost.b_description}
+													</p>
 													<span
 														className="product-price mb--15 d-block"
 														style={{color: '#DC2626', fontWeight: 600}}
@@ -139,14 +153,14 @@ const CompareElements: React.FC = () => {
 														{blogPost.discount_price > 0
 															? blogPost.discount_price
 															: blogPost.original_price.split('.')[0]}{' '}
-														<span className="tk">tk</span>
+														<span className="tk">৳</span>
 														{blogPost.discount_price > 0 && (
 															<>
 																<span className="old-price ml--15">
 																	{blogPost.original_price.split('.')[0]}
 																</span>
 																<span className="tk" style={{color: '#cfcfcf'}}>
-																	tk
+																	৳
 																</span>
 															</>
 														)}
@@ -201,7 +215,9 @@ const CompareElements: React.FC = () => {
 																	handleAdd();
 																}}
 															>
-																<div className="btn-text">Add to Cart</div>
+																<div className="btn-text">
+																	{language === 'en' ? 'Add to Cart' : 'কার্টে যোগ করুন'}
+																</div>
 																<div className="arrow-icon">
 																	<i className="fa-regular fa-cart-shopping" />
 																</div>
@@ -218,7 +234,11 @@ const CompareElements: React.FC = () => {
 																<div className="icon">
 																	<i className="fa-regular fa-heart" />
 																</div>
-																<span>Add To Wishlist</span>
+																<span>
+																	{language === 'en'
+																		? 'Add To Wishlist'
+																		: 'পছন্দের তালিকায় যোগ করুন'}
+																</span>
 															</button>
 														</div>
 													</div>
@@ -441,13 +461,19 @@ const CompareElements: React.FC = () => {
 							<div className="col-xl-3 col-lg-4 col-md-12 offset-xl-1  rts-sticky-column-item">
 								<div className="theiaStickySidebar">
 									<div className="shop-sight-sticky-sidevbar mb--20">
-										<h6 className="title">Available offers</h6>
+										<h6 className="title">
+											{language === 'en' ? 'Available offers' : 'উপলব্ধ অফারসমূহ'}
+										</h6>
 										<div className="single-offer-area">
 											<div className="icon">
 												<img src="/assets/images/shop/01.svg" alt="icon" />
 											</div>
 											<div className="details">
-												<p>Use Nagad to pay and enjoy 5% off on your first order.</p>
+												<p>
+													{language === 'en'
+														? 'Use Nagad to pay and enjoy 5% off on your first order.'
+														: 'নগদ ব্যবহার করে পেমেন্ট করুন এবং আপনার প্রথম অর্ডারে ৫% ছাড় উপভোগ করুন।'}
+												</p>
 											</div>
 										</div>
 										<div className="single-offer-area">
@@ -455,7 +481,11 @@ const CompareElements: React.FC = () => {
 												<img src="/assets/images/shop/02.svg" alt="icon" />
 											</div>
 											<div className="details">
-												<p>Rocket users save 5% on their first order — place it now!</p>
+												<p>
+													{language === 'en'
+														? 'Rocket users save 5% on their first order — place it now!'
+														: 'রকেট ব্যবহারকারীরা তাদের প্রথম অর্ডারে ৫% সাশ্রয় করে — এখনই অর্ডার করুন!'}
+												</p>
 											</div>
 										</div>
 										<div className="single-offer-area">
@@ -463,7 +493,11 @@ const CompareElements: React.FC = () => {
 												<img src="/assets/images/shop/03.svg" alt="icon" />
 											</div>
 											<div className="details">
-												<p>Make your first order using Upay and enjoy 5% off instantly.</p>
+												<p>
+													{language === 'en'
+														? 'Make your first order using Upay and enjoy 5% off instantly.'
+														: 'আপনার প্রথম অর্ডারটি আপয় ব্যবহার করে করুন এবং সাথে সাথে ৫% ছাড় উপভোগ করুন।'}
+												</p>
 											</div>
 										</div>
 									</div>

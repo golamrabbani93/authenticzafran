@@ -1,6 +1,8 @@
 export interface IBlog {
 	id: number;
 	title: string;
+	b_title: string;
+	b_content: string;
 	slug: string;
 	content: string;
 	excerpt?: string;

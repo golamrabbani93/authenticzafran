@@ -10,6 +10,7 @@ import {useAppDispatch, useAppSelector} from '@/redux/hooks';
 import {checkoutSchema} from '@/schemas/checkout.schema';
 import {removeToken} from '@/services/token/getToken';
 import {zodResolver} from '@hookform/resolvers/zod';
+import Link from 'next/link';
 import {useState} from 'react';
 import {toast} from 'react-toastify';
 
@@ -99,6 +100,7 @@ const AccountTabs = () => {
 														<th>Status</th>
 														<th>Total</th>
 														<th>Payment Method</th>
+														<th>Details</th>
 													</tr>
 												</thead>
 												<tbody>
@@ -114,6 +116,13 @@ const AccountTabs = () => {
 																{order.payment_method === 'cod'
 																	? 'Cash on Delivery'
 																	: 'Online Payment'}
+															</td>
+															<td>
+																<Link href={`/invoice/${order.id}`}>
+																	<button className="btn btn-primary" style={{fontSize: '12px'}}>
+																		View Invoice
+																	</button>
+																</Link>
 															</td>
 														</tr>
 													))}

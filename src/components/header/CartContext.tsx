@@ -9,6 +9,7 @@ interface CartItem {
 	price: number;
 	quantity: number;
 	active: boolean; // true = cart, false = wishlist
+	b_name?: string; // Optional Bengali name
 }
 
 interface CartContextProps {

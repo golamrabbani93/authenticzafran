@@ -47,13 +47,17 @@ const AddProductPage = () => {
 							<div className="input-main-wrapper">
 								<ZForm onSubmit={handleSubmit} defaultValues={companyData}>
 									<div className="row">
-										<div className="single-input col-md-4">
-											<label htmlFor="productName">Page Name</label>
+										<div className="single-input col-md-12">
+											<label htmlFor="productName">Page name</label>
 											<ZInput name="page_name" label="Page Name" type="text" />
 										</div>
-										<div className="single-input col-md-4">
-											<label htmlFor="productName">Title</label>
+										<div className="single-input col-md-6">
+											<label htmlFor="productName">English Title </label>
 											<ZInput name="title" label="Title" type="text" />
+										</div>
+										<div className="single-input col-md-6">
+											<label htmlFor="productName">Bangla Title </label>
+											<ZInput name="b_title" label="Title" type="text" />
 										</div>
 									</div>
 

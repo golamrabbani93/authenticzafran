@@ -12,13 +12,15 @@ import {catchAsync} from '@/utils/catchAsync';
 import MainLoader from '@/components/Loader/MainLoader/MainLoader';
 import Link from 'next/link';
 import {zodResolver} from '@hookform/resolvers/zod';
-import {checkoutSchema} from '@/schemas/checkout.schema';
+import {checkoutSchema, checkoutSchemaBangla} from '@/schemas/checkout.schema';
 import {TUser} from '@/types/user.types';
 import {useCreateOrderMutation} from '@/redux/features/order/orderApi';
 import SuccessModal from './SuccessModal';
+import {selectLanguage} from '@/redux/features/language/languageSlice';
 
 export default function CheckOutMain() {
 	const currentUser = useAppSelector(selectUser);
+	const language = useAppSelector(selectLanguage);
 	const {data: userData, isLoading} = useGetMyProfileQuery(currentUser?.id && currentUser?.id);
 	const [updateProfile, {isLoading: isUpdating}] = useUpdateMyProfileMutation();
 	const [DEFAULT_SHIPPING_COST, setShippingCost] = useState<number | null>(null);
@@ -52,7 +54,11 @@ export default function CheckOutMain() {
 			// For guest users, we can generate a random number ID or use a timestamp
 			const randomId = Date.now();
 			setOptionalUserData({...data, id: randomId});
-			toast.success('Details updated locally.');
+			toast.success(
+				language === 'en'
+					? 'Details saved for this session.'
+					: 'এই সেশনটির জন্য বিবরণ সংরক্ষিত হয়েছে।',
+			);
 		}
 	};
 	const checkIfPlaceOrderShouldBeDisabled = () => {
@@ -65,7 +71,11 @@ export default function CheckOutMain() {
 				!userData?.phone ||
 				!userData?.address
 			) {
-				toast.error('Please fill in all billing details before placing the order.');
+				toast.error(
+					language === 'en'
+						? 'Please fill in your details to place the order.'
+						: 'অর্ডার দিতে আপনার বিবরণ পূরণ করুন।',
+				);
 				return true;
 			}
 		} else {
@@ -77,7 +87,11 @@ export default function CheckOutMain() {
 				!optionalUserData?.phone ||
 				!optionalUserData?.address
 			) {
-				toast.error('Please fill in your details to place the order.');
+				toast.error(
+					language === 'en'
+						? 'Please fill in your details to place the order.'
+						: 'অর্ডার দিতে আপনার বিবরণ পূরণ করুন।',
+				);
 				return true;
 			}
 		}
@@ -105,7 +119,11 @@ export default function CheckOutMain() {
 			const customer = currentUser?.id ? userData : optionalUserData;
 
 			if (!customer?.name || !customer?.email || !customer?.phone || !customer?.address) {
-				toast.error('Please fill in all billing details before placing the order.');
+				toast.error(
+					language === 'en'
+						? 'Please fill in all billing details before placing the order.'
+						: 'অর্ডার দিতে সমস্ত বিলিং বিবরণ পূরণ করুন।',
+				);
 				return;
 			}
 
@@ -164,7 +182,11 @@ export default function CheckOutMain() {
 		if (currentUser?.id) {
 			// Logged-in user
 			await createOrder(data);
-			toast.success('Order placed successfully! Please prepare the payment upon delivery.');
+			toast.success(
+				language === 'en'
+					? 'Order placed successfully! Please prepare the payment upon delivery.'
+					: 'অর্ডার সফলভাবে দেওয়া হয়েছে! অনুগ্রহ করে ডেলিভারির সময় পেমেন্ট প্রস্তুত করুন।',
+			);
 			localStorage.removeItem('cart');
 			setTimeout(() => {
 				modalOpen?.click();
@@ -172,7 +194,11 @@ export default function CheckOutMain() {
 		} else {
 			// Guest user
 			await createOrder(data);
-			toast.success('Order placed successfully! Please prepare the payment upon delivery.');
+			toast.success(
+				language === 'en'
+					? 'Order placed successfully! Please prepare the payment upon delivery.'
+					: 'অর্ডার সফলভাবে দেওয়া হয়েছে! অনুগ্রহ করে ডেলিভারির সময় পেমেন্ট প্রস্তুত করুন।',
+			);
 			localStorage.removeItem('cart');
 			setTimeout(() => {
 				modalOpen?.click();
@@ -189,9 +215,9 @@ export default function CheckOutMain() {
 						{!currentUser?.id && (
 							<div className="col-lg-12">
 								<div className="create-account mb--30">
-									Don't Have an account?{' '}
+									{language === 'en' ? "Don't Have an account? " : 'একটি অ্যাকাউন্ট নেই? '}
 									<Link href="/register" className="text-decoration-underline">
-										Create an account?
+										{language === 'en' ? 'Register Now' : 'এখনই নিবন্ধন করুন'}
 									</Link>
 								</div>
 							</div>
@@ -200,31 +226,37 @@ export default function CheckOutMain() {
 						<div className="col-lg-8 pr--40 order-1 order-xl-1">
 							{/* Billing Form */}
 							<div className="rts-billing-details-area">
-								<h3 className="title">Billing Details</h3>
+								<h3 className="title">{language === 'en' ? 'Billing Details' : 'বিলিং বিবরণ'}</h3>
 								<ZForm
 									onSubmit={handleInputChange}
 									defaultValues={currentUser?.id ? userData : optionalUserData}
-									resolver={zodResolver(checkoutSchema)}
+									resolver={zodResolver(language === 'en' ? checkoutSchema : checkoutSchemaBangla)}
 								>
 									<div className="single-input">
-										<label>Name</label>
+										<label>{language === 'en' ? 'Your Name' : 'আপনার নাম'}</label>
 										<ZInput name="name" type="text" label="Your Name" />
 									</div>
 
 									<div className="single-input">
-										<label>Email</label>
+										<label>{language === 'en' ? 'Email' : 'ইমেইল'}</label>
 										<ZInput name="email" type="email" label="Your Email" />
 									</div>
 									<div className="single-input">
-										<label>Phone</label>
+										<label>{language === 'en' ? 'Phone' : 'ফোন'}</label>
 										<ZInput name="phone" type="tel" label="Your Phone" />
 									</div>
 									<div className="single-input">
-										<label>Address</label>
+										<label>{language === 'en' ? 'Address' : 'ঠিকানা'}</label>
 										<ZInput name="address" type="text" label="Your Address" />
 									</div>
 									<button type="submit" className="rts-btn btn-primary mb-5 mb-md-0">
-										{isUpdating ? 'Wait Updating...' : 'Update Details'}
+										{isUpdating
+											? language === 'en'
+												? 'Wait Updating...'
+												: 'আপডেট হচ্ছে...'
+											: language === 'en'
+											? 'Save Details'
+											: 'বিবরণ সংরক্ষণ করুন'}
 									</button>
 								</ZForm>
 							</div>
@@ -235,12 +267,12 @@ export default function CheckOutMain() {
 							<h3 className="title-checkout">Your Order</h3>
 							<div className="right-card-sidebar-checkout">
 								<div className="top-wrapper">
-									<div className="product">Products</div>
-									<div className="price">Price</div>
+									<div className="product">{language === 'en' ? 'Products' : 'পণ্য'}</div>
+									<div className="price">{language === 'en' ? 'Price' : 'মূল্য'}</div>
 								</div>
 
 								{cartItems.length === 0 ? (
-									<p>Your cart is empty.</p>
+									<p>{language === 'en' ? 'Your cart is empty.' : 'আপনার কার্ট খালি।'}</p>
 								) : (
 									cartItems.map((item) => (
 										<div className="single-shop-list" key={item.id}>
@@ -268,21 +300,23 @@ export default function CheckOutMain() {
 
 								<div className="single-shop-list">
 									<div className="left-area">
-										<span>Subtotal</span>
+										<span>{language === 'en' ? 'Subtotal' : 'সাবটোটাল'}</span>
 									</div>
 									<span className="price">{subtotal + ' ৳'}</span>
 								</div>
 
 								<div className="single-shop-list">
 									<div className="left-area">
-										<span>Shipping</span>
+										<span>{language === 'en' ? 'Shipping' : 'শিপিং'}</span>
 									</div>
 									<span className="price">{shippingCost} ৳</span>
 								</div>
 
 								<div className="single-shop-list">
 									<div className="left-area">
-										<span style={{fontWeight: 600, color: '#2C3C28'}}>Total Price:</span>
+										<span style={{fontWeight: 600, color: '#2C3C28'}}>
+											{language === 'en' ? 'Total Price:' : 'মোট মূল্য:'}
+										</span>
 									</div>
 									<span className="price" style={{color: '#629D23'}}>
 										{total} ৳
@@ -300,7 +334,9 @@ export default function CheckOutMain() {
 												checked={!onlinePaymentSelected}
 												onChange={() => setOnlinePaymentSelected(false)}
 											/>
-											<label htmlFor="cod">Cash On Delivery</label>
+											<label htmlFor="cod">
+												{language === 'en' ? 'Cash On Delivery' : 'ক্যাশ অন ডেলিভারি'}
+											</label>
 										</li>
 										<li onClick={() => setOnlinePaymentSelected(true)}>
 											<input
@@ -310,7 +346,9 @@ export default function CheckOutMain() {
 												checked={onlinePaymentSelected}
 												onChange={() => setOnlinePaymentSelected(true)}
 											/>
-											<label htmlFor="online">Online Payment</label>
+											<label htmlFor="online">
+												{language === 'en' ? 'Online Payment' : 'অনলাইন পেমেন্ট'}
+											</label>
 										</li>
 									</ul>
 
@@ -320,7 +358,13 @@ export default function CheckOutMain() {
 											className="rts-btn btn-primary"
 											onClick={handlePlaceOrder}
 										>
-											{redirecting && redirecting ? 'Placing Order...' : 'Place Order'}
+											{redirecting && redirecting
+												? language === 'en'
+													? 'Placing Order...'
+													: 'অর্ডার দেওয়া হচ্ছে...'
+												: language === 'en'
+												? 'Place Order'
+												: 'অর্ডার দিন'}
 										</button>
 									) : (
 										<button
@@ -328,7 +372,13 @@ export default function CheckOutMain() {
 											type="submit"
 											className="rts-btn btn-primary"
 										>
-											{isCreatingOrder && isCreatingOrder ? 'Placing Order...' : 'Place Order'}
+											{isCreatingOrder && isCreatingOrder
+												? language === 'en'
+													? 'Placing Order...'
+													: 'অর্ডার দেওয়া হচ্ছে...'
+												: language === 'en'
+												? 'Place Order'
+												: 'অর্ডার দিন'}
 										</button>
 									)}
 								</div>

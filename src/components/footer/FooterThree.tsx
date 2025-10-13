@@ -1,11 +1,14 @@
 'use client';
 import {useGetAllCompanyContactsQuery} from '@/redux/features/companyContact/companyContact';
+import {selectLanguage} from '@/redux/features/language/languageSlice';
+import {useAppSelector} from '@/redux/hooks';
 import React from 'react';
 import Skeleton from 'react-loading-skeleton';
 import {toast} from 'react-toastify';
 
 function FooterThree() {
 	const {data: companyContact, isLoading} = useGetAllCompanyContactsQuery('');
+	const language = useAppSelector(selectLanguage);
 	return (
 		<div>
 			<div className="rts-footer-area pt--80 bg_blue-footer">
@@ -15,15 +18,25 @@ function FooterThree() {
 							<div className="footer-main-content-wrapper pb--70">
 								{/* single footer area wrapper */}
 								<div className="single-footer-wized">
-									<h3 className="footer-title animated fadeIn"> Company Contact</h3>
+									<h3 className="footer-title animated fadeIn">
+										{language === 'en' ? 'Company Contact' : 'কোম্পানি যোগাযোগ'}
+									</h3>
 									<div className="call-area">
 										<div className="icon">
 											<i className="fa-solid fa-phone-rotary" />
 										</div>
 										<div className="info">
-											<span>Have Question? Call Us 24/7</span>
+											<span>
+												{language === 'en'
+													? 'Have Question? Call Us 24/7'
+													: 'প্রশ্ন আছে? আমাদের কল করুন 24/7'}
+											</span>
 											<a href="#" className="number">
-												{isLoading ? 'Loading...' : companyContact[1]?.phone || '01905050505'}
+												{isLoading
+													? 'Loading...'
+													: language === 'en'
+													? companyContact[1]?.phone
+													: companyContact[1]?.b_phone || '01905050505'}
 											</a>
 										</div>
 									</div>
@@ -32,7 +45,11 @@ function FooterThree() {
 											{isLoading ? (
 												<Skeleton className="w-full h-4 rounded-md d-block" />
 											) : (
-												<p style={{width: '80%'}}>{companyContact[1]?.address || 'Loading...'}</p>
+												<p style={{width: '80%'}}>
+													{language === 'en'
+														? companyContact[1]?.address
+														: companyContact[1]?.b_address || 'Loading...'}
+												</p>
 											)}
 										</div>
 										<div className="single">
@@ -47,34 +64,38 @@ function FooterThree() {
 
 								{/* single footer area wrapper */}
 								<div className="single-footer-wized">
-									<h3 className="footer-title animated fadeIn">Pages</h3>
+									<h3 className="footer-title animated fadeIn">
+										{language === 'en' ? 'Pages' : 'পৃষ্ঠাসমূহ'}
+									</h3>
 									<div className="footer-nav">
 										<ul>
 											<li>
-												<a href="/login">Login</a>
+												<a href="/login">{language === 'en' ? 'Login' : 'লগইন'}</a>
 											</li>
 											<li>
-												<a href="/register">Register</a>
+												<a href="/register">{language === 'en' ? 'Register' : 'রেজিস্টার'}</a>
 											</li>
 											<li>
-												<a href="#">Blogs</a>
+												<a href="#">{language === 'en' ? 'Blogs' : 'ব্লগ'}</a>
 											</li>
 											<li>
-												<a href="/contact">Contact Us</a>
+												<a href="/contact">{language === 'en' ? 'Contact Us' : 'যোগাযোগ করুন'}</a>
 											</li>
 										</ul>
 									</div>
 								</div>
 
 								<div className="single-footer-wized">
-									<h3 className="footer-title animated fadeIn">Useful Links</h3>
+									<h3 className="footer-title animated fadeIn">
+										{language === 'en' ? 'Useful Links' : 'উপকারী লিঙ্ক'}
+									</h3>
 									<div className="footer-nav">
 										<ul>
 											<li>
-												<a href="/cart">Cart</a>
+												<a href="/cart">{language === 'en' ? 'Cart' : 'কার্ট'}</a>
 											</li>
 											<li>
-												<a href="/wishlist">Wishlist</a>
+												<a href="/wishlist">{language === 'en' ? 'Wishlist' : 'ইচ্ছা তালিকা'}</a>
 											</li>
 										</ul>
 									</div>
@@ -82,10 +103,13 @@ function FooterThree() {
 								{/* single footer area wrapper */}
 								{/* single footer area wrapper */}
 								<div className="single-footer-wized">
-									<h3 className="footer-title animated fadeIn">Our Newsletter</h3>
+									<h3 className="footer-title animated fadeIn">
+										{language === 'en' ? 'Our Newsletter' : 'আমাদের নিউজলেটার'}
+									</h3>
 									<p className="disc-news-letter">
-										Subscribe to the mailing list to receive updates one <br /> the new arrivals and
-										other discounts
+										{language === 'en'
+											? 'Subscribe to our newsletter to get the latest updates and offers.'
+											: 'সর্বশেষ আপডেট এবং অফার পেতে আমাদের নিউজলেটারে সাবস্ক্রাইব করুন।'}
 									</p>
 									<form
 										className="footersubscribe-form"
@@ -95,10 +119,21 @@ function FooterThree() {
 											(e.target as HTMLFormElement).reset();
 										}}
 									>
-										<input type="email" placeholder="Your email address" className="text-white" />
-										<button className="rts-btn btn-primary">Subscribe</button>
+										<input
+											required
+											type="email"
+											placeholder={language === 'en' ? 'Enter your email' : 'আপনার ইমেইল লিখুন'}
+											className="text-white"
+										/>
+										<button className="rts-btn btn-primary">
+											{language === 'en' ? 'Subscribe' : 'সাবস্ক্রাইব করুন'}
+										</button>
 									</form>
-									<p className="dsic">I would like to receive news and special offer</p>
+									<p className="dsic">
+										{language === 'en'
+											? 'I would like to receive news and special offers'
+											: 'আমি খবর এবং বিশেষ অফার পেতে চাই'}
+									</p>
 								</div>
 								{/* single footer area wrapper */}
 							</div>

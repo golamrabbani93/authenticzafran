@@ -2,6 +2,9 @@ export interface ICompanyContact {
 	id: number;
 	company_name: string;
 	phone: string;
+	b_company_name: string;
+	b_phone: string;
+	b_address: string;
 	email: string;
 	website: string;
 	address: string;

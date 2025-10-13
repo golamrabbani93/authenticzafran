@@ -8,71 +8,29 @@ import Sidebar from './Sidebar';
 import {useRouter} from 'next/navigation';
 import Link from 'next/link';
 import products from '@/data/products.json';
-import {useAppSelector} from '@/redux/hooks';
+import {useAppDispatch, useAppSelector} from '@/redux/hooks';
 import {selectUser} from '@/redux/features/user/userSlice';
 import {useGetAllProductsQuery} from '@/redux/features/product/productApi';
 import {IProduct} from '@/types/product.types';
+import {selectLanguage, toggleLanguage} from '@/redux/features/language/languageSlice';
+import LanguageDropdown from './LanguageDropdown';
 
 function HeaderFive() {
 	const [user, setUser] = useState<any>(null);
 	const userdata = useAppSelector(selectUser);
 	const {data: products} = useGetAllProductsQuery(undefined);
+	const router = useRouter();
+	const [searchTerm, setSearchTerm] = useState('');
+	type Product = (typeof products)[number];
+	const [suggestions, setSuggestions] = useState<Product[]>([]);
+	const [showSuggestions, setShowSuggestions] = useState(false);
+	const dispatch = useAppDispatch();
+	const language = useAppSelector(selectLanguage);
+	const inputRef = useRef<HTMLInputElement>(null);
 	// Countdown setup
 	useEffect(() => {
-		// const countDownElements = document.querySelectorAll<HTMLElement>('.countDown');
-		// const endDates: Date[] = [];
-
-		// countDownElements.forEach((el) => {
-		// 	const match = el.innerText.match(
-		// 		/([0-9]{1,2})\/([0-9]{1,2})\/([0-9]{4}) ([0-9]{2}):([0-9]{2}):([0-9]{2})/,
-		// 	);
-		// 	if (!match) return;
-
-		// 	const end = new Date(+match[3], +match[1] - 1, +match[2], +match[4], +match[5], +match[6]);
-		// 	if (end > new Date()) {
-		// 		endDates.push(end);
-		// 		const next = calcTime(end.getTime() - new Date().getTime());
-		// 		el.innerHTML = renderDisplay(next);
-		// 	} else {
-		// 		el.innerHTML = `<p class="end">Sorry, your session has expired.</p>`;
-		// 	}
-		// });
-
-		// const interval = setInterval(() => {
-		// 	countDownElements.forEach((el, i) => {
-		// 		const end = endDates[i];
-		// 		if (!end) return;
-		// 		const now = new Date();
-		// 		const diff = end.getTime() - now.getTime();
-
-		// 		if (diff <= 0) {
-		// 			el.innerHTML = `<p class="end">Sorry, your session has expired.</p>`;
-		// 		} else {
-		// 			const next = calcTime(diff);
-		// 			el.innerHTML = renderDisplay(next);
-		// 		}
-		// 	});
-		// }, 1000);
-
 		setUser(userdata);
-
-		// return () => clearInterval(interval);
 	}, [userdata]);
-
-	const calcTime = (milliseconds: number) => {
-		const secondsTotal = Math.floor(milliseconds / 1000);
-		const days = Math.floor(secondsTotal / 86400);
-		const hours = Math.floor((secondsTotal % 86400) / 3600);
-		const minutes = Math.floor((secondsTotal % 3600) / 60);
-		const seconds = secondsTotal % 60;
-		return [days, hours, minutes, seconds].map((v) => v.toString().padStart(2, '0'));
-	};
-
-	const renderDisplay = (timeArr: string[]) => {
-		return timeArr
-			.map((item) => `<div class='container'><div class='a'><div>${item}</div></div></div>`)
-			.join('');
-	};
 	// header sticky
 	const [isSticky, setIsSticky] = useState(false);
 	useEffect(() => {
@@ -92,31 +50,14 @@ function HeaderFive() {
 		};
 	}, []);
 
-	const handleMenuClick = () => {
-		const sidebar = document.querySelector('.side-bar.header-two');
-		if (sidebar) {
-			sidebar.classList.toggle('show');
-		}
-	};
-
-	const handleSearchOpen = () => {
-		const sidebar = document.querySelector('.search-input-area');
-		if (sidebar) {
-			sidebar.classList.toggle('show');
-		}
-	};
-
 	// filter search action js start
-	const router = useRouter();
-	const [searchTerm, setSearchTerm] = useState('');
-	type Product = (typeof products)[number];
-	const [suggestions, setSuggestions] = useState<Product[]>([]);
-	const [showSuggestions, setShowSuggestions] = useState(false);
-	const inputRef = useRef<HTMLInputElement>(null);
+
 	useEffect(() => {
 		if (searchTerm.trim().length > 0) {
-			const filtered = products.filter((item: IProduct) =>
-				item.name.toLowerCase().includes(searchTerm.toLowerCase()),
+			const filtered = products.filter(
+				(item: IProduct) =>
+					item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+					item.b_name.toLowerCase().includes(searchTerm.toLowerCase()),
 			);
 			setSuggestions(filtered.slice(0, 5).map((item: IProduct) => item));
 			setShowSuggestions(true);
@@ -126,30 +67,8 @@ function HeaderFive() {
 		}
 	}, [searchTerm]);
 
-	const handleSuggestionClick = (suggestion: Product) => {
-		// setSearchTerm(suggestion.name);
+	const handleSuggestionClick = () => {
 		setShowSuggestions(false);
-		// router.push(`/shop/${suggestion.slug}`);
-	};
-
-	// useEffect(() => {
-	// 	const handleClickOutside = (event: MouseEvent) => {
-	// 		if (inputRef.current && !inputRef.current.contains(event.target as Node)) {
-	// 			setShowSuggestions(false);
-	// 		}
-	// 	};
-	// 	document.addEventListener('mousedown', handleClickOutside);
-	// 	return () => document.removeEventListener('mousedown', handleClickOutside);
-	// }, []);
-
-	const handleSubmit = (e: React.FormEvent) => {
-		e.preventDefault();
-		if (searchTerm.trim()) {
-			router.push(`/shop?search=${encodeURIComponent(searchTerm.trim())}`);
-			setShowSuggestions(false);
-		} else {
-			router.push('/shop');
-		}
 	};
 
 	// filter search action js end
@@ -159,20 +78,6 @@ function HeaderFive() {
 			<>
 				{/* rts header area start */}
 				<div className="rts-header-one-area-one">
-					{/* <div className="header-top-area ">
-						<div className="container">
-							<div className="row">
-								<div className="col-lg-12">
-									<div className="bwtween-area-header-top header-top-style-four">
-										<div className="hader-top-menu text-center">
-											<Link href="/login">LOGIN</Link>
-											<Link href="/register">SIGNUP</Link>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div> */}
 					<div className="header-top-area">
 						<div className="container">
 							<div className="row">
@@ -180,32 +85,37 @@ function HeaderFive() {
 									<div className="bwtween-area-header-top">
 										<div className="discount-area">
 											<p className="disc">
-												Place your first order today and see what’s waiting for your next 3 orders!
+												{language === 'en'
+													? 'Place your first order today and see what’s waiting for your next 3 orders!'
+													: 'আজই আপনার প্রথম অর্ডার দিন এবং আপনার পরবর্তী 3 অর্ডারের জন্য কি অপেক্ষা করছে তা দেখুন!'}
 											</p>
-											{/* <div className="countdown">
-												<div className="countDown">10/05/2025 10:20:00</div>
-											</div> */}
 										</div>
-										<div className="contact-number-area">
+										<div className="contact-number-area d-flex align-items-center">
 											<p>
 												<Link
 													className="me-3"
 													href="https://api.whatsapp.com/send?phone=8801905050505&app_absent=0"
 													target="_blank"
 												>
-													WHATSAPP
+													{language === 'en' ? 'WHATSAPP' : 'হোয়াটসঅ্যাপ'}
 												</Link>
 												<Link className="me-3" href="/contact">
-													SUPPORT
+													{language === 'en' ? 'SUPPORT' : 'যোগাযোগ'}
 												</Link>
 												<Link className="me-3" href="/blog">
-													BLOGS
+													{language === 'en' ? 'BLOGS' : 'ব্লগ'}
 												</Link>
 												<Link className="me-3" href="/login">
-													LOGIN
+													{language === 'en' ? 'LOGIN' : 'লগইন'}
 												</Link>
-												<Link href="/register">SIGNUP</Link>
+												<Link href="/register">{language === 'en' ? 'SIGNUP' : 'সাইন আপ'}</Link>
+												{/* <Link href="#" className="ms-3" onClick={() => dispatch(toggleLanguage())}>
+													<span className="px-4 py-2 rounded bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-medium hover:opacity-90 transition">
+														{language === 'en' ? 'Switch to বাংলা' : 'Switch to English'}
+													</span>
+												</Link> */}
 											</p>
+											<LanguageDropdown />
 										</div>
 									</div>
 								</div>
@@ -238,7 +148,11 @@ function HeaderFive() {
 																	<input
 																		ref={inputRef}
 																		type="text"
-																		placeholder="Search in Zafran"
+																		placeholder={
+																			language === 'en'
+																				? 'Search in Zafran'
+																				: 'জাফরানে অনুসন্ধান করুন'
+																		}
 																		required
 																		value={searchTerm}
 																		onChange={(e) => setSearchTerm(e.target.value)}
@@ -282,10 +196,10 @@ function HeaderFive() {
 																						cursor: 'pointer',
 																						display: 'block',
 																					}}
-																					onClick={() => handleSuggestionClick(suggestion)}
+																					onClick={() => handleSuggestionClick()}
 																					// onMouseDown={(e) => e.preventDefault()} // prevent input blur
 																				>
-																					{suggestion.name}
+																					{language === 'en' ? suggestion.name : suggestion.b_name}
 																				</Link>
 																			))}
 																		</ul>
@@ -346,7 +260,7 @@ function HeaderFive() {
 										className="mobile-search-input"
 										ref={inputRef}
 										type="text"
-										placeholder="Search in Zafran"
+										placeholder={language === 'en' ? 'Search in Zafran' : 'জাফরানে অনুসন্ধান করুন'}
 										required
 										value={searchTerm}
 										onChange={(e) => setSearchTerm(e.target.value)}
@@ -381,10 +295,10 @@ function HeaderFive() {
 														cursor: 'pointer',
 														display: 'block',
 													}}
-													onClick={() => handleSuggestionClick(suggestion)}
+													onClick={() => handleSuggestionClick()}
 													// onMouseDown={(e) => e.preventDefault()} // prevent input blur
 												>
-													{suggestion.name}
+													{language === 'en' ? suggestion.name : suggestion.b_name}
 												</Link>
 											))}
 										</ul>

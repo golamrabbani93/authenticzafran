@@ -3,8 +3,10 @@
 import {useState} from 'react';
 import Modal from 'react-bootstrap/Modal';
 import {useCart} from '@/components/header/CartContext';
-import {ToastContainer, toast} from 'react-toastify';
+import {toast} from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import {useAppSelector} from '@/redux/hooks';
+import {selectLanguage} from '@/redux/features/language/languageSlice';
 
 interface ModalProps {
 	show: boolean;
@@ -13,10 +15,13 @@ interface ModalProps {
 }
 
 const ProductDetails: React.FC<ModalProps> = ({show, handleClose, product}) => {
+	const language = useAppSelector(selectLanguage);
 	const {
 		id,
 		name: ProductTitle,
 		slug: Slug,
+		b_name,
+		b_description,
 		discountPrice: Price,
 		image1: ProductImage,
 		original_price: originalPrice,
@@ -34,16 +39,20 @@ const ProductDetails: React.FC<ModalProps> = ({show, handleClose, product}) => {
 	const priceNumber = parseFloat(originalPrice) || 0;
 	const totalPrice = (priceNumber * quantity).toFixed(2);
 
-	const addcart = () => toast.success('Successfully Added To Cart!');
+	const addcart = () =>
+		toast.success(
+			language === 'en' ? 'Successfully Add To Cart !' : 'কার্টে সফলভাবে যোগ করা হয়েছে !',
+		);
 
 	const handleAdd = () => {
 		const item = {
-			id: Date.now(),
+			id: id,
 			image: ProductImage,
 			title: ProductTitle,
 			price: priceNumber,
 			quantity: quantity,
 			active: true,
+			b_name: b_name,
 		};
 
 		addToCart(item);
@@ -115,7 +124,7 @@ const ProductDetails: React.FC<ModalProps> = ({show, handleClose, product}) => {
 										</div> */}
 									</div>
 
-									<h2 className="product-title">{ProductTitle}</h2>
+									<h2 className="product-title">{language === 'en' ? ProductTitle : b_name}</h2>
 									{/* {Price > 0 ? (
 						<>
 							<span className="current">
@@ -137,17 +146,17 @@ const ProductDetails: React.FC<ModalProps> = ({show, handleClose, product}) => {
 										{Price > 0 ? (
 											<>
 												<span className="old-price">{`${originalPrice}`}</span>
-												<span className="tk">TK</span> {Price}
-												<span className="tk">TK</span>
+												<span className="tk">৳</span> {Price}
+												<span className="tk">৳</span>
 											</>
 										) : (
 											<>
-												{`${originalPrice}`} <span className="tk">TK</span>
+												{`${originalPrice}`} <span className="tk">৳</span>
 											</>
 										)}
 									</span>
 
-									<p>{description}</p>
+									<p>{language === 'en' ? description : b_description}</p>
 
 									<div className="product-bottom-action">
 										<div className="cart-edit">
@@ -170,7 +179,9 @@ const ProductDetails: React.FC<ModalProps> = ({show, handleClose, product}) => {
 												handleAdd();
 											}}
 										>
-											<div className="btn-text">Add To Cart</div>
+											<div className="btn-text">
+												{language === 'en' ? 'Add To Cart' : 'কার্টে যোগ করুন'}
+											</div>
 											<div className="arrow-icon">
 												<i className="fa-regular fa-cart-shopping" />
 											</div>
@@ -182,18 +193,6 @@ const ProductDetails: React.FC<ModalProps> = ({show, handleClose, product}) => {
 										{/* <a href="javascript:void(0);" className="rts-btn btn-primary ml--20">
 											<i className="fa-light fa-heart" />
 										</a> */}
-									</div>
-
-									<div className="product-uniques">
-										{/* <span className="sku product-unipue">
-											<span>ID: </span> {id}
-										</span> */}
-										<span className="catagorys product-unipue">
-											<span>Categories: </span> {product.categories?.join(', ')}
-										</span>
-										<span className="tags product-unipue">
-											<span>Tags: </span> {product.tags?.join(', ')}
-										</span>
 									</div>
 								</div>
 							</div>

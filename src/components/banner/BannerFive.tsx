@@ -7,6 +7,7 @@ import {useGetAllBannersQuery} from '@/redux/features/banner/bannerApi';
 import BannerSkeleton from './BannerSkeleton';
 function BannerFive() {
 	const {data: allBanners, isLoading} = useGetAllBannersQuery('');
+
 	const bannerSliders =
 		allBanners && Array.isArray(allBanners)
 			? allBanners.map((banner: {image: string | null}) => ({
@@ -14,8 +15,9 @@ function BannerFive() {
 			  }))
 			: [{img: '/assets/images/banner/slider/1.png'}, {img: '/assets/images/banner/slider/2.png'}];
 	if (isLoading) {
-		return <BannerSkeleton />; // or a loading indicator
+		return <BannerSkeleton />;
 	}
+
 	return (
 		<div>
 			<>
@@ -40,7 +42,7 @@ function BannerFive() {
 													className="banner-left-five-area-start bg_image"
 													style={{backgroundImage: `url(${slider?.img})`}}
 												>
-													<div className="inner-content-banner-five ">
+													{/* <div className="inner-content-banner-five ">
 														<a href="#" className="rts-btn radious-sm with-icon">
 															<div className="btn-text">Shop Now</div>
 															<div className="arrow-icon">
@@ -50,7 +52,7 @@ function BannerFive() {
 																<i className="fa-light fa-arrow-right" />
 															</div>
 														</a>
-													</div>
+													</div> */}
 												</div>
 											</SwiperSlide>
 										))}
@@ -62,6 +64,24 @@ function BannerFive() {
 									<video autoPlay loop muted playsInline className="video-bg">
 										<source src="/assets/images/banner/zafran-side-2.mp4" type="video/mp4" />
 									</video>
+									{/* <div className="content-area">
+										<a href="#" className="rts-btn btn-primary">
+											Weekend Discount
+										</a>
+										<h3 className="title">
+											Strawberry Water Drinks
+											<span>Flavors Awesome</span>
+										</h3>
+										<a href="/shop" className="shop-now-goshop-btn">
+											<span className="text">Shop Now</span>
+											<div className="plus-icon">
+												<i className="fa-sharp fa-regular fa-plus" />
+											</div>
+											<div className="plus-icon">
+												<i className="fa-sharp fa-regular fa-plus" />
+											</div>
+										</a>
+									</div> */}
 								</div>
 							</div>
 						</div>

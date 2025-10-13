@@ -1,22 +1,28 @@
+'use client';
+
 import Link from 'next/link';
 import SingleCard from './SingleCard';
+import {useAppSelector} from '@/redux/hooks';
+import {selectLanguage} from '@/redux/features/language/languageSlice';
 
 const FeatureCard = () => {
+	const language = useAppSelector(selectLanguage);
 	const features = [
 		{
 			imgSrc: '/assets/images/feature-card/brand.png', // LazMall logo or similar
-			title: 'Zafran Brands',
-			description: '100% Authentic Brands',
+			title: language === 'en' ? 'Zafran Brands' : 'জাফরান ব্র্যান্ডস',
+			description: language === 'en' ? '100% Authentic Brands' : '১০০% খাঁটি ব্র্যান্ড',
 		},
 		{
 			imgSrc: '/assets/images/feature-card/free.jpg', // truck / free shipping icon
-			title: 'Fast Shipping',
-			description: 'Fast & Reliable Delivery',
+			title: language === 'en' ? 'Fast Shipping' : 'দ্রুত শিপিং',
+			description: language === 'en' ? 'Fast & Reliable Delivery' : 'দ্রুত ও নির্ভরযোগ্য ডেলিভারি',
 		},
 		{
 			imgSrc: '/assets/images/feature-card/whatsapp.png', // top-up icon
-			title: 'Order via WhatsApp',
-			description: 'Shop smarter & get instant support on WhatsApp',
+			title: language === 'en' ? 'Order via WhatsApp' : 'হোয়াটসঅ্যাপে অর্ডার করুন',
+			description:
+				language === 'en' ? 'Shop smarter & get instant support on WhatsApp' : 'স্মার্ট শপিং করুন ',
 		},
 	];
 
