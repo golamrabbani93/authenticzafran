@@ -250,3 +250,31 @@ ul.submenu.mm-collapse.mm-show {
 	display: flex;
 	align-items: center;
 }
+
+.overlay-item {
+	/* padding: 250px 0 140px; */
+	background: var(--tg-gradient-color);
+	position: relative;
+	background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
+		/* overlay color */ url('/assets/images/product/overlay.jpg') center/cover no-repeat; /* image */
+	color: var(--tg-white);
+	z-index: 1;
+}
+.overlay-item::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	backdrop-filter: blur(3px); /* blur effect */
+	-webkit-backdrop-filter: blur(3px); /* Safari support */
+	z-index: -1;
+}
+.single-over-fiew-card .bottom .title i,
+.single-over-fiew-card .bottom span {
+	color: var(--color-primary) !important;
+}
+
+@media (max-width: 991px) {
+	.footer-padding {
+		padding-bottom: 60px !important;
+	}
+}

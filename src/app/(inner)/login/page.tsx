@@ -11,12 +11,14 @@ import {useUserLoginMutation} from '@/redux/features/auth/authApi';
 import {useRouter} from 'next/navigation';
 import {FieldValues} from 'react-hook-form';
 import {catchAsync} from '@/utils/catchAsync';
-import {useAppDispatch} from '@/redux/hooks';
+import {useAppDispatch, useAppSelector} from '@/redux/hooks';
 import {setUser} from '@/redux/features/user/userSlice';
 import {setToken} from '@/services/token/getToken';
+import {selectLanguage} from '@/redux/features/language/languageSlice';
 
 export default function Home() {
 	const [loginUser, {isLoading}] = useUserLoginMutation();
+	const language = useAppSelector(selectLanguage);
 	const router = useRouter();
 	const dispatch = useAppDispatch();
 	const handleSubmit = async (data: FieldValues) => {
@@ -42,17 +44,12 @@ export default function Home() {
 		});
 	};
 	return (
-		<div className="demo-one">
+		<div className="demo-one ">
 			<HeaderFive />
 
-			<>
-				<div className="section-seperator bg_light-1">
-					<div className="container">
-						<hr className="section-seperator" />
-					</div>
-				</div>
+			<div className="overlay-item">
 				{/* rts register area start */}
-				<div className="rts-register-area rts-section-gap bg_light-1">
+				<div className="rts-register-area rts-section-gap ">
 					<div className="container">
 						<div className="row">
 							<div className="col-lg-12">
@@ -60,21 +57,39 @@ export default function Home() {
 									<div className="logo-area mb--0">
 										<img className="mb--10" src="/assets/images/logo/zafran-logo.png" alt="logo" />
 									</div>
-									<h3 className="title">Login Into Your Account</h3>
+									<h3 className="title">
+										{language === 'en' ? 'Login Into Your Account' : 'আপনার অ্যাকাউন্টে লগইন করুন'}
+									</h3>
 									<div className="registration-form">
 										<ZForm onSubmit={handleSubmit}>
 											<div className="input-wrapper">
-												<label htmlFor="name">Email*</label>
-												<ZInput type="text" label="Enter Email" name="email" />
+												<label htmlFor="name">{language === 'en' ? 'Email*' : 'ইমেইল*'}</label>
+												<ZInput
+													type="text"
+													label={language === 'en' ? 'Enter Email' : 'ইমেইল লিখুন'}
+													name="email"
+												/>
 											</div>
 
 											<div className="input-wrapper">
-												<label htmlFor="email">Password*</label>
-												<ZInput type="password" label="Enter Password" name="password" />
+												<label htmlFor="email">
+													{language === 'en' ? 'Password*' : 'পাসওয়ার্ড*'}
+												</label>
+												<ZInput
+													type="password"
+													label={language === 'en' ? 'Enter Password' : 'পাসওয়ার্ড লিখুন'}
+													name="password"
+												/>
 											</div>
 
 											<button className="rts-btn btn-primary" disabled={isLoading} type="submit">
-												{isLoading ? 'Logging...' : 'Login Now'}
+												{isLoading
+													? language === 'en'
+														? 'Logging...'
+														: 'লগইন হচ্ছে...'
+													: language === 'en'
+													? 'Login Now'
+													: 'লগইন করুন'}
 											</button>
 										</ZForm>
 										<div className="another-way-to-registration">
@@ -90,7 +105,10 @@ export default function Home() {
 												</a>
 											</div> */}
 											<p>
-												Don't have Account? <Link href="/register">Registration</Link>
+												{language === 'en' ? "Don't have an account?" : 'অ্যাকাউন্ট নেই?'}{' '}
+												<Link href="/register">
+													{language === 'en' ? 'Register' : 'নিবন্ধন করুন'}
+												</Link>
 											</p>
 										</div>
 									</div>
@@ -100,7 +118,7 @@ export default function Home() {
 					</div>
 				</div>
 				{/* rts register area end */}
-			</>
+			</div>
 
 			<ShortService />
 			<FooterThree />

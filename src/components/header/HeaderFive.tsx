@@ -9,11 +9,13 @@ import {useRouter} from 'next/navigation';
 import Link from 'next/link';
 import products from '@/data/products.json';
 import {useAppDispatch, useAppSelector} from '@/redux/hooks';
-import {selectUser} from '@/redux/features/user/userSlice';
+import {clearUser, selectUser} from '@/redux/features/user/userSlice';
 import {useGetAllProductsQuery} from '@/redux/features/product/productApi';
 import {IProduct} from '@/types/product.types';
 import {selectLanguage, toggleLanguage} from '@/redux/features/language/languageSlice';
 import LanguageDropdown from './LanguageDropdown';
+import {toast} from 'react-toastify';
+import {removeToken} from '@/services/token/getToken';
 
 function HeaderFive() {
 	const [user, setUser] = useState<any>(null);
@@ -72,7 +74,12 @@ function HeaderFive() {
 	};
 
 	// filter search action js end
-
+	const handleLogOut = async () => {
+		dispatch(clearUser());
+		await removeToken();
+		router.push('/');
+		toast.success('Logged out successfully');
+	};
 	return (
 		<div>
 			<>
@@ -102,13 +109,23 @@ function HeaderFive() {
 												<Link className="me-3" href="/contact">
 													{language === 'en' ? 'SUPPORT' : 'যোগাযোগ'}
 												</Link>
+
 												<Link className="me-3" href="/blog">
 													{language === 'en' ? 'BLOGS' : 'ব্লগ'}
 												</Link>
-												<Link className="me-3" href="/login">
-													{language === 'en' ? 'LOGIN' : 'লগইন'}
-												</Link>
-												<Link href="/register">{language === 'en' ? 'SIGNUP' : 'সাইন আপ'}</Link>
+												{user?.id ? (
+													<Link className="me-3" href="#" onClick={() => handleLogOut()}>
+														{language === 'en' ? 'LOGOUT' : 'লগআউট'}
+													</Link>
+												) : (
+													<>
+														<Link className="me-3" href="/login">
+															{language === 'en' ? 'LOGIN' : 'লগইন'}
+														</Link>
+														<Link href="/register">{language === 'en' ? 'SIGNUP' : 'সাইন আপ'}</Link>
+													</>
+												)}
+
 												{/* <Link href="#" className="ms-3" onClick={() => dispatch(toggleLanguage())}>
 													<span className="px-4 py-2 rounded bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-medium hover:opacity-90 transition">
 														{language === 'en' ? 'Switch to বাংলা' : 'Switch to English'}

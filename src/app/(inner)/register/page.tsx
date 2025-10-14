@@ -7,21 +7,40 @@ import ZForm from '@/components/form/ZForm';
 import ZInput from '@/components/form/ZInput';
 import {FieldValues} from 'react-hook-form';
 import {zodResolver} from '@hookform/resolvers/zod';
-import {registerSchema} from '@/schemas/register.schema';
+import {registerBanglaSchema, registerSchema} from '@/schemas/register.schema';
 import {catchAsync} from '@/utils/catchAsync';
 import {useUserRegisterMutation} from '@/redux/features/auth/authApi';
 import hashPassword from '@/utils/hashPassword';
 import {toast} from 'react-toastify';
 import {useRouter} from 'next/navigation';
+import {setToken} from '@/services/token/getToken';
+import {useAppDispatch, useAppSelector} from '@/redux/hooks';
+import {setUser} from '@/redux/features/user/userSlice';
+import {selectLanguage} from '@/redux/features/language/languageSlice';
 export default function Home() {
 	const [registerUser, {isLoading}] = useUserRegisterMutation();
 	const router = useRouter();
+	const dispatch = useAppDispatch();
+	const language = useAppSelector(selectLanguage);
 	const handleSubmit = async (data: FieldValues) => {
 		catchAsync(async () => {
 			const hashedPassword = await hashPassword(data.password);
 			const result = await registerUser({...data, password_hash: hashedPassword});
 			if (result?.data?.id) {
-				router.push('/login');
+				const token = await setToken(result?.data);
+				dispatch(setUser({...result?.data, token}));
+				//only navigate when url no redirect query
+				const urlParams = new URLSearchParams(window.location.search);
+				const redirectPath = urlParams.get('redirect');
+				if (redirectPath) {
+					router.push(redirectPath);
+				} else {
+					if (result?.data?.role === 'admin') {
+						router.push('/dashboard');
+					} else {
+						router.push('/');
+					}
+				}
 			} else {
 				toast.error('Registration Failed');
 			}
@@ -32,14 +51,9 @@ export default function Home() {
 		<div className="demo-one">
 			<HeaderFive />
 
-			<>
-				<div className="section-seperator bg_light-1">
-					<div className="container">
-						<hr className="section-seperator" />
-					</div>
-				</div>
+			<div className="overlay-item">
 				{/* rts register area start */}
-				<div className="rts-register-area rts-section-gap bg_light-1">
+				<div className="rts-register-area rts-section-gap">
 					<div className="container">
 						<div className="row">
 							<div className="col-lg-12">
@@ -47,29 +61,62 @@ export default function Home() {
 									<div className="logo-area mb--0">
 										<img className="mb--10" src="/assets/images/logo/zafran-logo.png" alt="logo" />
 									</div>
-									<h3 className="title">Register Into Your Account</h3>
+									<h3 className="title">
+										{language === 'en'
+											? 'Register Into Your Account'
+											: 'আপনার অ্যাকাউন্টে নিবন্ধন করুন'}
+									</h3>
 									<div className="registration-form">
-										<ZForm onSubmit={handleSubmit} resolver={zodResolver(registerSchema)}>
+										<ZForm
+											onSubmit={handleSubmit}
+											resolver={zodResolver(
+												language === 'en' ? registerSchema : registerBanglaSchema,
+											)}
+										>
 											<div className="input-wrapper">
-												<label htmlFor="name">Name*</label>
-												<ZInput type="text" label="Enter Name" name="name" />
+												<label htmlFor="name">{language === 'en' ? 'Name*' : 'নাম*'}</label>
+												<ZInput
+													type="text"
+													label={language === 'en' ? 'Enter Name' : 'নাম লিখুন'}
+													name="name"
+												/>
 											</div>
 											<div className="input-wrapper">
-												<label htmlFor="name">Email*</label>
-												<ZInput type="text" label="Enter Email" name="email" />
+												<label htmlFor="name">{language === 'en' ? '*Email' : '*ইমেইল'}</label>
+												<ZInput
+													type="text"
+													label={language === 'en' ? 'Enter Email' : 'ইমেইল লিখুন'}
+													name="email"
+												/>
 											</div>
 											<div className="input-wrapper">
-												<label htmlFor="name">Phone*</label>
-												<ZInput type="text" label="Enter Phone" name="phone" />
+												<label htmlFor="phone">{language === 'en' ? 'Phone*' : 'ফোন*'}</label>
+												<ZInput
+													type="text"
+													label={language === 'en' ? 'Enter Phone' : 'ফোন নম্বর লিখুন'}
+													name="phone"
+												/>
 											</div>
 
 											<div className="input-wrapper">
-												<label htmlFor="email">Password*</label>
-												<ZInput type="password" label="Enter Password" name="password" />
+												<label htmlFor="password">
+													{language === 'en' ? 'Password*' : 'পাসওয়ার্ড*'}
+												</label>
+												<ZInput
+													type="password"
+													label={language === 'en' ? 'Enter Password' : 'পাসওয়ার্ড লিখুন'}
+													name="password"
+												/>
 											</div>
 
 											<button type="submit" className="rts-btn btn-primary" disabled={isLoading}>
-												{isLoading ? 'Registering...' : 'Register Account'}
+												{isLoading
+													? language === 'en'
+														? 'Registering...'
+														: 'নিবন্ধন হচ্ছে...'
+													: language === 'en'
+													? 'Register Account'
+													: 'অ্যাকাউন্ট নিবন্ধন করুন'}
 											</button>
 										</ZForm>
 										<div className="another-way-to-registration">
@@ -85,7 +132,10 @@ export default function Home() {
 												</a>
 											</div> */}
 											<p>
-												Already Have Account? <Link href="/login">Login</Link>
+												{language === 'en'
+													? 'Already Have Account?'
+													: 'আপনার কি ইতিমধ্যে অ্যাকাউন্ট আছে?'}{' '}
+												<Link href="/login">{language === 'en' ? 'Login' : 'লগইন'}</Link>
 											</p>
 										</div>
 									</div>
@@ -95,7 +145,7 @@ export default function Home() {
 					</div>
 				</div>
 				{/* rts register area end */}
-			</>
+			</div>
 
 			<ShortService />
 			<FooterOne />

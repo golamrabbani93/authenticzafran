@@ -1,3 +1,5 @@
+import {selectLanguage} from '@/redux/features/language/languageSlice';
+import {useAppSelector} from '@/redux/hooks';
 import React, {useState} from 'react';
 
 const modalOverlayStyle: React.CSSProperties = {
@@ -51,7 +53,7 @@ const Modal: React.FC<ModalProps> = ({onClose, children}) => {
 			<div style={modalStyle} onClick={onModalClick}>
 				{/* <button style={closeButtonStyle} onClick={onClose} aria-label="Close modal">
 					&times;
-				</button> */}
+          </button> */}
 				{children}
 			</div>
 		</div>
@@ -59,6 +61,7 @@ const Modal: React.FC<ModalProps> = ({onClose, children}) => {
 };
 
 const SuccessModal: React.FC = () => {
+	const language = useAppSelector(selectLanguage);
 	const [isModalOpen, setModalOpen] = useState(false);
 
 	const closeModal = () => {
@@ -74,10 +77,18 @@ const SuccessModal: React.FC = () => {
 
 			{isModalOpen && (
 				<Modal onClose={() => closeModal()}>
-					<h2>Your Order has been placed successfully!</h2>
-					<p>Thank you for shopping with us.</p>
+					<h2>
+						{language === 'bn'
+							? 'আপনার অর্ডার সফলভাবে সম্পন্ন হয়েছে!'
+							: 'Your Order has been placed successfully!'}
+					</h2>
+					<p>
+						{language === 'bn'
+							? 'আমাদের সাথে কেনাকাটা করার জন্য ধন্যবাদ।'
+							: 'Thank you for shopping with us.'}
+					</p>
 					<button className="rts-btn btn-primary ms-auto" onClick={() => closeModal()}>
-						Close
+						{language === 'bn' ? 'বন্ধ করুন' : 'Close'}
 					</button>
 				</Modal>
 			)}

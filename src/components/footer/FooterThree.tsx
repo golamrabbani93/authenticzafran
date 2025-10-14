@@ -5,13 +5,14 @@ import {useAppSelector} from '@/redux/hooks';
 import React from 'react';
 import Skeleton from 'react-loading-skeleton';
 import {toast} from 'react-toastify';
+import LanguageSelector from '../header/LanguageDropdown';
 
 function FooterThree() {
 	const {data: companyContact, isLoading} = useGetAllCompanyContactsQuery('');
 	const language = useAppSelector(selectLanguage);
 	return (
 		<div>
-			<div className="rts-footer-area pt--80 bg_blue-footer">
+			<div className="rts-footer-area pt--80 bg_blue-footer footer-padding">
 				<div className="container">
 					<div className="row">
 						<div className="col-lg-12">
@@ -97,6 +98,9 @@ function FooterThree() {
 											<li>
 												<a href="/wishlist">{language === 'en' ? 'Wishlist' : 'ইচ্ছা তালিকা'}</a>
 											</li>
+											<li style={{marginLeft: '-14px'}}>
+												<LanguageSelector />
+											</li>
 										</ul>
 									</div>
 								</div>
@@ -181,7 +185,7 @@ function FooterThree() {
 									</ul>
 								</div>
 								<div className="payment-access">
-									<span>Copyright © 2025 Zafran</span>
+									<span>Copyright © 2025 zafranshopbd. All Rights Reserved.</span>
 								</div>
 							</div>
 						</div>
