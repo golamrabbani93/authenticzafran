@@ -278,3 +278,50 @@ ul.submenu.mm-collapse.mm-show {
 		padding-bottom: 60px !important;
 	}
 }
+
+.mobile-quantity {
+	display: none !important;
+}
+/* .mobile-quantity .quantity-edit {
+	display: flex !important;
+	justify-content: center !important;
+	align-items: center !important;
+} */
+.mobile-quantity .cart-counter-action .quantity-edit {
+	width: 70px !important;
+	padding: 0px 6px !important;
+}
+
+.mobile-quantity .cart-counter-action .quantity-edit input {
+	font-size: 10px;
+}
+.mobile-quantity .cart-counter-action .quantity-edit .button-wrapper-action {
+	width: 70px !important;
+}
+.single-shopping-card-one .body-content .price-area {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+@media screen {
+}
+
+.mobile-quantity-button {
+	display: none !important;
+}
+.mobile-quantity-button button {
+	margin-top: 10px;
+	padding: 6px 24px !important;
+	font-size: 12px !important;
+}
+
+@media only screen and (max-width: 479px) {
+	.mobile-quantity-button {
+		display: flex !important;
+		justify-content: center !important;
+		align-items: center !important;
+	}
+	.mobile-quantity {
+		display: block !important;
+	}
+}

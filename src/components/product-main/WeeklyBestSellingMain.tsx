@@ -115,11 +115,11 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 				<a href={`/shop/${Slug}`}>
 					<h4 className="title">
 						{language === 'en'
-							? ProductTitle.length > 35
-								? `${ProductTitle.slice(0, 35)}.....`
+							? ProductTitle.length > 30
+								? `${ProductTitle.slice(0, 30)}.....`
 								: ProductTitle
-							: b_name.length > 35
-							? `${b_name.slice(0, 35)}.....`
+							: b_name.length > 30
+							? `${b_name.slice(0, 30)}.....`
 							: b_name}
 					</h4>
 				</a>
@@ -138,9 +138,59 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 						</>
 					) : (
 						<div className="current">
-							{`${original_Price}`} <span className="tk">৳</span>
+							{`${original_Price}`}
+							<span className="tk">৳</span>
 						</div>
 					)}
+					<div className="mobile-quantity">
+						<div className="cart-counter-action">
+							<div className="quantity-edit">
+								<input
+									type="text"
+									className="input"
+									value={quantity}
+									onChange={(e) => setQuantity(parseInt(e.target.value) || 1)}
+								/>
+								<div className="button-wrapper-action">
+									<button
+										className="button minus border-0"
+										onClick={() => setQuantity((prev) => Math.max(prev - 1, 1))}
+									>
+										<i className="fa-regular fa-chevron-down border-0" />
+									</button>
+									<button
+										className="button plus border-0"
+										onClick={() => setQuantity((prev) => prev + 1)}
+									>
+										+<i className="fa-regular fa-chevron-up border-0" />
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div className="mobile-quantity-button">
+					<button
+						className="rts-btn btn-primary add-to-card radious-sm with-icon border "
+						onClick={(e) => {
+							e.preventDefault();
+							handleAdd();
+							addcart();
+						}}
+					>
+						{language === 'en' && <div className="btn-text">{added ? 'Added' : 'Add'}</div>}
+						{language === 'bn' && (
+							<div className="btn-text" style={{fontSize: '12px'}}>
+								কিনুন
+							</div>
+						)}
+						<div className="arrow-icon">
+							<i className={added ? 'fa-solid fa-check' : 'fa-regular fa-cart-shopping'} />
+						</div>
+						<div className="arrow-icon">
+							<i className={added ? 'fa-solid fa-check' : 'fa-regular fa-cart-shopping'} />
+						</div>
+					</button>
 				</div>
 
 				<div className="cart-counter-action">
