@@ -15845,11 +15845,18 @@ li.with-megamenu:hover .rts-megamenu {
 	width: 180px;
 	height: 300px;
 }
+@media only screen and (max-width: 321px) {
+	.single-shopping-card-one {
+		width: 103%;
+		margin: 0 0 15px 0;
+		height: 280px !important;
+	}
+}
 @media only screen and (max-width: 479px) {
 	.single-shopping-card-one {
-		width: 100%;
+		width: 103%;
 		margin: 0 0 15px 0;
-		height: 245px;
+		height: 270px;
 	}
 }
 @media only screen and (min-width: 480px) and (max-width: 767px) {
@@ -15917,7 +15924,7 @@ li.with-megamenu:hover .rts-megamenu {
 	.single-shopping-card-one .thumbnail-preview {
 		width: 100%;
 		height: auto;
-		padding: 10px;
+		padding-bottom: 10px;
 	}
 }
 .single-shopping-card-one .thumbnail-preview .badge {
@@ -15942,15 +15949,30 @@ li.with-megamenu:hover .rts-megamenu {
 }
 .single-shopping-card-one .thumbnail-preview img {
 	width: 180px;
-	height: 180px;
+	height: 180px !important;
 	transition: 0.3s;
 	transform: scale(1.01);
 	object-fit: contain;
 }
+@media only screen and (max-width: 321px) {
+	.single-shopping-card-one .thumbnail-preview img {
+		/* width: 150px !important; */
+		height: 124px !important;
+		object-fit: cover;
+	}
+}
+@media only screen and (max-width: 375px) {
+	.single-shopping-card-one .thumbnail-preview img {
+		/* width: 150px !important; */
+		height: 142px !important;
+		object-fit: cover;
+	}
+}
 @media only screen and (max-width: 479px) {
 	.single-shopping-card-one .thumbnail-preview img {
-		width: 150px;
-		height: 100px;
+		/* width: 150px !important; */
+		height: 142px !important;
+		object-fit: cover;
 	}
 }
 .single-shopping-card-one .thumbnail-preview .action-share-option {
@@ -16075,7 +16097,7 @@ li.with-megamenu:hover .rts-megamenu {
 	.single-shopping-card-one .cart-counter-action {
 		display: none;
 	}
-  .mobile-quantity .cart-counter-action {
+	.mobile-quantity .cart-counter-action {
 		display: block;
 	}
 	.single-shopping-card-one .body-content {
@@ -25320,3 +25342,129 @@ header.header-three .sub-dropdown .submenu.third-lvl.base {
 }
 
 /*# sourceMappingURL=style.css.map */
+/* LanguageSwitcher.css */
+.language-switcher-container {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-right: -8px;
+}
+
+.language-switcher {
+	border-radius: 9999px;
+	display: flex;
+	align-items: center;
+	border: 1px solid var(--color-primary); /* Assuming primary color is blue-500 with 50% opacity */
+	cursor: pointer;
+	font-size: 15px;
+}
+
+.lang-option {
+	padding: 4px 8px;
+	transition: background-color 0.3s;
+}
+
+.bn {
+	border-radius: 9999px 0 0 9999px;
+	color: var(--color-primary); /* Primary color */
+	background-color: white;
+}
+
+.en {
+	border-radius: 0 9999px 9999px 0;
+	color: var(--color-primary); /* Primary color */
+	background-color: white;
+}
+
+.not-active-bn:hover {
+	background-color: rgba(240, 98, 146, 0.3);
+	border-radius: 9999px 0 0 9999px;
+}
+
+.not-active-en:hover {
+	background-color: rgba(240, 98, 146, 0.3);
+	border-radius: 0 9999px 9999px 0;
+}
+
+.active-en {
+	border-radius: 0 9999px 9999px 0;
+	font-weight: bold;
+	color: white;
+	background-color: var(--color-primary); /* Primary color */
+}
+.active-bn {
+	border-radius: 9999px 0 0 9999px;
+	font-weight: bold;
+	color: white;
+	background-color: var(--color-primary); /* Primary color */
+}
+/* @media (min-width: 992px) { */
+.product-bottom-action .addToCartFixed {
+	position: fixed !important;
+	bottom: 90px !important;
+	left: 5% !important;
+	/* transform: translateX(-50%) !important; */
+	z-index: 999 !important;
+}
+/* } */
+
+.accordion-container {
+	width: 100%;
+	max-width: 800px;
+	margin: auto;
+	font-family: var(--font-primary);
+}
+
+.accordion-item {
+	border: 1px solid var(--color-border);
+	margin-bottom: 12px;
+	border-radius: 8px;
+	overflow: hidden;
+	background: var(--color-white);
+	transition: var(--transition);
+}
+
+.accordion-header {
+	width: 100%;
+	padding: 16px 20px;
+	font-size: 18px;
+	font-weight: var(--p-semi-bold);
+	background: var(--color-primary);
+	color: var(--color-white);
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	cursor: pointer;
+	border: none;
+}
+
+.accordion-header.active {
+	opacity: 0.9;
+}
+
+.accordion-content {
+	max-height: 0;
+	overflow: hidden;
+	transition: max-height var(--transition);
+	background: var(--color-white);
+}
+
+.accordion-content.open {
+	max-height: 100%;
+	padding: 3rem;
+}
+.open .faq-item {
+	border-bottom: 1px solid var(--color-body);
+	margin-bottom: 15px;
+}
+.accordion-content p {
+	padding: 0;
+	margin: 0;
+	color: var(--color-body);
+	line-height: 1.5;
+}
+@media (max-width: 480px) {
+	.accordion-content.open {
+		padding: 1rem;
+	}
+}

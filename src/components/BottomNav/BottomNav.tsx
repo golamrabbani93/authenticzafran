@@ -10,27 +10,36 @@ export default function BottomNav() {
 				<i className={`fa fa-home  ${styles.icon}`}></i>
 				<span className={styles.label}>Home</span>
 			</Link>
-			<a href="/wishlist" className={styles.navItem}>
+			{/* <a href="/wishlist" className={styles.navItem}>
 				<i className={`fa fa-heart ${styles.icon}`}></i>
 				<span className={styles.label}>Wishlist</span>
-			</a>
+			</a> */}
 			<a href="/cart" className={styles.navItem}>
 				<i className={`fas fa-shopping-cart ${styles.icon}`}></i>
 				<span className={styles.label}>Cart</span>
 			</a>
-			<a href="/account" className={styles.navItem}>
+			<Link href="/account" className={styles.navItem}>
 				<i className={`fas fa-user ${styles.icon}`}></i>
 				<span className={styles.label}>Account</span>
-			</a>
+			</Link>
 
-			<a
+			<Link
+				target="_blank"
+				href="https://profile.imo.im/profileshare/shr.AAAAAAAAAAAAAAAAAAAAAGVLK32bBSMC7Wr6Mp88t1wv7gDc3Nl9OXWYRC_0cNRz"
+				className={styles.navItem}
+			>
+				<img style={{width: '18px'}} src="/assets/images/imo.png" alt="imo" />
+
+				<span className={styles.label}>IMO</span>
+			</Link>
+			<Link
 				target="_blank"
 				href="https://api.whatsapp.com/send?phone=8801905050505&app_absent=0"
 				className={styles.navItem}
 			>
 				<i className={`fa-brands fa-whatsapp ${styles.icon}`} style={{fontSize: '18px'}}></i>
 				<span className={styles.label}>WhatsApp</span>
-			</a>
+			</Link>
 		</nav>
 	);
 }

@@ -2,7 +2,9 @@
 
 import DeleteModal from '@/components/DeleteModal/DeleteModal';
 import DashboardLoader from '@/components/Loader/DashboardLoader/DashboardLoader';
+import {useGetAllOrdersQuery} from '@/redux/features/order/orderApi';
 import {useDeleteUserMutation, useGetAllUsersQuery} from '@/redux/features/user/userApi';
+import {IOrder} from '@/types/order.types';
 
 import Link from 'next/link';
 import React, {useState, useEffect} from 'react';
@@ -18,6 +20,8 @@ interface User {
 	is_active: boolean;
 	created_at: string;
 	image: string | null;
+	updated_at: string;
+	total_orders?: number;
 }
 
 const UserList = () => {
@@ -29,7 +33,7 @@ const UserList = () => {
 	const [isModalOpen, setModalOpen] = useState(false);
 	const [deleteUser, {isLoading: isDeleting}] = useDeleteUserMutation();
 	const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
-
+	const {data: allOrdersData, isLoading: isLoadingOrders} = useGetAllOrdersQuery(undefined);
 	// Update local state when API data changes
 	useEffect(() => {
 		if (usersData && Array.isArray(usersData)) {
@@ -71,6 +75,10 @@ const UserList = () => {
 			selector: (row) => row.phone || 'N/A',
 		},
 		{
+			name: 'Total Orders',
+			selector: (row) => row.total_orders || 0,
+		},
+		{
 			name: 'Role',
 			selector: (row) => row.role,
 			cell: (row) => (
@@ -97,13 +105,26 @@ const UserList = () => {
 	];
 
 	// Filter users by name or email
-	const filteredItems = users.filter(
-		(user) =>
-			user.name.toLowerCase().includes(filterText.toLowerCase()) ||
-			user.email.toLowerCase().includes(filterText.toLowerCase()),
-	);
+	const filteredItems = users
+		.filter((user) => {
+			const matchText =
+				user.name.toLowerCase().includes(filterText.toLowerCase()) ||
+				user.email.toLowerCase().includes(filterText.toLowerCase());
 
-	if (isLoading) {
+			return matchText; // ✅ only filter by search text
+		})
+		.map((user) => {
+			const totalOrders =
+				allOrdersData?.filter((order: IOrder) => Number(order.user_id) === Number(user.id))
+					.length || 0;
+
+			return {
+				...user,
+				total_orders: totalOrders, // ✅ 0 will also show if no order
+			} as User;
+		});
+
+	if (isLoading || isLoadingOrders) {
 		return <DashboardLoader />;
 	}
 

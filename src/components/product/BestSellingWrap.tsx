@@ -6,7 +6,7 @@ import BestPickSkeleton from '../Loader/Skeleton/BestPickSkeleton/BestPickSkelet
 import {useGetAllWebsiteTitlesQuery} from '@/redux/features/companyTitle/companyTitle';
 import {useAppSelector} from '@/redux/hooks';
 import {selectLanguage} from '@/redux/features/language/languageSlice';
-const WeeklyBestSelling = () => {
+const WeeklyBestSelling = ({head}: {head?: boolean}) => {
 	const {data: products, isLoading} = useGetAllProductsQuery(undefined);
 	const {data: allTitle, isLoading: titleLoading} = useGetAllWebsiteTitlesQuery(undefined);
 	const language = useAppSelector(selectLanguage);
@@ -24,7 +24,7 @@ const WeeklyBestSelling = () => {
 									<div className="row">
 										<div className="col-lg-12">
 											<div className="title-area-between">
-												<h2 className="title-left m-0 mb-2 ms-lg-4">
+												<h2 className={`title-left m-0 mb-2 ms-lg-4 ${head ? '' : 'd-none'}`}>
 													{' '}
 													{language === 'en' ? allTitle?.[2]?.title : allTitle?.[2]?.b_title}
 												</h2>
@@ -35,7 +35,7 @@ const WeeklyBestSelling = () => {
 										<div className="col-lg-12">
 											<div className="row ">
 												{products?.map((product: IProduct, index: number) => (
-													<div className="col-lg-2 col-md-4 col-6 " key={index}>
+													<div className="col-xl-2 col-lg-3 col-md-4 col-6" key={index}>
 														<div className="single-shopping-card-one">
 															<WeeklyBestSellingMain product={product} />
 														</div>

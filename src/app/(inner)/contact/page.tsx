@@ -14,6 +14,7 @@ import {ICompanyContact} from '@/types/companyContact.types';
 import Skeleton from 'react-loading-skeleton';
 import {useAppSelector} from '@/redux/hooks';
 import {selectLanguage} from '@/redux/features/language/languageSlice';
+import FAQ from '@/components/FAQ/FAQ';
 
 export default function Home() {
 	const {data, isLoading: contactInfoLoading} = useGetAllCompanyContactsQuery('');
@@ -185,7 +186,10 @@ export default function Home() {
 				</div>
 				{/* rts contact-form area end */}
 			</>
-
+			<div className="container">
+				<h2>{language === 'en' ? 'Frequently Asked Questions' : 'সাধারণ জিজ্ঞাসা'}</h2>
+				<FAQ />
+			</div>
 			<ShortService />
 			<FooterThree />
 		</div>

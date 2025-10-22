@@ -23,6 +23,7 @@ const AddProductPage = () => {
 			const result = await update({id: id, data: data}).unwrap();
 			if (result) {
 				router.push('/dashboard/company-contact');
+				toast.success('Company contact updated successfully');
 			} else {
 				// Handle failure (e.g., show an error message)
 				toast.error('Failed to create company contact');

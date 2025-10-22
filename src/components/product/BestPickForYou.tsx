@@ -47,7 +47,7 @@ const BestPickForYou = () => {
 										<div>
 											<div className="row">
 												{products?.map((product, index) => (
-													<div className="col-lg-2 col-md-4 col-6" key={index}>
+													<div className="col-xl-2 col-lg-3 col-md-4 col-6" key={index}>
 														<div className="single-shopping-card-one">
 															<WeeklyBestSellingMain product={product} />
 														</div>

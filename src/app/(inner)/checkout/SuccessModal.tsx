@@ -71,7 +71,7 @@ const SuccessModal: React.FC = () => {
 
 	return (
 		<>
-			<button id="open-modal" onClick={() => setModalOpen(true)}>
+			<button id="open-modal" onClick={() => setModalOpen(true)} style={{display: 'none'}}>
 				Open Modal
 			</button>
 

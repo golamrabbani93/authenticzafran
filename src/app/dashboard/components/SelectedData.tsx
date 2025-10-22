@@ -1,7 +1,6 @@
-import {useGetAllOrdersQuery} from '@/redux/features/order/orderApi';
 import {IOrder} from '@/types/order.types';
 import CountUp from 'react-countup';
-const SelectedData = ({ordersData}: {ordersData: IOrder[]}) => {
+const SelectedData = ({ordersData, countData}: {ordersData: IOrder[]; countData: String}) => {
 	const totalOrderTaka = ordersData
 		? ordersData.reduce(
 				(acc: number, order: {total_amount: string}) => acc + (Number(order.total_amount) || 0),
@@ -41,7 +40,18 @@ const SelectedData = ({ordersData}: {ordersData: IOrder[]}) => {
 		: [];
 	return (
 		<div>
-			<div className="row g-5">
+			<div className="row g-5 justify-content-center">
+				<div className="col-xl-3 col-lg-4 col-md-6 col-sm-6 col-12">
+					<div className="single-over-fiew-card">
+						<span className="top-main">Total Visitor</span>
+						<div className="bottom">
+							<h2 className="title">
+								<i className="fas fa-eye me-2"></i>
+								<CountUp start={0} end={Number(countData)} duration={2.75} separator="," />
+							</h2>
+						</div>
+					</div>
+				</div>
 				<div className="col-xl-3 col-lg-4 col-md-6 col-sm-6 col-12">
 					<div className="single-over-fiew-card">
 						<span className="top-main">Total Order</span>
@@ -89,7 +99,7 @@ const SelectedData = ({ordersData}: {ordersData: IOrder[]}) => {
 					</div>
 				</div>
 
-				<div className="col-xl-3 col-lg-4 col-md-6 col-sm-6 col-12">
+				{/* <div className="col-xl-3 col-lg-4 col-md-6 col-sm-6 col-12">
 					<div className="single-over-fiew-card">
 						<span className="top-main">Confirmed Orders</span>
 						<div className="bottom">
@@ -100,7 +110,7 @@ const SelectedData = ({ordersData}: {ordersData: IOrder[]}) => {
 							</h2>
 						</div>
 					</div>
-				</div>
+				</div> */}
 				<div className="col-xl-3 col-lg-4 col-md-6 col-sm-6 col-12">
 					<div className="single-over-fiew-card">
 						<span className="top-main">Shipped Orders</span>

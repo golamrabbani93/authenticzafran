@@ -19391,9 +19391,9 @@ edit .quantity-edit button {
 }
 
 .customers-details-wrapper-one-dashboard .main-customers-details-top {
-	display: flex;
+	/* display: flex; */
 	align-items: center;
-	gap: 146px;
+	/* gap: 146px; */
 	border-bottom: 1px solid #e2e2e2;
 	padding-bottom: 35px;
 }

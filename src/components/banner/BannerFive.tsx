@@ -5,6 +5,7 @@ import {Swiper, SwiperSlide} from 'swiper/react';
 import {Autoplay} from 'swiper/modules';
 import {useGetAllBannersQuery} from '@/redux/features/banner/bannerApi';
 import BannerSkeleton from './BannerSkeleton';
+import Image from 'next/image';
 function BannerFive() {
 	const {data: allBanners, isLoading} = useGetAllBannersQuery('');
 
@@ -40,19 +41,15 @@ function BannerFive() {
 											<SwiperSlide key={index}>
 												<div
 													className="banner-left-five-area-start bg_image"
-													style={{backgroundImage: `url(${slider?.img})`}}
+													// style={{backgroundImage: `url(${slider?.img})`}}
 												>
-													{/* <div className="inner-content-banner-five ">
-														<a href="#" className="rts-btn radious-sm with-icon">
-															<div className="btn-text">Shop Now</div>
-															<div className="arrow-icon">
-																<i className="fa-light fa-arrow-right" />
-															</div>
-															<div className="arrow-icon">
-																<i className="fa-light fa-arrow-right" />
-															</div>
-														</a>
-													</div> */}
+													<Image
+														src={slider?.img}
+														alt={`Banner Image ${index + 1}`}
+														width={1200}
+														height={600}
+														quality={100}
+													/>
 												</div>
 											</SwiperSlide>
 										))}

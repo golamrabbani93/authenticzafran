@@ -67,7 +67,9 @@ const AddProductPage = () => {
 									</div>
 									<h2 className="title">
 										Image Uploader
-										<p style={{fontSize: '12px', color: '#666'}}>upload 1 Images</p>
+										<p style={{fontSize: '16px', color: 'red'}}>
+											Image Size (width:965px*height:345px)
+										</p>
 									</h2>
 									<ImageUploader
 										uploadedImages={uploadedImages}

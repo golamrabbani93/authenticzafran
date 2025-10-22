@@ -6,7 +6,24 @@ export async function POST(req: Request) {
 		const body = await req.json();
 		const url = req.headers.get('origin');
 		const tran_id = crypto.randomBytes(10).toString('hex');
-		const items = encodeURIComponent(JSON.stringify(body?.items_data));
+		const res = await fetch('https://fitback.shop/Zafran3Order/new', {
+			method: 'POST',
+			headers: {'Content-Type': 'application/json'},
+			body: JSON.stringify({
+				user_id: body.id,
+				customer_email: body.email,
+				customer_name: body.name,
+				total_amount: body.amount, //60 is shipping cost
+				customer_phone: body.phone,
+				delivery_address: body.address,
+				items_data: body.items_data,
+				order_status: 'pending',
+				payment_status: 'failed',
+				payment_method: 'sslcommerz',
+				provider: body.provider,
+			}),
+		});
+		const orderData = await res.json();
 		// Required data
 		const data = {
 			store_id: process.env.NEXT_PUBLIC_SSLCOMMERZ_STORE_ID, // put your sandbox store id in .env
@@ -14,7 +31,7 @@ export async function POST(req: Request) {
 			total_amount: body.amount || '100',
 			currency: 'BDT',
 			tran_id: tran_id, // use unique tran_id for each api call
-			success_url: `${url}/api/success?tran_id=${tran_id}&amount=${body.amount}&name=${body.name}&email=${body.email}&phone=${body.phone}&address=${body.address}&product=${items}&id=${body.id}&provider=${body.provider}`,
+			success_url: `${url}/api/success?tran_id=${tran_id}&orderId=${orderData?.id}&amount=${orderData?.total_amount}&name=${body.name}&customer_id=${orderData?.user_id}`,
 			fail_url: `${url}/api/failed?tran_id=${tran_id}`,
 			cancel_url: `${url}/api/failed?tran_id=${tran_id}`,
 

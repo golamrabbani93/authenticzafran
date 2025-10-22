@@ -5,6 +5,7 @@ import Skeleton from 'react-loading-skeleton';
 
 const HomePageAd = () => {
 	const {data, isLoading} = useGetAllBottomBannersQuery(undefined);
+
 	if (isLoading) {
 		return (
 			<div className="container rounded-lg overflow-hidden ">
@@ -12,6 +13,7 @@ const HomePageAd = () => {
 			</div>
 		);
 	}
+
 	return (
 		<div className="container  rounded-lg overflow-hidden">
 			<Image
@@ -19,7 +21,8 @@ const HomePageAd = () => {
 				alt="Home Page Ad"
 				layout="responsive"
 				width={1200}
-				height={300}
+				height={600}
+				quality={100}
 				style={{borderRadius: '10px'}}
 			/>
 		</div>

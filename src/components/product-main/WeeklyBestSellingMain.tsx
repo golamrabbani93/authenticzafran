@@ -10,6 +10,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import {IProduct} from '@/types/product.types';
 import {useAppSelector} from '@/redux/hooks';
 import {selectLanguage} from '@/redux/features/language/languageSlice';
+import Image from 'next/image';
 
 const BlogGridMain = ({product}: {product: IProduct}) => {
 	const language = useAppSelector(selectLanguage);
@@ -23,13 +24,14 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 		slug: Slug,
 		discount_price: Price,
 		image1: ProductImage,
+		image2,
 		offer,
 	} = product;
 	type ModalType = 'one' | 'two' | 'three' | null;
 	const [activeModal, setActiveModal] = useState<ModalType>(null);
 	const handleClose = () => setActiveModal(null);
 	const [quantity, setQuantity] = useState(1);
-
+	const [imgError, setImgError] = useState(false);
 	const {addToCart} = useCart();
 	const {addToWishlist} = useWishlist();
 	const [added, setAdded] = useState(false);
@@ -86,7 +88,22 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 							<i className="fa-solid fa-bookmark" />
 						</div>
 					)}
-					<img src={`${ProductImage}`} alt="grocery" />
+					{/* <img src={`${ProductImage}`} alt="grocery" /> */}
+					<Image
+						src={
+							imgError
+								? 'https://fitback.shop/media/product/image/image3_LspSwgq.jpg'
+								: ProductImage ?? 'https://fitback.shop/media/product/image/image3_LspSwgq.jpg'
+						}
+						alt={ProductTitle}
+						layout="responsive"
+						width={1200}
+						height={600}
+						onError={() => {
+							setImgError(true);
+						}}
+						// style={{borderRadius: '10px'}}
+					/>
 				</Link>
 				<div className="action-share-option">
 					<span

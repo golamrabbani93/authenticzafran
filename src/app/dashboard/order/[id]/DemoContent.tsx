@@ -143,6 +143,11 @@ const DemoContent: React.FC = () => {
 											<span>Total Payment :</span> {orderData.total_amount}
 										</p>
 									)}
+									{orderData.payment_method !== 'cod' && (
+										<p>
+											<span>Payment Status :</span> {orderData.payment_status}
+										</p>
+									)}
 									{orderData?.transaction_id && (
 										<p>
 											<span>Transaction Id :</span> {orderData.transaction_id}

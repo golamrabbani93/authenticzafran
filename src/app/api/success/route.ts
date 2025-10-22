@@ -5,33 +5,22 @@ export async function POST(req: NextRequest) {
 		// get the query parameters
 		const {searchParams} = new URL(req.url);
 		const tran_id = searchParams.get('tran_id');
-		const id = searchParams.get('id');
+		const id = searchParams.get('orderId');
 		const amount = searchParams.get('amount');
 		const name = searchParams.get('name');
-		const email = searchParams.get('email');
-		const phone = searchParams.get('phone');
-		const address = searchParams.get('address');
-		const product = searchParams.get('product');
-		const provider = searchParams.get('provider');
+		const customer_id = searchParams.get('customer_id');
+
 		//update order in database here
-		const res = await fetch('https://fitback.shop/Zafran3Order/new', {
-			method: 'POST',
+		const res = await fetch(`https://fitback.shop/Zafran3Order/${id}`, {
+			method: 'PUT',
 			headers: {'Content-Type': 'application/json'},
 			body: JSON.stringify({
-				user_id: id,
-				customer_email: email,
-				customer_name: name,
-				payment_amount: amount,
-				total_amount: amount, //60 is shipping cost
-				customer_phone: phone,
-				delivery_address: address,
-				items_data: JSON.parse(decodeURIComponent(product || '[]')),
-				order_status: 'pending',
 				transaction_id: tran_id,
+				payment_amount: amount,
 				payment_status: 'paid',
-				paid_at: new Date().toISOString(),
-				payment_method: 'sslcommerz',
-				provider: provider,
+				customer_name: name,
+				user_id: customer_id,
+				total_amount: amount,
 			}),
 		});
 		const data = await res.json();

@@ -16,6 +16,7 @@ import {selectLanguage, toggleLanguage} from '@/redux/features/language/language
 import LanguageDropdown from './LanguageDropdown';
 import {toast} from 'react-toastify';
 import {removeToken} from '@/services/token/getToken';
+import LanguageSwitcher from './LanguageSwitcher';
 
 function HeaderFive() {
 	const [user, setUser] = useState<any>(null);
@@ -29,6 +30,7 @@ function HeaderFive() {
 	const dispatch = useAppDispatch();
 	const language = useAppSelector(selectLanguage);
 	const inputRef = useRef<HTMLInputElement>(null);
+
 	// Countdown setup
 	useEffect(() => {
 		setUser(userdata);
@@ -80,6 +82,7 @@ function HeaderFive() {
 		router.push('/');
 		toast.success('Logged out successfully');
 	};
+
 	return (
 		<div>
 			<>
@@ -91,14 +94,17 @@ function HeaderFive() {
 								<div className="col-lg-12">
 									<div className="bwtween-area-header-top">
 										<div className="discount-area">
-											<p className="disc">
+											<p className="disc" suppressHydrationWarning>
 												{language === 'en'
-													? 'Place your first order today and see what’s waiting for your next 3 orders!'
-													: 'আজই আপনার প্রথম অর্ডার দিন এবং আপনার পরবর্তী 3 অর্ডারের জন্য কি অপেক্ষা করছে তা দেখুন!'}
+													? 'Place your First Order and get Surprise on next 3 Orders!'
+													: 'প্রথম অর্ডার করুন, আর পরের ৩ অর্ডারে পান বিশেষ চমক!'}
 											</p>
 										</div>
 										<div className="contact-number-area d-flex align-items-center">
 											<p>
+												<Link className="me-3" href="/shop">
+													{language === 'en' ? 'PRODUCTS' : 'পণ্যসমূহ'}
+												</Link>
 												<Link
 													className="me-3"
 													href="https://api.whatsapp.com/send?phone=8801905050505&app_absent=0"
@@ -112,6 +118,9 @@ function HeaderFive() {
 
 												<Link className="me-3" href="/blog">
 													{language === 'en' ? 'BLOGS' : 'ব্লগ'}
+												</Link>
+												<Link className="me-3" href="/faq">
+													{language === 'en' ? 'FAQ' : 'প্রশ্নাবলী'}
 												</Link>
 												{user?.id ? (
 													<Link className="me-3" href="#" onClick={() => handleLogOut()}>
@@ -283,9 +292,7 @@ function HeaderFive() {
 										onChange={(e) => setSearchTerm(e.target.value)}
 										onFocus={() => searchTerm.length > 0 && setShowSuggestions(true)}
 									/>
-									<button type="submit" className="button">
-										Search
-									</button>
+									<LanguageSwitcher />
 									{showSuggestions && suggestions.length > 0 && (
 										<ul
 											className="autocomplete-suggestions"

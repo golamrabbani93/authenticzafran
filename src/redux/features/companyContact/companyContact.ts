@@ -46,7 +46,6 @@ const companyContactManagementApi = baseApi.injectEndpoints({
 			}),
 			invalidatesTags: ['companyContact'],
 			transformResponse: (response) => {
-				toast.success('Company contact updated successfully');
 				return response;
 			},
 		}),

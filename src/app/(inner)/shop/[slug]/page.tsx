@@ -17,6 +17,7 @@ import {IProduct} from '@/types/product.types';
 import MainLoader from '@/components/Loader/MainLoader/MainLoader';
 import {useAppSelector} from '@/redux/hooks';
 import {selectLanguage} from '@/redux/features/language/languageSlice';
+import FAQ from '@/components/FAQ/FAQ';
 
 const CompareElements: React.FC = () => {
 	const {slug} = useParams(); // Get the slug from URL parameters
@@ -209,7 +210,7 @@ const CompareElements: React.FC = () => {
 																</button>
 															</div>
 															<button
-																className="rts-btn btn-primary radious-sm with-icon border-0 align-items-start m-0"
+																className="rts-btn btn-primary radious-sm with-icon border-0 align-items-start m-0  addToCartFixed"
 																onClick={(e) => {
 																	e.preventDefault();
 																	handleAdd();
@@ -455,6 +456,10 @@ const CompareElements: React.FC = () => {
 											</div>
 										)} */}
 									{/* </div> */}
+									<div className="container md-mt-5 pt-5">
+										<h2>{language === 'en' ? 'Frequently Asked Questions' : 'সাধারণ জিজ্ঞাসা'}</h2>
+										<FAQ />
+									</div>
 								</div>
 							</div>
 
