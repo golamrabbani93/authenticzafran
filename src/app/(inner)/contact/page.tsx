@@ -15,6 +15,7 @@ import Skeleton from 'react-loading-skeleton';
 import {useAppSelector} from '@/redux/hooks';
 import {selectLanguage} from '@/redux/features/language/languageSlice';
 import FAQ from '@/components/FAQ/FAQ';
+import BottomNav from '@/components/BottomNav/BottomNav';
 
 export default function Home() {
 	const {data, isLoading: contactInfoLoading} = useGetAllCompanyContactsQuery('');
@@ -190,6 +191,7 @@ export default function Home() {
 				<h2>{language === 'en' ? 'Frequently Asked Questions' : 'সাধারণ জিজ্ঞাসা'}</h2>
 				<FAQ />
 			</div>
+			<BottomNav />
 			<ShortService />
 			<FooterThree />
 		</div>

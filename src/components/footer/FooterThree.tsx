@@ -6,6 +6,7 @@ import React from 'react';
 import Skeleton from 'react-loading-skeleton';
 import {toast} from 'react-toastify';
 import LanguageSelector from '../header/LanguageDropdown';
+import Link from 'next/link';
 
 function FooterThree() {
 	const {data: companyContact, isLoading} = useGetAllCompanyContactsQuery('');
@@ -71,16 +72,21 @@ function FooterThree() {
 									<div className="footer-nav">
 										<ul>
 											<li>
-												<a href="/login">{language === 'en' ? 'Login' : 'লগইন'}</a>
+												<Link href="/login">{language === 'en' ? 'Login' : 'লগইন'}</Link>
 											</li>
 											<li>
-												<a href="/register">{language === 'en' ? 'Register' : 'রেজিস্টার'}</a>
+												<Link href="/register">{language === 'en' ? 'Register' : 'রেজিস্টার'}</Link>
 											</li>
 											<li>
-												<a href="#">{language === 'en' ? 'Blogs' : 'ব্লগ'}</a>
+												<Link href="/faq">{language === 'en' ? 'FAQ' : 'প্রশ্নোত্তর'}</Link>
 											</li>
 											<li>
-												<a href="/contact">{language === 'en' ? 'Contact Us' : 'যোগাযোগ করুন'}</a>
+												<Link href="#">{language === 'en' ? 'Blogs' : 'ব্লগ'}</Link>
+											</li>
+											<li>
+												<Link href="/contact">
+													{language === 'en' ? 'Contact Us' : 'যোগাযোগ করুন'}
+												</Link>
 											</li>
 										</ul>
 									</div>

@@ -14,7 +14,7 @@ import FeatureCard from '@/components/FeatureCard/FeatureCard';
 import BestPickForYou from '@/components/product/BestPickForYou';
 import BestVideos from '@/components/product/BestVideos';
 import HomePageAd from '@/components/banner/HomePageAd';
-// import BottomNav from '@/components/BottomNav/BottomNav';
+import BottomNav from '@/components/BottomNav/BottomNav';
 export default function Home() {
 	return (
 		<ThemeProvider>
@@ -36,7 +36,7 @@ export default function Home() {
 						<ShortService />
 						<FooterThree />
 						<BackToTop />
-						{/* <BottomNav /> */}
+						<BottomNav />
 					</div>
 				</CartProvider>
 			</WishlistProvider>

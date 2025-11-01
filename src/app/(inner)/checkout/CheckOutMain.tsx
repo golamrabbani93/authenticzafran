@@ -338,7 +338,7 @@ export default function CheckOutMain() {
 												{language === 'en' ? 'Cash On Delivery' : 'ক্যাশ অন ডেলিভারি'}
 											</label>
 										</li>
-										<li onClick={() => setOnlinePaymentSelected(true)}>
+										{/* <li onClick={() => setOnlinePaymentSelected(true)}>
 											<input
 												type="radio"
 												id="online"
@@ -349,7 +349,7 @@ export default function CheckOutMain() {
 											<label htmlFor="online">
 												{language === 'en' ? 'Online Payment' : 'অনলাইন পেমেন্ট'}
 											</label>
-										</li>
+										</li> */}
 									</ul>
 
 									{onlinePaymentSelected ? (

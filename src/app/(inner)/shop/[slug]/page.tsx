@@ -18,6 +18,7 @@ import MainLoader from '@/components/Loader/MainLoader/MainLoader';
 import {useAppSelector} from '@/redux/hooks';
 import {selectLanguage} from '@/redux/features/language/languageSlice';
 import FAQ from '@/components/FAQ/FAQ';
+import BottomNav from '@/components/BottomNav/BottomNav';
 
 const CompareElements: React.FC = () => {
 	const {slug} = useParams(); // Get the slug from URL parameters
@@ -519,6 +520,7 @@ const CompareElements: React.FC = () => {
 
 			<RelatedProduct type={blogPost.type} />
 			<ShortService />
+			<BottomNav />
 			<FooterThree />
 			<ToastContainer />
 		</div>

@@ -5,6 +5,7 @@ import FooterThree from '@/components/footer/FooterThree';
 import {useAppSelector} from '@/redux/hooks';
 import {selectLanguage} from '@/redux/features/language/languageSlice';
 import BestSellingWrap from '@/components/product/BestSellingWrap';
+import BottomNav from '@/components/BottomNav/BottomNav';
 export default function Home() {
 	const language = useAppSelector(selectLanguage);
 
@@ -29,7 +30,7 @@ export default function Home() {
 
 				<BestSellingWrap head={false} />
 			</>
-
+			<BottomNav />
 			<ShortService />
 			<FooterThree />
 		</div>

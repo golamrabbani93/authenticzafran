@@ -21,8 +21,8 @@ const CartMain = () => {
 			setSelectedOption(Number(storedOption));
 		} else {
 			// default
-			setSelectedOption(60);
-			localStorage.setItem('deliveryOption', '60');
+			setSelectedOption(70);
+			localStorage.setItem('deliveryOption', '70');
 		}
 	}, []);
 
@@ -181,12 +181,12 @@ const CartMain = () => {
 											type="radio"
 											id="s-option"
 											name="selector"
-											value={60}
-											checked={selectedOption === 60}
+											value={70}
+											checked={selectedOption === 70}
 											onChange={handleChange}
 										/>
 										<label htmlFor="s-option">
-											{language === 'en' ? 'Inside Dhaka-60৳' : 'ঢাকার ভিতরে-60৳'}
+											{language === 'en' ? 'Inside Dhaka-70৳' : 'ঢাকার ভিতরে-70৳'}
 										</label>
 									</li>
 									<li>

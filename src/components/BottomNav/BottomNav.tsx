@@ -1,44 +1,48 @@
 'use client';
 
 import Link from 'next/link';
-import styles from './BottomNav.module.css';
+import {useCart} from '../header/CartContext';
 
 export default function BottomNav() {
+	const {cartItems} = useCart();
+
+	const activeItems = cartItems.filter((item) => item.active);
+
 	return (
-		<nav className={styles.bottomNav}>
-			<Link href="/" className={styles.navItem}>
-				<i className={`fa fa-home  ${styles.icon}`}></i>
-				<span className={styles.label}>Home</span>
+		<nav className="bottomNav">
+			<Link href="/" className="navItem">
+				<i className={`fa fa-home icon`}></i>
+				<span className="label">Home</span>
 			</Link>
-			{/* <a href="/wishlist" className={styles.navItem}>
-				<i className={`fa fa-heart ${styles.icon}`}></i>
-				<span className={styles.label}>Wishlist</span>
-			</a> */}
-			<a href="/cart" className={styles.navItem}>
-				<i className={`fas fa-shopping-cart ${styles.icon}`}></i>
-				<span className={styles.label}>Cart</span>
+
+			<a href="/cart" className="navItem" style={{position: 'relative'}}>
+				<span className="cartBadge">{activeItems.length || 0}</span>
+				<div className="relative">
+					<i className={`fas fa-shopping-cart icon d-block`}></i>
+					<span className="label">Cart</span>
+				</div>
 			</a>
-			<Link href="/account" className={styles.navItem}>
-				<i className={`fas fa-user ${styles.icon}`}></i>
-				<span className={styles.label}>Account</span>
+			<Link href="/account" className="navItem">
+				<i className={`fas fa-user icon`}></i>
+				<span className="label">Account</span>
 			</Link>
 
 			<Link
 				target="_blank"
 				href="https://profile.imo.im/profileshare/shr.AAAAAAAAAAAAAAAAAAAAAGVLK32bBSMC7Wr6Mp88t1wv7gDc3Nl9OXWYRC_0cNRz"
-				className={styles.navItem}
+				className="navItem"
 			>
 				<img style={{width: '18px'}} src="/assets/images/imo.png" alt="imo" />
 
-				<span className={styles.label}>IMO</span>
+				<span className="label">IMO</span>
 			</Link>
 			<Link
 				target="_blank"
 				href="https://api.whatsapp.com/send?phone=8801905050505&app_absent=0"
-				className={styles.navItem}
+				className="navItem"
 			>
-				<i className={`fa-brands fa-whatsapp ${styles.icon}`} style={{fontSize: '18px'}}></i>
-				<span className={styles.label}>WhatsApp</span>
+				<i className={`fa-brands fa-whatsapp icon`} style={{fontSize: '18px'}}></i>
+				<span className="label">WhatsApp</span>
 			</Link>
 		</nav>
 	);

@@ -11,6 +11,7 @@ import FooterThree from '@/components/footer/FooterThree';
 import Link from 'next/link';
 import {useAppSelector} from '@/redux/hooks';
 import {selectLanguage} from '@/redux/features/language/languageSlice';
+import BottomNav from '@/components/BottomNav/BottomNav';
 
 export default function Home() {
 	const {slug} = useParams(); // Get the slug from URL parameters
@@ -133,7 +134,7 @@ export default function Home() {
 					</div>
 				</div>
 			</div>
-
+			<BottomNav />
 			<ShortService />
 			<FooterThree />
 		</div>

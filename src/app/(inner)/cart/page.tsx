@@ -4,6 +4,7 @@ import ShortService from '@/components/service/ShortService';
 import CartMain from './CartMain';
 import HeaderFive from '@/components/header/HeaderFive';
 import FooterThree from '@/components/footer/FooterThree';
+import BottomNav from '@/components/BottomNav/BottomNav';
 
 export default function Home() {
 	return (
@@ -16,8 +17,8 @@ export default function Home() {
 					</div>
 				</div>
 			</>
-
 			<CartMain />
+			<BottomNav />
 			<ShortService />
 			<FooterThree />
 		</div>

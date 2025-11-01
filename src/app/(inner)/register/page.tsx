@@ -17,6 +17,7 @@ import {setToken} from '@/services/token/getToken';
 import {useAppDispatch, useAppSelector} from '@/redux/hooks';
 import {setUser} from '@/redux/features/user/userSlice';
 import {selectLanguage} from '@/redux/features/language/languageSlice';
+import BottomNav from '@/components/BottomNav/BottomNav';
 export default function Home() {
 	const [registerUser, {isLoading}] = useUserRegisterMutation();
 	const router = useRouter();
@@ -146,7 +147,7 @@ export default function Home() {
 				</div>
 				{/* rts register area end */}
 			</div>
-
+			<BottomNav />
 			<ShortService />
 			<FooterOne />
 		</div>

@@ -43,6 +43,18 @@ const menuItems: MenuItem[] = [
 		icon: 'far fa-user',
 		children: [{title: 'User List', href: '/dashboard/user-list'}],
 	},
+
+	{
+		title: 'FAQ',
+		icon: 'far fa-user',
+		children: [
+			{
+				title: 'FAQ List',
+				href: '/dashboard/faq-list',
+			},
+			{title: 'Add FAQ', href: '/dashboard/add-faq'},
+		],
+	},
 	{
 		title: 'Banners',
 		icon: 'fas fa-photo-video',

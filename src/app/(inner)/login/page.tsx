@@ -15,6 +15,7 @@ import {useAppDispatch, useAppSelector} from '@/redux/hooks';
 import {setUser} from '@/redux/features/user/userSlice';
 import {setToken} from '@/services/token/getToken';
 import {selectLanguage} from '@/redux/features/language/languageSlice';
+import BottomNav from '@/components/BottomNav/BottomNav';
 
 export default function Home() {
 	const [loginUser, {isLoading}] = useUserLoginMutation();
@@ -119,7 +120,7 @@ export default function Home() {
 				</div>
 				{/* rts register area end */}
 			</div>
-
+			<BottomNav />
 			<ShortService />
 			<FooterThree />
 		</div>

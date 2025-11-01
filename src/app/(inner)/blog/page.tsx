@@ -10,6 +10,7 @@ import FooterThree from '@/components/footer/FooterThree';
 import {useGetAllBlogsQuery} from '@/redux/features/blog/blogApi';
 import DashboardLoader from '@/components/Loader/DashboardLoader/DashboardLoader';
 import {IBlog} from '@/types/blog.types';
+import BottomNav from '@/components/BottomNav/BottomNav';
 
 export default function BlogGridPage() {
 	const {data: Posts, isLoading} = useGetAllBlogsQuery(undefined);
@@ -82,7 +83,7 @@ export default function BlogGridPage() {
 					</div>
 				</div>
 			</div>
-
+			<BottomNav />
 			{/* Footer */}
 			<ShortService />
 			<FooterThree />

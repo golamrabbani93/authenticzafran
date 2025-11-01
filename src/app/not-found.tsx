@@ -1,3 +1,4 @@
+import BottomNav from '@/components/BottomNav/BottomNav';
 import FooterThree from '@/components/footer/FooterThree';
 import HeaderFive from '@/components/header/HeaderFive';
 import ShortService from '@/components/service/ShortService';
@@ -31,7 +32,7 @@ export default function Custom404() {
 					</div>
 				</div>
 			</div>
-
+			<BottomNav />
 			<ShortService />
 			<FooterThree />
 		</div>

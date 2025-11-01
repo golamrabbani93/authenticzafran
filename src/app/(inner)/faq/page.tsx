@@ -5,6 +5,7 @@ import FooterThree from '@/components/footer/FooterThree';
 import {useAppSelector} from '@/redux/hooks';
 import {selectLanguage} from '@/redux/features/language/languageSlice';
 import FAQ from '@/components/FAQ/FAQ';
+import BottomNav from '@/components/BottomNav/BottomNav';
 
 export default function Home() {
 	const language = useAppSelector(selectLanguage);
@@ -34,7 +35,7 @@ export default function Home() {
 					<FAQ />
 				</div>
 			</>
-
+			<BottomNav />
 			<ShortService />
 			<FooterThree />
 		</div>

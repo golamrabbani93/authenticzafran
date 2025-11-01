@@ -26,6 +26,7 @@ export const baseApi = createApi({
 		'blog',
 		'companyContact',
 		'websiteTitle',
+		'faq',
 	],
 	endpoints: (builder) => ({}),
 });

@@ -9,7 +9,6 @@ import {WishlistProvider} from '../components/header/WishlistContext';
 import 'react-toastify/dist/ReactToastify.css';
 import {ToastContainer} from 'react-toastify';
 import {ThemeProvider} from '@/components/header/ThemeContext';
-import BottomNav from '@/components/BottomNav/BottomNav';
 import Providers from '@/redux/Providers';
 import VisitorCount from '@/components/VisitorCount/VisitorCount';
 const geistSans = Geist({
@@ -52,7 +51,6 @@ export default function RootLayout({
 							<CartProvider>
 								<VisitorCount />
 								{children}
-								<BottomNav />
 								<ToastContainer position="top-right" autoClose={3000} />
 							</CartProvider>
 						</WishlistProvider>
