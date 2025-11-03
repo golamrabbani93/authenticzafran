@@ -28973,12 +28973,22 @@ header.header-three .sub-dropdown .submenu.third-lvl.base {
 }
 
 /* @media (min-width: 992px) { */
-.product-bottom-action .addToCartFixed {
+/* .product-bottom-action .addToCartFixed {
   position: fixed !important;
   bottom: 90px !important;
   left: 5% !important;
-  /* transform: translateX(-50%) !important; */
+ 
   z-index: 999 !important;
+} */
+
+@media (max-width: 1200px) {
+  .product-bottom-action .addToCartFixed {
+    position: fixed !important;
+    bottom: 90px !important;
+    left: 5% !important;
+    /* transform: translateX(-50%) !important; */
+    z-index: 999 !important;
+  }
 }
 
 /* } */

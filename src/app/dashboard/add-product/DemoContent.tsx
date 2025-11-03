@@ -11,10 +11,15 @@ import {toast} from 'react-toastify';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {productSchema} from '@/schemas/product.schema';
 import {useCreateProductMutation} from '@/redux/features/product/productApi';
+import {useGetAllCategoriesQuery} from '@/redux/features/category/categoryApi';
+import ZMultiSelect from '@/components/form/ZMultiSelect';
+import {useRouter} from 'next/navigation';
 
 const AddProductPage = () => {
 	const [uploadedImages, setUploadedImages] = useState<UploadedImage[]>([]);
 	const [createProduct, {isLoading}] = useCreateProductMutation();
+	const {data: categories} = useGetAllCategoriesQuery('');
+	const router = useRouter();
 	const handleSubmit = async (data: FieldValues) => {
 		// get images name images like : image1:file1 , image2:file2
 		if (uploadedImages.length < 1) {
@@ -25,14 +30,15 @@ const AddProductPage = () => {
 			toast.error('You can upload maximum 4 images');
 			return;
 		}
-
+		data.categories = JSON.stringify(data.type);
 		//make slug from name
 		const slug = data.name
 			.toLowerCase()
 			.replace(/ /g, '-')
 			.replace(/[^\w-]+/g, '');
 		data.slug = slug;
-
+		const tag = data.tags as string;
+		data.tags = JSON.stringify(tag.split(','));
 		// append images to data
 		uploadedImages.forEach((image, index) => {
 			data[`image${index + 1}`] = image.file;
@@ -45,9 +51,15 @@ const AddProductPage = () => {
 		const result = await createProduct(formData);
 		if (result.data?.id) {
 			setUploadedImages([]);
+			router.push('/dashboard/product-list');
 		}
 	};
 
+	const options =
+		categories?.map((category: {name: string; value: string}) => ({
+			label: category.name,
+			value: category.value,
+		})) || [];
 	return (
 		<div className="body-root-inner">
 			<div className="transection">
@@ -73,17 +85,17 @@ const AddProductPage = () => {
 										</div>
 									</div>
 									<div className="row">
-										<div className="single-input col-md-4">
+										<div className="single-input col-md-6">
 											<label htmlFor="productName">Price </label>
 											<ZInput name="original_price" label="Price" type="text" />
 										</div>
-										<div className="single-input col-md-4">
+										<div className="single-input col-md-6">
 											<label htmlFor="productName">Product weight </label>
 											<ZInput name="weight" label="Product weight" type="text" />
 										</div>
-										<div className="single-input col-md-4">
-											<label htmlFor="productName">Product Type </label>
-											<ZInput name="type" label="Product Type" type="text" />
+										<div className="single-input col-md-12">
+											<label htmlFor="productName">Product Category</label>
+											<ZMultiSelect name="type" label="Product Category" options={options} />
 										</div>
 									</div>
 

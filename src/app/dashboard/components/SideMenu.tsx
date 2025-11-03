@@ -96,6 +96,14 @@ const menuItems: MenuItem[] = [
 		],
 	},
 	{
+		title: 'Product Category',
+		icon: 'fas fa-address-book',
+		children: [
+			{title: 'Category List', href: '/dashboard/category-list'},
+			{title: 'Add Category', href: '/dashboard/add-category'},
+		],
+	},
+	{
 		title: 'Home Page Title',
 		icon: 'fas fa-heading',
 		children: [

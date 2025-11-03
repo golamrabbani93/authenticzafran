@@ -18,6 +18,8 @@ import {
 import {useParams} from 'next/navigation';
 import DashboardLoader from '@/components/Loader/DashboardLoader/DashboardLoader';
 import {useRouter} from 'next/navigation';
+import {useGetAllCategoriesQuery} from '@/redux/features/category/categoryApi';
+import ZSelect from '@/components/form/ZMultiSelect';
 
 const AddProductPage = () => {
 	const {id} = useParams();
@@ -27,7 +29,12 @@ const AddProductPage = () => {
 	const [updateProduct, {isLoading}] = useUpdateProductMutation();
 	const [defaultValues, setDefaultValues] = useState({});
 	//set images link to uploaded images and update images
-
+	const {data: categories} = useGetAllCategoriesQuery('');
+	const options =
+		categories?.map((category: {name: string; value: string}) => ({
+			label: category.name,
+			value: category.value,
+		})) || [];
 	useEffect(() => {
 		if (!getSingleProduct) return;
 		// Set default values for the form fields
@@ -35,7 +42,7 @@ const AddProductPage = () => {
 			original_price: getSingleProduct?.original_price.split('.')[0] || '',
 			name: getSingleProduct?.name || '',
 			weight: getSingleProduct?.weight || '',
-			type: getSingleProduct?.type || '',
+			type: getSingleProduct?.categories || [],
 			description: getSingleProduct?.description || '',
 			b_name: getSingleProduct?.b_name || '',
 			b_description: getSingleProduct?.b_description || '',
@@ -43,41 +50,20 @@ const AddProductPage = () => {
 			b_meta_description: getSingleProduct?.b_meta_description || '',
 			tags: getSingleProduct?.tags?.join(',') || '',
 		});
-		const fetchImages = async () => {
-			const images: UploadedImage[] = [];
-
-			for (let i = 1; i <= 4; i++) {
-				const imageUrl = getSingleProduct[`image${i}`];
-				if (imageUrl) {
-					try {
-						const response = await fetch(imageUrl);
-						const blob = await response.blob();
-						const blobUrl = URL.createObjectURL(blob);
-
-						images.push({
-							id: Math.random().toString(36).substr(2, 9),
-							file: new File([blob], `image${i}.jpg`, {type: blob.type}),
-							previewUrl: blobUrl,
-						});
-					} catch (error) {
-						console.error(`Failed to fetch image ${imageUrl}`, error);
-					}
-				}
-			}
-
-			setUploadedImages(images);
-		};
-
-		fetchImages();
-
-		// Optional: cleanup blob URLs on unmount or when getSingleProduct changes
-		return () => {
-			uploadedImages.forEach((img) => URL.revokeObjectURL(img.previewUrl));
-		};
+		const imageFields = ['image1', 'image2', 'image3', 'image4', 'image5', 'image6'];
+		const images = imageFields
+			.map((key) => getSingleProduct[key])
+			.filter(Boolean)
+			.map((url, index) => ({
+				id: Math.random().toString(36).substr(2, 9),
+				file: null,
+				previewUrl: url,
+				name: `image${index + 1}.jpg`,
+			}));
+		setUploadedImages(images);
 	}, [getSingleProduct]);
 
 	const handleSubmit = async (data: FieldValues) => {
-		console.log('🚀🚀 ~ handleSubmit ~ data:', data);
 		// get images name images like : image1:file1 , image2:file2
 		if (uploadedImages.length < 1) {
 			toast.error('Please upload at least 1 images');
@@ -96,8 +82,10 @@ const AddProductPage = () => {
 		data.slug = slug;
 		const tag = data.tags as string;
 		data.tags = JSON.stringify(tag.split(','));
+		data.categories = JSON.stringify(data.type);
 		// append images to data
 		uploadedImages.forEach((image, index) => {
+			if (!image.file) return;
 			data[`image${index + 1}`] = image.file;
 		});
 
@@ -142,17 +130,17 @@ const AddProductPage = () => {
 										</div>
 									</div>
 									<div className="row">
-										<div className="single-input col-md-4">
+										<div className="single-input col-md-6">
 											<label htmlFor="productName">Price </label>
 											<ZInput name="original_price" label="Price" type="text" />
 										</div>
-										<div className="single-input col-md-4">
+										<div className="single-input col-md-6">
 											<label htmlFor="productName">Product weight </label>
 											<ZInput name="weight" label="Product weight" type="text" />
 										</div>
-										<div className="single-input col-md-4">
-											<label htmlFor="productName">Product Type </label>
-											<ZInput name="type" label="Product Type" type="text" />
+										<div className="single-input col-md-12">
+											<label htmlFor="productName">Product Category </label>
+											<ZSelect name="type" label="Product Category" options={options} />
 										</div>
 									</div>
 
