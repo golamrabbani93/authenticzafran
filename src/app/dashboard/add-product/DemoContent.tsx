@@ -97,6 +97,7 @@ const AddProductPage = () => {
 											<ZTextArea name="b_description" />
 										</div>
 									</div>
+
 									<h2 className="title">
 										Image Uploader
 										<p style={{fontSize: '12px', color: '#666'}}>
@@ -108,6 +109,20 @@ const AddProductPage = () => {
 										setUploadedImages={setUploadedImages}
 										maxImages={4}
 									/>
+									<div className="row">
+										<div className="single-input col-md-6 col-12">
+											<label htmlFor="productName">English Meta Description</label>
+											<ZTextArea name="meta_description" />
+										</div>
+										<div className="single-input col-md-6 col-12">
+											<label htmlFor="productName">Bangla Meta Description</label>
+											<ZTextArea name="b_meta_description" />
+										</div>
+										<div className="single-input ol-12">
+											<label htmlFor="productName">Product Tags</label>
+											<ZInput label="Product Tags" name="tags" type="text" />
+										</div>
+									</div>
 
 									<div className="button-area-botton-wrapper-p-list">
 										<button type="submit" className="rts-btn btn-primary" disabled={isLoading}>

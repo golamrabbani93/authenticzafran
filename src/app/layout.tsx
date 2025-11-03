@@ -23,11 +23,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
 	title: 'Authentic Zafran ',
-	description: 'Bangladesh No.1 skin care Shop',
+	description: 'Bangladesh No.1 skin care Shop, Hair Oil Shop',
 	icons: {
 		icon: [
 			{
-				url: '/assets/images/fav.png',
+				url: '/favicon.ico',
 				type: 'image/x-icon',
 			},
 		],

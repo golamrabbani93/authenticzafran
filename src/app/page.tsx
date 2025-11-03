@@ -30,7 +30,7 @@ export default function Home() {
 						<BestVideos />
 						{/* <FeatureCategory /> */}
 						{/* <BestDiscount /> */}
-						<BestSellingWrap />
+						<BestSellingWrap head={true} />
 						{/* <RecentlyAddedTwo /> */}
 						{/* <BlogFive /> */}
 						<ShortService />

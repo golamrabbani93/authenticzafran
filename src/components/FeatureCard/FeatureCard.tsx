@@ -27,7 +27,7 @@ const FeatureCard = () => {
 	];
 
 	return (
-		<div className="container my-4 d-none d-lg-block">
+		<div className="container my-4 d-none d-lg-block  p-xl-0">
 			<div className="row">
 				{features.map((feature, index) => (
 					<div key={index} className="col-lg-4 mb-3">

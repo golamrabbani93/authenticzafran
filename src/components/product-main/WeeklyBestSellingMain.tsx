@@ -77,7 +77,7 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 
 	return (
 		<>
-			<div className="image-and-action-area-wrapper">
+			<div className="image-and-action-area-wrapper overflow-hidden ">
 				<Link href={`/shop/${Slug}`} className="thumbnail-preview">
 					{offer && (
 						<div className="badge">

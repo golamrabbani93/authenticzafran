@@ -8,14 +8,14 @@ const HomePageAd = () => {
 
 	if (isLoading) {
 		return (
-			<div className="container rounded-lg overflow-hidden ">
+			<div className="container rounded-lg overflow-hidden  p-xl-0">
 				<Skeleton height={150} width="100%" className=" rounded-lg" />
 			</div>
 		);
 	}
 
 	return (
-		<div className="container  rounded-lg overflow-hidden">
+		<div className="container  rounded-lg overflow-hidden p-xl-0">
 			<Image
 				src={data?.[0]?.image || '/assets/images/ad-banner.png'}
 				alt="Home Page Ad"

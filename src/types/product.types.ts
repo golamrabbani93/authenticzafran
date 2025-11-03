@@ -7,6 +7,9 @@ export interface IProduct {
 	offer?: string;
 	discount_price?: any;
 	original_price: string;
+	tags: string[];
+	meta_description: string;
+	b_meta_description: string;
 	image1?: string;
 	image2?: string;
 	image3?: any;

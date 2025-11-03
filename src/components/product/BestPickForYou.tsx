@@ -24,19 +24,19 @@ const BestPickForYou = () => {
 	];
 
 	if (isLoading) {
-		return <BestPickSkeleton title="Zafran Flash Sale" />;
+		return <BestPickSkeleton title="" />;
 	}
 	return (
-		<div className="popular-product-col-7-area rts-section-gapBottom container">
+		<div className="popular-product-col-7-area rts-section-gapBottom container pt-5 pe-xl-0">
 			<div className="container cover-card-main-over-white">
 				<div className="row">
-					<div className="col-lg-12">
+					<div className="col-lg-12  p-xl-0">
 						<div className="cover-card-main-over-1">
-							<div className="container add-shadow">
+							<div className="container add-shadow p-xl-0">
 								<div className="row">
-									<div className="col-lg-12">
+									<div className="col-lg-12  p-xl-0">
 										<div className="title-area-between">
-											<h2 className="title-left m-0 mb-2 ms-lg-4">
+											<h2 className="title-left m-0 mb-4">
 												{language === 'en' ? allTitle?.[0]?.title : allTitle?.[0]?.b_title}
 											</h2>
 										</div>
@@ -47,8 +47,8 @@ const BestPickForYou = () => {
 										<div>
 											<div className="row">
 												{products?.map((product, index) => (
-													<div className="col-xl-2 col-lg-3 col-md-4 col-6" key={index}>
-														<div className="single-shopping-card-one">
+													<div className="col-xl-2 col-lg-3 col-md-4 col-6 p-xl-0" key={index}>
+														<div className="single-shopping-card-one m-0 mb-4">
 															<WeeklyBestSellingMain product={product} />
 														</div>
 													</div>

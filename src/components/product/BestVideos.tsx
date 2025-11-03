@@ -14,19 +14,19 @@ const BestVideos = () => {
 	const {data: allTitle, isLoading: titleLoading} = useGetAllWebsiteTitlesQuery(undefined);
 	const language = useAppSelector(selectLanguage);
 	if (isLoading) {
-		return <BestPickSkeleton title="Zafran Video Gallery" />;
+		return <BestPickSkeleton title="" />;
 	}
 	return (
-		<div className="popular-product-col-7-area rts-section-gapBottom container">
-			<div className="container cover-card-main-over-white">
+		<div className="popular-product-col-7-area rts-section-gapBottom container pt-5 pe-xl-0 ">
+			<div className="container cover-card-main-over-white ">
 				<div className="row">
-					<div className="col-lg-12">
+					<div className="col-lg-12  p-xl-0">
 						<div className="cover-card-main-over-1">
-							<div className="container add-shadow">
+							<div className="container add-shadow p-xl-0">
 								<div className="row">
-									<div className="col-lg-12">
+									<div className="col-lg-12 p-xl-0">
 										<div className="title-area-between">
-											<h2 className="title-left m-0 mb-lg-4 ms-lg-4">
+											<h2 className="title-left m-0 mb-lg-4">
 												{language === 'en' ? allTitle?.[1]?.title : allTitle?.[1]?.b_title}
 											</h2>
 											<div className="next-prev-swiper-wrapper pt-4">
@@ -40,10 +40,10 @@ const BestVideos = () => {
 										</div>
 									</div>
 								</div>
-								<div className="row overflow-hidden">
-									<div className="col-lg-12">
+								<div className="row overflow-hidden me-0">
+									<div className="col-lg-12 p-xl-0">
 										<div>
-											<div className="row  ms-lg-2">
+											<div className="row   mb-4 mb-lg-0">
 												<Swiper
 													modules={[Navigation, Autoplay]}
 													scrollbar={{hide: true}}

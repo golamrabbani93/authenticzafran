@@ -61,7 +61,9 @@ function HeaderFive() {
 			const filtered = products.filter(
 				(item: IProduct) =>
 					item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-					item.b_name.toLowerCase().includes(searchTerm.toLowerCase()),
+					item.b_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+					item.b_description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+					item.tags.some((tag) => tag.toLowerCase().includes(searchTerm.toLowerCase())),
 			);
 			setSuggestions(filtered.slice(0, 5).map((item: IProduct) => item));
 			setShowSuggestions(true);
@@ -167,6 +169,7 @@ function HeaderFive() {
 																	src="/assets/images/logo/zafran-logo.png"
 																	alt="logo-main"
 																	className="logo"
+																	style={{zIndex: '1000', position: 'relative'}}
 																/>
 															</Link>
 															<div className="category-search-wrapper style-five">
@@ -205,7 +208,7 @@ function HeaderFive() {
 																				border: '1px solid #ccc',
 																				marginTop: '4px',
 																				width: '100%',
-																				maxHeight: '200px',
+																				maxHeight: '450px',
 																				overflowY: 'auto',
 																				zIndex: 1000,
 																				listStyleType: 'none',
@@ -217,15 +220,33 @@ function HeaderFive() {
 																				<Link
 																					href={`/shop/${suggestion.slug}`}
 																					key={index}
+																					className="d-flex align-items-center p-2 text-decoration-none text-dark"
 																					style={{
-																						padding: '8px 12px',
 																						cursor: 'pointer',
-																						display: 'block',
 																					}}
 																					onClick={() => handleSuggestionClick()}
-																					// onMouseDown={(e) => e.preventDefault()} // prevent input blur
 																				>
-																					{language === 'en' ? suggestion.name : suggestion.b_name}
+																					{/* Product Image */}
+																					<img
+																						src={suggestion.image1}
+																						alt={suggestion.name}
+																						className="me-2 rounded"
+																						style={{
+																							width: '50px',
+																							height: '50px',
+																							objectFit: 'cover',
+																						}}
+																					/>
+
+																					{/* Product Name */}
+																					<span
+																						className="text-truncate flex-grow-1"
+																						// style={{fontSize: '0.9rem'}}
+																					>
+																						{language === 'en'
+																							? suggestion.name
+																							: suggestion.b_name}
+																					</span>
 																				</Link>
 																			))}
 																		</ul>
@@ -298,31 +319,48 @@ function HeaderFive() {
 											className="autocomplete-suggestions"
 											style={{
 												position: 'absolute',
+												top: '100%',
+												left: 0,
+												right: 0,
 												backgroundColor: '#fff',
 												border: '1px solid #ccc',
-												marginTop: '255px',
+												marginTop: '4px',
 												width: '100%',
-												maxHeight: '200px',
+												maxHeight: '300px',
 												overflowY: 'auto',
 												zIndex: 1000,
 												listStyleType: 'none',
 												padding: 0,
 												borderRadius: '4px',
+												boxSizing: 'border-box',
 											}}
 										>
 											{suggestions.map((suggestion, index) => (
 												<Link
 													href={`/shop/${suggestion.slug}`}
 													key={index}
+													className="d-flex align-items-center p-2 text-decoration-none text-dark"
 													style={{
-														padding: '8px 12px',
 														cursor: 'pointer',
-														display: 'block',
 													}}
 													onClick={() => handleSuggestionClick()}
-													// onMouseDown={(e) => e.preventDefault()} // prevent input blur
 												>
-													{language === 'en' ? suggestion.name : suggestion.b_name}
+													{/* Product Image */}
+													<img
+														src={suggestion.image1}
+														alt={suggestion.name}
+														className="me-2 rounded"
+														style={{
+															width: '50px',
+															height: '50px',
+															objectFit: 'cover',
+														}}
+													/>
+
+													{/* Product Name */}
+													<span className="text-truncate flex-grow-1" style={{fontSize: '12px'}}>
+														{language === 'en' ? suggestion.name : suggestion.b_name}
+													</span>
 												</Link>
 											))}
 										</ul>

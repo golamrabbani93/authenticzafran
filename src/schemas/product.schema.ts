@@ -20,4 +20,16 @@ export const productSchema = z.object({
 		.string()
 		.min(10, 'Product Bangla description must be at least 10 characters')
 		.max(1000, 'Product Bangla description must be under 1000 characters'),
+	meta_description: z
+		.string('Product Meta Description Is required')
+		.min(10, 'Meta description must be at least 10 characters')
+		.max(2000, 'Meta description must be under 2000 characters'),
+	b_meta_description: z
+		.string('Product Bangla Meta Description Is required')
+		.min(10, 'Bangla Meta description must be at least 10 characters')
+		.max(2000, 'Bangla Meta description must be under 2000 characters'),
+	tags: z
+		.string('Product tags are required')
+		.min(2, 'Product tags must be at least 2 characters')
+		.max(500, 'Product tags must be under 500 characters'),
 });

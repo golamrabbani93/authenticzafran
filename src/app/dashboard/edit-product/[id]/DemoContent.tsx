@@ -39,6 +39,9 @@ const AddProductPage = () => {
 			description: getSingleProduct?.description || '',
 			b_name: getSingleProduct?.b_name || '',
 			b_description: getSingleProduct?.b_description || '',
+			meta_description: getSingleProduct?.meta_description || '',
+			b_meta_description: getSingleProduct?.b_meta_description || '',
+			tags: getSingleProduct?.tags?.join(',') || '',
 		});
 		const fetchImages = async () => {
 			const images: UploadedImage[] = [];
@@ -74,6 +77,7 @@ const AddProductPage = () => {
 	}, [getSingleProduct]);
 
 	const handleSubmit = async (data: FieldValues) => {
+		console.log('🚀🚀 ~ handleSubmit ~ data:', data);
 		// get images name images like : image1:file1 , image2:file2
 		if (uploadedImages.length < 1) {
 			toast.error('Please upload at least 1 images');
@@ -90,7 +94,8 @@ const AddProductPage = () => {
 			.replace(/ /g, '-')
 			.replace(/[^\w-]+/g, '');
 		data.slug = slug;
-
+		const tag = data.tags as string;
+		data.tags = JSON.stringify(tag.split(','));
 		// append images to data
 		uploadedImages.forEach((image, index) => {
 			data[`image${index + 1}`] = image.file;
@@ -172,7 +177,20 @@ const AddProductPage = () => {
 										setUploadedImages={setUploadedImages}
 										maxImages={4}
 									/>
-
+									<div className="row">
+										<div className="single-input col-md-6 col-12">
+											<label htmlFor="productName">English Meta Description</label>
+											<ZTextArea name="meta_description" />
+										</div>
+										<div className="single-input col-md-6 col-12">
+											<label htmlFor="productName">Bangla Meta Description</label>
+											<ZTextArea name="b_meta_description" />
+										</div>
+										<div className="single-input ol-12">
+											<label htmlFor="productName">Product Tags</label>
+											<ZInput label="Product Tags" name="tags" type="text" />
+										</div>
+									</div>
 									<div className="button-area-botton-wrapper-p-list">
 										<button type="submit" className="rts-btn btn-primary" disabled={isLoading}>
 											{isLoading ? 'Updating...' : 'Update Product'}

@@ -67,7 +67,7 @@ function FooterThree() {
 								{/* single footer area wrapper */}
 								<div className="single-footer-wized">
 									<h3 className="footer-title animated fadeIn">
-										{language === 'en' ? 'Pages' : 'পৃষ্ঠাসমূহ'}
+										{language === 'en' ? 'Pages' : 'পৃষ্ঠা'}
 									</h3>
 									<div className="footer-nav">
 										<ul>
@@ -84,9 +84,7 @@ function FooterThree() {
 												<Link href="#">{language === 'en' ? 'Blogs' : 'ব্লগ'}</Link>
 											</li>
 											<li>
-												<Link href="/contact">
-													{language === 'en' ? 'Contact Us' : 'যোগাযোগ করুন'}
-												</Link>
+												<Link href="/contact">{language === 'en' ? 'Contact Us' : 'যোগাযোগ'}</Link>
 											</li>
 										</ul>
 									</div>
@@ -94,7 +92,7 @@ function FooterThree() {
 
 								<div className="single-footer-wized">
 									<h3 className="footer-title animated fadeIn">
-										{language === 'en' ? 'Useful Links' : 'উপকারী লিঙ্ক'}
+										{language === 'en' ? 'Useful Links' : 'লিঙ্ক'}
 									</h3>
 									<div className="footer-nav">
 										<ul>

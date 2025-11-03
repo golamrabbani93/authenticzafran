@@ -24,7 +24,7 @@ function BannerFive() {
 			<>
 				{/* rts banner areaas tart */}
 				<div className="rts-banner-area ">
-					<div className="container">
+					<div className="container p-xl-0">
 						<div className="row  g-sm-4">
 							<div className="col-lg-10">
 								<div className="overflow-hidden">

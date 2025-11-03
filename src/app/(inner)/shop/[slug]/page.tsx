@@ -111,7 +111,7 @@ const CompareElements: React.FC = () => {
 														</div>
 													</div>
 													<div className="product-thumb-filter-group">
-														{thumbnails.map((thumb) => (
+														{thumbnails?.map((thumb) => (
 															<div
 																key={thumb.id}
 																className={`thumb-filter filter-btn ${
@@ -249,214 +249,18 @@ const CompareElements: React.FC = () => {
 										</div>
 									</div>
 								</div>
-								{/* <div className="product-discription-tab-shop mt--50"> */}
-								{/* <ul className="nav nav-tabs" id="myTab" role="tablist">
-										<li className="nav-item" role="presentation">
-											<button
-												onClick={() => setActiveTab('tab1')}
-												className={`nav-link ${activeTab === 'tab1' ? 'active' : ''}`}
-											>
-												Product Details
-											</button>
-										</li>
 
-										<li className="nav-item" role="presentation">
-											<button
-												onClick={() => setActiveTab('tab3')}
-												className={`nav-link ${activeTab === 'tab3' ? 'active' : ''}`}
-											>
-												Customer Reviews (01)
-											</button>
-										</li>
-									</ul> */}
 								<div className="tab-content" id="myTabContent">
-									{/* {activeTab === 'tab1' && (
-											<div>
-												<div className="single-tab-content-shop-details">
-													<p className="disc">{blogPost.description}</p>
-													<h4 className="sub-title">Key Ingredients &amp; Benefits</h4>
-													<ul className=" flex-column gap-2 align-items-start">
-														{blogPost.productDetails.map((feature, index) => (
-															<li key={index} className="text-gray-700">
-																<b className="font-medium">{feature.key}:</b> {feature.value}
-															</li>
-														))}
-													</ul>
-												</div>
-											</div>
-										)} */}
-
-									{/* {activeTab === 'tab3' && (
-											<div>
-												<div className="single-tab-content-shop-details">
-													<div className="product-details-review-product-style">
-														<div className="average-stars-area-left">
-															<div className="top-stars-wrapper">
-																<h4 className="review">5.0</h4>
-																<div className="rating-disc">
-																	<span>Average Rating</span>
-																	<div className="stars">
-																		<i className="fa-solid fa-star" />
-																		<i className="fa-solid fa-star" />
-																		<i className="fa-solid fa-star" />
-																		<i className="fa-solid fa-star" />
-																		<i className="fa-solid fa-star" />
-																		<span>(1 Reviews &amp; 0 Ratings)</span>
-																	</div>
-																</div>
-															</div>
-															<div className="average-stars-area">
-																<h4 className="average">66.7%</h4>
-																<span>Recommended (2 of 3)</span>
-															</div>
-															<div className="review-charts-details">
-																<div className="single-review">
-																	<div className="stars">
-																		<i className="fa-solid fa-star" />
-																		<i className="fa-solid fa-star" />
-																		<i className="fa-solid fa-star" />
-																		<i className="fa-solid fa-star" />
-																		<i className="fa-solid fa-star" />
-																	</div>
-																	<div className="single-progress-area-incard">
-																		<div className="progress">
-																			<div
-																				className="progress-bar wow fadeInLeft"
-																				role="progressbar"
-																				style={{width: '80%'}}
-																				aria-valuenow={25}
-																				aria-valuemin={0}
-																				aria-valuemax={100}
-																			/>
-																		</div>
-																	</div>
-																	<span className="pac">100%</span>
-																</div>
-																<div className="single-review">
-																	<div className="stars">
-																		<i className="fa-solid fa-star" />
-																		<i className="fa-solid fa-star" />
-																		<i className="fa-solid fa-star" />
-																		<i className="fa-solid fa-star" />
-																		<i className="fa-regular fa-star" />
-																	</div>
-																	<div className="single-progress-area-incard">
-																		<div className="progress">
-																			<div
-																				className="progress-bar wow fadeInLeft"
-																				role="progressbar"
-																				style={{width: '80%'}}
-																				aria-valuenow={25}
-																				aria-valuemin={0}
-																				aria-valuemax={100}
-																			/>
-																		</div>
-																	</div>
-																	<span className="pac">80%</span>
-																</div>
-																<div className="single-review">
-																	<div className="stars">
-																		<i className="fa-solid fa-star" />
-																		<i className="fa-solid fa-star" />
-																		<i className="fa-solid fa-star" />
-																		<i className="fa-regular fa-star" />
-																		<i className="fa-regular fa-star" />
-																	</div>
-																	<div className="single-progress-area-incard">
-																		<div className="progress">
-																			<div
-																				className="progress-bar wow fadeInLeft"
-																				role="progressbar"
-																				style={{width: '60%'}}
-																				aria-valuenow={25}
-																				aria-valuemin={0}
-																				aria-valuemax={100}
-																			/>
-																		</div>
-																	</div>
-																	<span className="pac">60%</span>
-																</div>
-																<div className="single-review">
-																	<div className="stars">
-																		<i className="fa-solid fa-star" />
-																		<i className="fa-solid fa-star" />
-																		<i className="fa-regular fa-star" />
-																		<i className="fa-regular fa-star" />
-																		<i className="fa-regular fa-star" />
-																	</div>
-																	<div className="single-progress-area-incard">
-																		<div className="progress">
-																			<div
-																				className="progress-bar wow fadeInLeft"
-																				role="progressbar"
-																				style={{width: '80%'}}
-																				aria-valuenow={25}
-																				aria-valuemin={0}
-																				aria-valuemax={100}
-																			/>
-																		</div>
-																	</div>
-																	<span className="pac">40%</span>
-																</div>
-																<div className="single-review">
-																	<div className="stars">
-																		<i className="fa-solid fa-star" />
-																		<i className="fa-regular fa-star" />
-																		<i className="fa-regular fa-star" />
-																		<i className="fa-regular fa-star" />
-																		<i className="fa-regular fa-star" />
-																	</div>
-																	<div className="single-progress-area-incard">
-																		<div className="progress">
-																			<div
-																				className="progress-bar wow fadeInLeft"
-																				role="progressbar"
-																				style={{width: '80%'}}
-																				aria-valuenow={25}
-																				aria-valuemin={0}
-																				aria-valuemax={100}
-																			/>
-																		</div>
-																	</div>
-																	<span className="pac">30%</span>
-																</div>
-															</div>
-														</div>
-														<div className="submit-review-area">
-															<form action="#" className="submit-review-area">
-																<h5 className="title">Submit Your Review</h5>
-																<div className="your-rating">
-																	<span>Your Rating Of This Product :</span>
-																	<div className="stars">
-																		<i className="fa-solid fa-star" />
-																		<i className="fa-solid fa-star" />
-																		<i className="fa-solid fa-star" />
-																		<i className="fa-solid fa-star" />
-																		<i className="fa-solid fa-star" />
-																	</div>
-																</div>
-																<div className="half-input-wrapper">
-																	<div className="half-input">
-																		<input type="text" placeholder="Your Name*" />
-																	</div>
-																	<div className="half-input">
-																		<input type="text" placeholder="Your Email *" />
-																	</div>
-																</div>
-																<textarea
-																	name="#"
-																	id="#"
-																	placeholder="Write Your Review"
-																	defaultValue={''}
-																/>
-																<button className="rts-btn btn-primary">SUBMIT REVIEW</button>
-															</form>
-														</div>
-													</div>
-												</div>
-											</div>
-										)} */}
-									{/* </div> */}
+									<div>
+										<div className="single-tab-content-shop-details md-mt-5 pt-5">
+											<h2>{language === 'en' ? 'Description' : 'বিবরণ'}</h2>
+											<p className="disc">
+												{language === 'bn'
+													? blogPost.b_meta_description
+													: blogPost.meta_description}
+											</p>
+										</div>
+									</div>
 									<div className="container md-mt-5 pt-5">
 										<h2>{language === 'en' ? 'Frequently Asked Questions' : 'সাধারণ জিজ্ঞাসা'}</h2>
 										<FAQ />
@@ -518,7 +322,7 @@ const CompareElements: React.FC = () => {
 				</div>
 			</div>
 
-			<RelatedProduct type={blogPost.type} />
+			<RelatedProduct type={blogPost?.type} />
 			<ShortService />
 			<BottomNav />
 			<FooterThree />

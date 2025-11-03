@@ -12,7 +12,7 @@ const BannerSkeleton: React.FC<Props> = ({bigHeight = 420, smallHeight = 420}) =
 	return (
 		<SkeletonTheme baseColor="#e6e6e6" highlightColor="#f5f5f5">
 			<div className="rts-banner-area d-none d-md-block">
-				<div className="container">
+				<div className="container  p-xl-0">
 					<div className="row g-sm-4">
 						{/* Left large banner (col-lg-10) */}
 						<div className="col-lg-10">
