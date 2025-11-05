@@ -19,7 +19,7 @@ import {useParams} from 'next/navigation';
 import DashboardLoader from '@/components/Loader/DashboardLoader/DashboardLoader';
 import {useRouter} from 'next/navigation';
 import {useGetAllCategoriesQuery} from '@/redux/features/category/categoryApi';
-import ZSelect from '@/components/form/ZMultiSelect';
+import ZMultiSelect from '@/components/form/ZMultiSelect';
 
 const AddProductPage = () => {
 	const {id} = useParams();
@@ -140,7 +140,7 @@ const AddProductPage = () => {
 										</div>
 										<div className="single-input col-md-12">
 											<label htmlFor="productName">Product Category </label>
-											<ZSelect name="type" label="Product Category" options={options} />
+											<ZMultiSelect name="type" label="Product Category" options={options} />
 										</div>
 									</div>
 
