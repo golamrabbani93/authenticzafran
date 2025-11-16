@@ -15,7 +15,25 @@ import BestPickForYou from '@/components/product/BestPickForYou';
 import BestVideos from '@/components/product/BestVideos';
 import HomePageAd from '@/components/banner/HomePageAd';
 import BottomNav from '@/components/BottomNav/BottomNav';
-export default function Home() {
+import {
+	prefetchBanners,
+	prefetchBottomBanners,
+	prefetchProducts,
+	prefetchVideos,
+	prefetchWebsiteTitles,
+} from '@/lib/serverPrefetch';
+export default async function Home() {
+	const banner = await prefetchBanners();
+	const product = await prefetchProducts();
+	const bottomBanner = await prefetchBottomBanners();
+	const video = await prefetchVideos();
+	const title = await prefetchWebsiteTitles();
+	const bannerState = banner?.baseApi?.queries?.['getAllBanners("")']?.data ?? [];
+	const productState = product?.baseApi?.queries?.['getAllProducts("")']?.data ?? [];
+	const bottomBannerState = bottomBanner?.baseApi?.queries?.['getAllBottomBanners("")']?.data ?? [];
+	const videoState = video?.baseApi?.queries?.['getAllVideos("")']?.data ?? [];
+	const titleState = title?.baseApi?.queries?.['getAllWebsiteTitles("")']?.data ?? [];
+
 	return (
 		<ThemeProvider>
 			<WishlistProvider>
@@ -23,19 +41,30 @@ export default function Home() {
 					<div className="index-five">
 						<ToastContainer position="top-right" autoClose={3000} />
 						<HeaderFive />
-						<BannerFive />
+						<BannerFive data={bannerState} />
 						<FeatureCard />
-						<HomePageAd />
-						<BestPickForYou />
-						<BestVideos />
+						<HomePageAd data={Array.isArray(bottomBannerState) ? bottomBannerState : []} />
+						<BestPickForYou
+							data={Array.isArray(productState) ? productState : []}
+							title={Array.isArray(titleState) ? titleState : []}
+						/>
+						<BestVideos
+							data={Array.isArray(videoState) ? videoState : []}
+							title={Array.isArray(titleState) ? titleState : []}
+						/>
 						{/* <FeatureCategory /> */}
 						{/* <BestDiscount /> */}
-						<BestSellingWrap head={true} />
+						<BestSellingWrap
+							head={true}
+							data={Array.isArray(productState) ? productState : []}
+							title={Array.isArray(titleState) ? titleState : []}
+						/>
 						{/* <RecentlyAddedTwo /> */}
 						{/* <BlogFive /> */}
 						<ShortService />
 						<FooterThree />
 						<BackToTop />
+						{/* <BottomNav /> */}
 						<BottomNav />
 					</div>
 				</CartProvider>

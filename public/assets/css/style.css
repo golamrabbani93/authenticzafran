@@ -17972,19 +17972,22 @@ li.with-megamenu:hover .rts-megamenu {
 
 @media only screen and (min-width: 1920px) {
   .autocomplete-suggestions {
-    margin-left: 254px
+    margin-left: 254px;
+    width: 71% !important;
   }
 }
 
-@media only screen and (min-width: 1600px) and (max-width: 1919px) {
+@media only screen and (min-width: 1600px) and (max-width: 1919.5px) {
   .logo-search-category-wrapper .category-search-wrapper.style-five {
     margin-left: 0;
   }
 
   .autocomplete-suggestions {
-    margin-left: 69px
+    margin-left: 69px;
+    width: 90% !important;
   }
 }
+
 
 @media only screen and (min-width: 1200px) and (max-width: 1599px) {
   .logo-search-category-wrapper .category-search-wrapper.style-five {

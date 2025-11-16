@@ -6,9 +6,11 @@ import {useAppSelector} from '@/redux/hooks';
 import {selectLanguage} from '@/redux/features/language/languageSlice';
 import BestSellingWrap from '@/components/product/BestSellingWrap';
 import BottomNav from '@/components/BottomNav/BottomNav';
+import BestPickSkeleton from '@/components/Loader/Skeleton/BestPickSkeleton/BestPickSkeleton';
+import {useGetAllProductsQuery} from '@/redux/features/product/productApi';
 export default function Home() {
 	const language = useAppSelector(selectLanguage);
-
+	const {data: products, isLoading} = useGetAllProductsQuery('');
 	return (
 		<div className="demo-one">
 			<HeaderFive />
@@ -28,7 +30,7 @@ export default function Home() {
 				</div>
 				{/* rts contact main wrapper end */}
 
-				<BestSellingWrap head={false} />
+				{isLoading ? <BestPickSkeleton /> : <BestSellingWrap head={false} data={products} />}
 			</>
 			<BottomNav />
 			<ShortService />

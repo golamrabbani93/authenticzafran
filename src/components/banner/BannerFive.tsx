@@ -6,16 +6,14 @@ import {Autoplay} from 'swiper/modules';
 import {useGetAllBannersQuery} from '@/redux/features/banner/bannerApi';
 import BannerSkeleton from './BannerSkeleton';
 import Image from 'next/image';
-function BannerFive() {
-	const {data: allBanners, isLoading} = useGetAllBannersQuery('');
-
+function BannerFive({data}: {data: any}) {
 	const bannerSliders =
-		allBanners && Array.isArray(allBanners)
-			? allBanners.map((banner: {image: string | null}) => ({
+		data && Array.isArray(data)
+			? data.map((banner: {image: string | null}) => ({
 					img: banner.image ?? '/assets/images/banner/slider/2.png',
 			  }))
 			: [{img: '/assets/images/banner/slider/1.png'}, {img: '/assets/images/banner/slider/2.png'}];
-	if (isLoading) {
+	if (!bannerSliders || bannerSliders.length === 0) {
 		return <BannerSkeleton />;
 	}
 

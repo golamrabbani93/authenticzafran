@@ -6,13 +6,17 @@ import BestPickSkeleton from '../Loader/Skeleton/BestPickSkeleton/BestPickSkelet
 import {useGetAllWebsiteTitlesQuery} from '@/redux/features/companyTitle/companyTitle';
 import {useAppSelector} from '@/redux/hooks';
 import {selectLanguage} from '@/redux/features/language/languageSlice';
-const WeeklyBestSelling = ({head}: {head?: boolean}) => {
-	const {data: products, isLoading} = useGetAllProductsQuery(undefined);
-	const {data: allTitle, isLoading: titleLoading} = useGetAllWebsiteTitlesQuery(undefined);
+const WeeklyBestSelling = ({
+	head,
+	data,
+	title,
+}: {
+	head?: boolean;
+	data?: IProduct[];
+	title?: any[];
+}) => {
 	const language = useAppSelector(selectLanguage);
-	if (isLoading) {
-		return <BestPickSkeleton />;
-	}
+
 	return (
 		<div className="popular-product-col-7-area rts-section-gapBottom container pt-5 mb-4 mb-lg-0 pe-xl-0">
 			<div className="container cover-card-main-over-white ">
@@ -25,7 +29,7 @@ const WeeklyBestSelling = ({head}: {head?: boolean}) => {
 										<div className="title-area-between">
 											<h2 className={`title-left m-0 mb-4 ${head ? '' : 'd-none'}`}>
 												{' '}
-												{language === 'en' ? allTitle?.[2]?.title : allTitle?.[2]?.b_title}
+												{language === 'en' ? title?.[2]?.title : title?.[2]?.b_title}
 											</h2>
 										</div>
 									</div>
@@ -33,7 +37,7 @@ const WeeklyBestSelling = ({head}: {head?: boolean}) => {
 								<div className="row">
 									<div className="col-lg-12 p-xl-0">
 										<div className="row ">
-											{products?.map((product: IProduct, index: number) => (
+											{data?.map((product: IProduct, index: number) => (
 												<div className="col-xl-2 col-lg-3 col-md-4 col-6 p-xl-0" key={index}>
 													<div className="single-shopping-card-one m-0 mb-4">
 														<WeeklyBestSellingMain product={product} />

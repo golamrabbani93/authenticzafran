@@ -1,7 +1,7 @@
 import {baseApi} from '@/redux/baseApi';
 import {toast} from 'react-toastify';
 
-const videoManagementApi = baseApi.injectEndpoints({
+export const videoManagementApi = baseApi.injectEndpoints({
 	endpoints: (builder) => ({
 		getAllVideos: builder.query({
 			query: () => ({

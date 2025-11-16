@@ -1,7 +1,7 @@
 import {baseApi} from '@/redux/baseApi';
 import {toast} from 'react-toastify';
 
-const bannerManagementApi = baseApi.injectEndpoints({
+export const bannerManagementApi = baseApi.injectEndpoints({
 	endpoints: (builder) => ({
 		getAllBanners: builder.query({
 			query: () => ({

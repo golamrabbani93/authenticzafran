@@ -1,7 +1,7 @@
 import {baseApi} from '@/redux/baseApi';
 import {toast} from 'react-toastify';
 
-const websiteTitleManagementApi = baseApi.injectEndpoints({
+export const websiteTitleManagementApi = baseApi.injectEndpoints({
 	endpoints: (builder) => ({
 		// ✅ Get all website titles
 		getAllWebsiteTitles: builder.query({

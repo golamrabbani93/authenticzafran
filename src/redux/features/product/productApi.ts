@@ -1,7 +1,7 @@
 import {baseApi} from '@/redux/baseApi';
 import {toast} from 'react-toastify';
 
-const productManagementApi = baseApi.injectEndpoints({
+export const productManagementApi = baseApi.injectEndpoints({
 	endpoints: (builder) => ({
 		getSingleProduct: builder.query({
 			query: (id) => {

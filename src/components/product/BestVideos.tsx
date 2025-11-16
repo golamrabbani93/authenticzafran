@@ -9,13 +9,9 @@ import {useGetAllWebsiteTitlesQuery} from '@/redux/features/companyTitle/company
 import {useAppSelector} from '@/redux/hooks';
 import {selectLanguage} from '@/redux/features/language/languageSlice';
 
-const BestVideos = () => {
-	const {data: videos, isLoading} = useGetAllVideosQuery(undefined);
-	const {data: allTitle, isLoading: titleLoading} = useGetAllWebsiteTitlesQuery(undefined);
+const BestVideos = ({data, title}: {data: IVideo[]; title: any[]}) => {
 	const language = useAppSelector(selectLanguage);
-	if (isLoading) {
-		return <BestPickSkeleton title="" />;
-	}
+
 	return (
 		<div className="popular-product-col-7-area rts-section-gapBottom container pt-5 pe-xl-0 ">
 			<div className="container cover-card-main-over-white ">
@@ -27,7 +23,7 @@ const BestVideos = () => {
 									<div className="col-lg-12 p-xl-0">
 										<div className="title-area-between">
 											<h2 className="title-left m-0 mb-lg-4">
-												{language === 'en' ? allTitle?.[1]?.title : allTitle?.[1]?.b_title}
+												{language === 'en' ? title?.[1]?.title : title?.[1]?.b_title}
 											</h2>
 											<div className="next-prev-swiper-wrapper pt-4">
 												<div className="swiper-button-prev border border-1">
@@ -61,7 +57,7 @@ const BestVideos = () => {
 														840: {slidesPerView: 4, spaceBetween: 30},
 													}}
 												>
-													{videos.map((post: IVideo, index: number) => (
+													{data.map((post: IVideo, index: number) => (
 														<SwiperSlide key={index}>
 															<div className="single-video-card-one">
 																<VideoCard video={post} />

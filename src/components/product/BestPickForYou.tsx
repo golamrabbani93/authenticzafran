@@ -6,26 +6,26 @@ import BestPickSkeleton from '../Loader/Skeleton/BestPickSkeleton/BestPickSkelet
 import {useGetAllWebsiteTitlesQuery} from '@/redux/features/companyTitle/companyTitle';
 import {useAppSelector} from '@/redux/hooks';
 import {selectLanguage} from '@/redux/features/language/languageSlice';
+import {IProduct} from '@/types/product.types';
+interface BestPickForYouProps {
+	data: IProduct[];
+	title: any[];
+}
 
-const BestPickForYou = () => {
-	const {data: allTitle, isLoading: titleLoading} = useGetAllWebsiteTitlesQuery(undefined);
-	const {data: allProducts, isLoading} = useGetAllProductsQuery(undefined);
+const BestPickForYou = ({data, title}: BestPickForYouProps) => {
 	const language = useAppSelector(selectLanguage);
 	const limit = 6;
-	const hairProducts = Array.isArray(allProducts)
-		? allProducts.filter((product) => product.type.toLowerCase() === 'hair')
+	const hairProducts = Array.isArray(data)
+		? data.filter((product) => product.type.toLowerCase() === 'hair')
 		: [];
-	const additionalProducts = Array.isArray(allProducts)
-		? allProducts.filter((product) => !hairProducts.includes(product))
+	const additionalProducts = Array.isArray(data)
+		? data.filter((product) => !hairProducts.includes(product))
 		: [];
 	const products = [
 		...hairProducts.slice(0, limit),
 		...additionalProducts.slice(0, Math.max(0, limit - hairProducts.length)),
 	];
 
-	if (isLoading) {
-		return <BestPickSkeleton title="" />;
-	}
 	return (
 		<div className="popular-product-col-7-area rts-section-gapBottom container pt-5 pe-xl-0">
 			<div className="container cover-card-main-over-white">
@@ -37,7 +37,7 @@ const BestPickForYou = () => {
 									<div className="col-lg-12  p-xl-0">
 										<div className="title-area-between">
 											<h2 className="title-left m-0 mb-4">
-												{language === 'en' ? allTitle?.[0]?.title : allTitle?.[0]?.b_title}
+												{language === 'en' ? title?.[0]?.title : title?.[0]?.b_title}
 											</h2>
 										</div>
 									</div>

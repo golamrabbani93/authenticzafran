@@ -208,7 +208,7 @@ function HeaderFive() {
 																				border: '1px solid #ccc',
 																				marginTop: '4px',
 																				width: '100%',
-																				maxHeight: '450px',
+																				maxHeight: '350px',
 																				overflowY: 'auto',
 																				zIndex: 1000,
 																				listStyleType: 'none',
@@ -358,7 +358,7 @@ function HeaderFive() {
 													/>
 
 													{/* Product Name */}
-													<span className="text-truncate flex-grow-1" style={{fontSize: '12px'}}>
+													<span className="text-truncate flex-grow-1" style={{fontSize: '13px'}}>
 														{language === 'en' ? suggestion.name : suggestion.b_name}
 													</span>
 												</Link>
