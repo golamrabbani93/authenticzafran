@@ -1,9 +1,6 @@
 'use client';
 import WeeklyBestSellingMain from '@/components/product-main/WeeklyBestSellingMain';
-import {useGetAllProductsQuery} from '@/redux/features/product/productApi';
 import {IProduct} from '@/types/product.types';
-import BestPickSkeleton from '../Loader/Skeleton/BestPickSkeleton/BestPickSkeleton';
-import {useGetAllWebsiteTitlesQuery} from '@/redux/features/companyTitle/companyTitle';
 import {useAppSelector} from '@/redux/hooks';
 import {selectLanguage} from '@/redux/features/language/languageSlice';
 const WeeklyBestSelling = ({
@@ -17,6 +14,14 @@ const WeeklyBestSelling = ({
 }) => {
 	const language = useAppSelector(selectLanguage);
 
+	// Filter first pinned products then all products
+	const pinnedProducts = Array.isArray(data) ? data.filter((product) => product.pin) : [];
+	const allProducts = Array.isArray(data) ? data : [];
+	// Combine pinned products first, then the rest, avoiding duplicates
+	const combinedProducts = [
+		...pinnedProducts,
+		...allProducts.filter((product) => !pinnedProducts.includes(product)),
+	];
 	return (
 		<div className="popular-product-col-7-area rts-section-gapBottom container pt-5 mb-4 mb-lg-0 pe-xl-0">
 			<div className="container cover-card-main-over-white ">
@@ -37,7 +42,7 @@ const WeeklyBestSelling = ({
 								<div className="row">
 									<div className="col-lg-12 p-xl-0">
 										<div className="row ">
-											{data?.map((product: IProduct, index: number) => (
+											{combinedProducts?.map((product: IProduct, index: number) => (
 												<div className="col-xl-2 col-lg-3 col-md-4 col-6 p-xl-0" key={index}>
 													<div className="single-shopping-card-one m-0 mb-4">
 														<WeeklyBestSellingMain product={product} />

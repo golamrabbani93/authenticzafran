@@ -1,3 +1,5 @@
+import BottomCategory from '@/components/bottom-category/BottomCategory';
+import DeskCategory from '@/components/bottom-category/DeskCategory';
 import BottomNav from '@/components/BottomNav/BottomNav';
 import FooterThree from '@/components/footer/FooterThree';
 import HeaderFive from '@/components/header/HeaderFive';
@@ -8,7 +10,8 @@ export default function Custom404() {
 	return (
 		<div className="demo-one">
 			<HeaderFive />
-
+			<BottomCategory />
+			<DeskCategory />
 			<div className="error-area-main-wrapper rts-section-gap2">
 				<div className="container">
 					<div className="row">

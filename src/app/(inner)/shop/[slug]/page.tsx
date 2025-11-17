@@ -3,7 +3,6 @@
 import {useEffect, useState} from 'react';
 import ShortService from '@/components/service/ShortService';
 import RelatedProduct from '@/components/product/RelatedProduct';
-import Products from '@/data/products.json';
 import {useParams} from 'next/navigation';
 
 import {useCart} from '@/components/header/CartContext';
@@ -19,6 +18,10 @@ import {useAppSelector} from '@/redux/hooks';
 import {selectLanguage} from '@/redux/features/language/languageSlice';
 import FAQ from '@/components/FAQ/FAQ';
 import BottomNav from '@/components/BottomNav/BottomNav';
+import BottomCategory from '@/components/bottom-category/BottomCategory';
+import DeskCategory from '@/components/bottom-category/DeskCategory';
+import ProductVisitCount from '@/components/VisitorCount/ProductVisitCount';
+import ProductFAQ from '@/components/FAQ/ProductFAQ';
 
 const CompareElements: React.FC = () => {
 	const {slug} = useParams(); // Get the slug from URL parameters
@@ -33,12 +36,12 @@ const CompareElements: React.FC = () => {
 	const language = useAppSelector(selectLanguage);
 	const handleAdd = () => {
 		addToCart({
-			id: blogPost.id,
+			id: blogPost?.id,
 			image: `${blogPost.image1}`,
-			title: blogPost.name ?? 'Default Product Title',
-			price: blogPost.discount_price > 0 ? blogPost.discount_price : Number(originalPrice),
+			title: blogPost?.name ?? 'Default Product Title',
+			price: blogPost?.discount_price > 0 ? blogPost.discount_price : Number(originalPrice),
 			quantity: quantity,
-			b_name: blogPost.b_name,
+			b_name: blogPost?.b_name,
 			active: true,
 		});
 		setAdded(true);
@@ -51,9 +54,9 @@ const CompareElements: React.FC = () => {
 			id: blogPost.id,
 			image: blogPost.image1,
 			title: blogPost.name ?? 'Default Product Title',
-			price: blogPost.discount_price > 0 ? blogPost.discount_price : Number(originalPrice),
+			price: blogPost?.discount_price > 0 ? blogPost.discount_price : Number(originalPrice),
 			quantity: quantity,
-			b_name: blogPost.b_name,
+			b_name: blogPost?.b_name,
 		});
 		setWishlisted(true);
 		setQuantity(1);
@@ -86,8 +89,10 @@ const CompareElements: React.FC = () => {
 	}
 	return (
 		<div>
+			<ProductVisitCount id={blogPost?.id} />
 			<HeaderFive />
-
+			<BottomCategory />
+			<DeskCategory />
 			<div className="section-seperator bg_light-1">
 				<div className="container">
 					<hr className="section-seperator" />
@@ -128,7 +133,7 @@ const CompareElements: React.FC = () => {
 
 												<div className="contents">
 													<div className="product-status">
-														<span className="product-catagory">{blogPost.type}</span>
+														{/* <span className="product-catagory">{blogPost?.type}</span> */}
 														{/* <div className="rating-stars-group">
 															<div className="rating-star">
 																<i className="fas fa-star" />
@@ -178,12 +183,15 @@ const CompareElements: React.FC = () => {
 														{/* <span className="tags product-unipue mb--10">
 															<strong>Tags:</strong> {blogPost.tags.join(', ')}
 														</span> */}
-														<span className="tags product-unipue mb--10">
-															<strong>Weight:</strong> {blogPost.weight}
-														</span>
-														<span className="tags product-unipue mb--10">
+														{blogPost.weight && (
+															<span className="tags product-unipue mb--10">
+																<strong>Weight:</strong> {blogPost.weight}
+															</span>
+														)}
+
+														{/* <span className="tags product-unipue mb--10">
 															<strong>Type:</strong> {blogPost.type}
-														</span>
+														</span> */}
 													</div>
 													<div className="d-flex w-100 flex-wrap align-items-center gap-3 mb--20">
 														<div className="product-bottom-action justify-content-start align-items-start m-0 d-block">
@@ -263,7 +271,7 @@ const CompareElements: React.FC = () => {
 									</div>
 									<div className="container md-mt-5 pt-5">
 										<h2>{language === 'en' ? 'Frequently Asked Questions' : 'সাধারণ জিজ্ঞাসা'}</h2>
-										<FAQ />
+										<ProductFAQ data={blogPost} />
 									</div>
 								</div>
 							</div>

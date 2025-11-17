@@ -4,5 +4,6 @@ export interface IVideo {
 	slug: string;
 	thumbnail: string;
 	video_id: string;
+	pin?: boolean;
 	system_date: string;
 }

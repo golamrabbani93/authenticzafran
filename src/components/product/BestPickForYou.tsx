@@ -14,17 +14,7 @@ interface BestPickForYouProps {
 
 const BestPickForYou = ({data, title}: BestPickForYouProps) => {
 	const language = useAppSelector(selectLanguage);
-	const limit = 6;
-	const hairProducts = Array.isArray(data)
-		? data.filter((product) => product.type.toLowerCase() === 'hair')
-		: [];
-	const additionalProducts = Array.isArray(data)
-		? data.filter((product) => !hairProducts.includes(product))
-		: [];
-	const products = [
-		...hairProducts.slice(0, limit),
-		...additionalProducts.slice(0, Math.max(0, limit - hairProducts.length)),
-	];
+	const hairProducts = Array.isArray(data) ? data.filter((product) => product.pin).slice(0, 6) : [];
 
 	return (
 		<div className="popular-product-col-7-area rts-section-gapBottom container pt-5 pe-xl-0">
@@ -46,7 +36,7 @@ const BestPickForYou = ({data, title}: BestPickForYouProps) => {
 									<div className="col-lg-12">
 										<div>
 											<div className="row">
-												{products?.map((product, index) => (
+												{hairProducts?.map((product, index) => (
 													<div className="col-xl-2 col-lg-3 col-md-4 col-6 p-xl-0" key={index}>
 														<div className="single-shopping-card-one m-0 mb-4">
 															<WeeklyBestSellingMain product={product} />

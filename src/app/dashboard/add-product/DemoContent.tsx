@@ -12,13 +12,18 @@ import {zodResolver} from '@hookform/resolvers/zod';
 import {productSchema} from '@/schemas/product.schema';
 import {useCreateProductMutation} from '@/redux/features/product/productApi';
 import {useGetAllCategoriesQuery} from '@/redux/features/category/categoryApi';
-import ZMultiSelect from '@/components/form/ZMultiSelect';
+
 import {useRouter} from 'next/navigation';
+import ZMultiSelect from '@/components/form/ZMultiSelect';
+import DynamicTextRows from '@/components/DynamicTextRows/DynamicTextRows';
 
 const AddProductPage = () => {
 	const [uploadedImages, setUploadedImages] = useState<UploadedImage[]>([]);
 	const [createProduct, {isLoading}] = useCreateProductMutation();
 	const {data: categories} = useGetAllCategoriesQuery('');
+	const [rows, setRows] = useState([
+		{id: 1, question: '', b_question: '', answer: '', b_answer: ''},
+	]);
 	const router = useRouter();
 	const handleSubmit = async (data: FieldValues) => {
 		// get images name images like : image1:file1 , image2:file2
@@ -31,6 +36,7 @@ const AddProductPage = () => {
 			return;
 		}
 		data.categories = JSON.stringify(data.type);
+		data.faqs = JSON.stringify(rows);
 		//make slug from name
 		const slug = data.name
 			.toLowerCase()
@@ -134,6 +140,12 @@ const AddProductPage = () => {
 											<label htmlFor="productName">Product Tags</label>
 											<ZInput label="Product Tags" name="tags" type="text" />
 										</div>
+									</div>
+									<div className="row">
+										<label className="fw-bold" style={{color: '#000'}}>
+											Enter FAQ Question And Answer
+										</label>
+										<DynamicTextRows rows={rows} setRows={setRows} />
 									</div>
 
 									<div className="button-area-botton-wrapper-p-list">

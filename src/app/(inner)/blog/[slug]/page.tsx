@@ -12,6 +12,8 @@ import Link from 'next/link';
 import {useAppSelector} from '@/redux/hooks';
 import {selectLanguage} from '@/redux/features/language/languageSlice';
 import BottomNav from '@/components/BottomNav/BottomNav';
+import BottomCategory from '@/components/bottom-category/BottomCategory';
+import DeskCategory from '@/components/bottom-category/DeskCategory';
 
 export default function Home() {
 	const {slug} = useParams(); // Get the slug from URL parameters
@@ -25,7 +27,8 @@ export default function Home() {
 	return (
 		<div className="demo-one">
 			<HeaderFive />
-
+			<BottomCategory />
+			<DeskCategory />
 			<div className="blog-sidebar-area rts-section-gap">
 				<div className="container">
 					<div className="row">
@@ -66,9 +69,12 @@ export default function Home() {
 									</div>
 									<h1 className="title">{language === 'en' ? blogPost.title : blogPost.b_title}</h1>
 									<p className="disc">
-										{language === 'en'
-											? blogPost.content
-											: blogPost.b_content || 'No description available.'}
+										{/* render dangerous html */}
+										{language === 'en' ? (
+											<div dangerouslySetInnerHTML={{__html: blogPost.content}} />
+										) : (
+											<div dangerouslySetInnerHTML={{__html: blogPost.content}} />
+										)}
 									</p>
 
 									{/* Author Info */}

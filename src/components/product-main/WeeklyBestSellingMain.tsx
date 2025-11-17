@@ -77,7 +77,7 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 
 	return (
 		<>
-			<div className="image-and-action-area-wrapper overflow-hidden ">
+			<div className="image-and-action-area-wrapper overflow-hidden">
 				<Link href={`/shop/${Slug}`} className="thumbnail-preview">
 					{offer && (
 						<div className="badge">
@@ -154,9 +154,17 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 							</div>
 						</>
 					) : (
-						<div className="current">
-							{`${original_Price}`}
-							<span className="tk">৳</span>
+						<div className="current d-flex justify-content-between align-items-center w-full">
+							<div>
+								{`${original_Price}`}
+								<span className="tk">৳</span>
+							</div>
+
+							{/* <div>
+								<span>
+									<i className="fa-regular fa-eye" /> {product?.views}
+								</span>
+							</div> */}
 						</div>
 					)}
 					<div className="mobile-quantity">
@@ -185,10 +193,18 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 							</div>
 						</div>
 					</div>
+					<span className="me-1  desk-icon-view" style={{fontSize: '14px'}}>
+						<i className="fa-regular fa-eye" /> {product?.views} views
+					</span>
 				</div>
-				<div className="mobile-quantity-button">
+				<div className="mobile-quantity-button flex-column">
+					<div>
+						<span className="me-1 d-block pb-1 pt-1" style={{fontSize: '12px'}}>
+							<i className="fa-regular fa-eye" /> {product?.views} views
+						</span>
+					</div>
 					<button
-						className="rts-btn btn-primary add-to-card radious-sm with-icon border "
+						className="rts-btn btn-primary add-to-card radious-sm with-icon border mt-0"
 						onClick={(e) => {
 							e.preventDefault();
 							handleAdd();
@@ -247,6 +263,7 @@ const BlogGridMain = ({product}: {product: IProduct}) => {
 								কিনুন
 							</div>
 						)}
+
 						<div className="arrow-icon">
 							<i className={added ? 'fa-solid fa-check' : 'fa-regular fa-cart-shopping'} />
 						</div>

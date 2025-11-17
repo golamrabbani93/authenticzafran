@@ -18,6 +18,8 @@ import {useAppDispatch, useAppSelector} from '@/redux/hooks';
 import {setUser} from '@/redux/features/user/userSlice';
 import {selectLanguage} from '@/redux/features/language/languageSlice';
 import BottomNav from '@/components/BottomNav/BottomNav';
+import BottomCategory from '@/components/bottom-category/BottomCategory';
+import DeskCategory from '@/components/bottom-category/DeskCategory';
 export default function Home() {
 	const [registerUser, {isLoading}] = useUserRegisterMutation();
 	const router = useRouter();
@@ -51,7 +53,8 @@ export default function Home() {
 	return (
 		<div className="demo-one">
 			<HeaderFive />
-
+			<BottomCategory />
+			<DeskCategory />
 			<div className="overlay-item">
 				{/* rts register area start */}
 				<div className="rts-register-area rts-section-gap">

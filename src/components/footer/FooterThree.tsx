@@ -81,7 +81,7 @@ function FooterThree() {
 												<Link href="/faq">{language === 'en' ? 'FAQ' : 'প্রশ্নোত্তর'}</Link>
 											</li>
 											<li>
-												<Link href="#">{language === 'en' ? 'Blogs' : 'ব্লগ'}</Link>
+												<Link href="/blog">{language === 'en' ? 'Blogs' : 'ব্লগ'}</Link>
 											</li>
 											<li>
 												<Link href="/contact">{language === 'en' ? 'Contact Us' : 'যোগাযোগ'}</Link>
@@ -112,14 +112,34 @@ function FooterThree() {
 								{/* single footer area wrapper */}
 								<div className="single-footer-wized">
 									<h3 className="footer-title animated fadeIn">
-										{language === 'en' ? 'Our Newsletter' : 'আমাদের নিউজলেটার'}
+										{language === 'en' ? 'Help Line' : 'হেল্প লাইন'}
 									</h3>
 									<p className="disc-news-letter">
 										{language === 'en'
-											? 'Subscribe to our newsletter to get the latest updates and offers.'
-											: 'সর্বশেষ আপডেট এবং অফার পেতে আমাদের নিউজলেটারে সাবস্ক্রাইব করুন।'}
+											? 'If Any Question Call our 24/7 Help Line'
+											: 'যদি কোন প্রশ্ন থাকে আমাদের 24/7 হেল্প লাইন কল করুন'}{' '}
+										<br />
+										{language === 'en' ? (
+											<>
+												Help Line Number:{' '}
+												<Link
+													href={'https://api.whatsapp.com/send?phone=8801601213141&app_absent=0'}
+												>
+													+8801601213141
+												</Link>
+											</>
+										) : (
+											<>
+												হেল্প লাইন নম্বর:{' '}
+												<Link
+													href={'https://api.whatsapp.com/send?phone=8801601213141&app_absent=0'}
+												>
+													+8801601213141
+												</Link>
+											</>
+										)}
 									</p>
-									<form
+									{/* <form
 										className="footersubscribe-form"
 										onSubmit={(e) => {
 											e.preventDefault();
@@ -136,18 +156,22 @@ function FooterThree() {
 										<button className="rts-btn btn-primary">
 											{language === 'en' ? 'Subscribe' : 'সাবস্ক্রাইব করুন'}
 										</button>
-									</form>
-									<p className="dsic">
+									</form> */}
+									{/* <p className="dsic">
 										{language === 'en'
 											? 'I would like to receive news and special offers'
 											: 'আমি খবর এবং বিশেষ অফার পেতে চাই'}
-									</p>
+									</p> */}
 								</div>
 								{/* single footer area wrapper */}
 							</div>
 							<div className="social-and-payment-area-wrapper">
 								<div className="social-one-wrapper">
-									<span>Follow Us:</span>
+									<span>
+										{language === 'en'
+											? 'Tap the icon for direct contact.'
+											: 'আইকনে ট্যাপ করুন সরাসরি যোগাযোগের জন্য।'}
+									</span>
 									<ul>
 										<li>
 											<a
@@ -189,7 +213,7 @@ function FooterThree() {
 									</ul>
 								</div>
 								<div className="payment-access">
-									<span>Copyright © 2025 zafranshopbd. All Rights Reserved.</span>
+									<span>Copyright © 2025 authenticzafran. All Rights Reserved.</span>
 								</div>
 							</div>
 						</div>

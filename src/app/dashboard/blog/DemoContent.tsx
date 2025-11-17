@@ -2,7 +2,11 @@
 
 import DeleteModal from '@/components/DeleteModal/DeleteModal';
 import DashboardLoader from '@/components/Loader/DashboardLoader/DashboardLoader';
-import {useDeleteBlogMutation, useGetAllBlogsQuery} from '@/redux/features/blog/blogApi';
+import {
+	useDeleteBlogMutation,
+	useGetAllBlogsQuery,
+	useUpdateBlogMutation,
+} from '@/redux/features/blog/blogApi';
 import Link from 'next/link';
 import React, {useState, useEffect} from 'react';
 import DataTable, {TableColumn} from 'react-data-table-component';
@@ -14,6 +18,8 @@ interface Blog {
 	cover_image: string;
 	author_name: string;
 	meta_title: string;
+	pin?: boolean;
+	content: string;
 }
 
 const BlogTable = () => {
@@ -25,6 +31,16 @@ const BlogTable = () => {
 	const [deleteBlog, {isLoading: isDeleting}] = useDeleteBlogMutation();
 	const [selectedBlogId, setSelectedBlogId] = useState<string | null>(null);
 
+	const [updateBlog, {isLoading: blogUpdating}] = useUpdateBlogMutation();
+	const [id, setId] = useState<number | null>(null);
+	const handlePinBlog = (row: Blog) => {
+		// Implement pin blog logic here
+		setId(row.id);
+		updateBlog({
+			id: row.id,
+			data: {pin: row?.pin ? false : true, title: row.title, content: row.content},
+		});
+	};
 	useEffect(() => {
 		if (blogsData && Array.isArray(blogsData)) {
 			setBlogs(blogsData);
@@ -61,11 +77,11 @@ const BlogTable = () => {
 				</div>
 			),
 		},
-		{
-			name: 'Author',
-			selector: (row) => row.author_name,
-			cell: (row) => <span>{row.author_name}</span>,
-		},
+		// {
+		// 	name: 'Author',
+		// 	selector: (row) => row.author_name,
+		// 	cell: (row) => <span>{row.author_name}</span>,
+		// },
 		{
 			name: 'Meta Title',
 			selector: (row) => row.meta_title,
@@ -75,6 +91,19 @@ const BlogTable = () => {
 			name: 'Action',
 			cell: (row) => (
 				<>
+					<button
+						onClick={() => handlePinBlog(row)}
+						className="edit-button btn btn-primary"
+						style={{height: '36px', width: '140px', fontSize: '14px', marginRight: '8px'}}
+					>
+						{row?.pin
+							? id === row.id && blogUpdating
+								? 'Unpinning...'
+								: 'Unpin Blog'
+							: id === row.id && blogUpdating
+							? 'Pinning...'
+							: 'Pin Blog'}
+					</button>
 					<Link href={`/dashboard/edit-blog/${row.id}`}>
 						<button
 							className="edit-button btn btn-primary"

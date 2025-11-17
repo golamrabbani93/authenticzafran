@@ -5,7 +5,9 @@ import DashboardLoader from '@/components/Loader/DashboardLoader/DashboardLoader
 import {
 	useDeleteProductMutation,
 	useGetAllProductsQuery,
+	useUpdateProductMutation,
 } from '@/redux/features/product/productApi';
+import {IProduct} from '@/types/product.types';
 import Link from 'next/link';
 import React, {useState, useEffect} from 'react';
 import DataTable, {TableColumn} from 'react-data-table-component';
@@ -16,6 +18,7 @@ interface Product {
 	name: string;
 	original_price: string;
 	image1: string;
+	pin?: boolean;
 }
 
 const ProductTable = () => {
@@ -27,7 +30,8 @@ const ProductTable = () => {
 	const [isModalOpen, setModalOpen] = useState(false);
 	const [deleteProduct, {isLoading: isDeleting}] = useDeleteProductMutation();
 	const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
-
+	const [updateProduct, {isLoading: videoUpdating}] = useUpdateProductMutation();
+	const [id, setId] = useState<number | null>(null);
 	// Update products state when productsData changes
 	useEffect(() => {
 		if (productsData && Array.isArray(productsData)) {
@@ -47,6 +51,18 @@ const ProductTable = () => {
 		deleteProduct(selectedProductId);
 		if (!isDeleting) {
 			closeDeleteModal();
+		}
+	};
+
+	const handlePinVideo = async (row: Product) => {
+		// Implement pin video logic here
+		setId(row.id);
+		const res = await updateProduct({
+			id: row.id,
+			data: {pin: row?.pin ? false : true, name: row.name},
+		}).unwrap();
+		if (res?.id) {
+			toast.success(`Product ${row?.pin ? 'unpinned' : 'pinned'} successfully`);
 		}
 	};
 	const columns: TableColumn<Product>[] = [
@@ -83,6 +99,20 @@ const ProductTable = () => {
 			name: 'Action',
 			cell: (row) => (
 				<>
+					{/* add edit button  */}
+					<button
+						onClick={() => handlePinVideo(row)}
+						className="edit-button btn btn-success"
+						style={{height: '36px', width: '150px', fontSize: '12px', marginRight: '8px'}}
+					>
+						{row?.pin
+							? id === row.id && videoUpdating
+								? 'Unpinning...'
+								: 'Unpin Product'
+							: id === row.id && videoUpdating
+							? 'Pinning...'
+							: 'Pin Product'}
+					</button>
 					<Link href={`/dashboard/edit-product/${row.id}`}>
 						<button
 							className="edit-button btn btn-primary"

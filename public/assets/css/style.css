@@ -18449,7 +18449,7 @@ li.with-megamenu:hover .rts-megamenu {
   .single-shopping-card-one {
     width: 103%;
     margin: 0 0 15px 0;
-    height: 280px !important;
+    height: 295px !important;
   }
 }
 
@@ -18457,7 +18457,21 @@ li.with-megamenu:hover .rts-megamenu {
   .single-shopping-card-one {
     width: 103%;
     margin: 0 0 15px 0;
-    height: 270px;
+    height: 285px;
+  }
+}
+
+.cover-card-main-over-white {
+  padding-top: 0px !important;
+}
+
+.desk-icon-view {
+  display: none;
+}
+
+@media only screen and (min-width: 479px) {
+  .desk-icon-view {
+    display: block;
   }
 }
 

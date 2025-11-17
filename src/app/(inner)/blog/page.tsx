@@ -11,6 +11,8 @@ import {useGetAllBlogsQuery} from '@/redux/features/blog/blogApi';
 import DashboardLoader from '@/components/Loader/DashboardLoader/DashboardLoader';
 import {IBlog} from '@/types/blog.types';
 import BottomNav from '@/components/BottomNav/BottomNav';
+import BottomCategory from '@/components/bottom-category/BottomCategory';
+import DeskCategory from '@/components/bottom-category/DeskCategory';
 
 export default function BlogGridPage() {
 	const {data: Posts, isLoading} = useGetAllBlogsQuery(undefined);
@@ -21,6 +23,10 @@ export default function BlogGridPage() {
 	const startIndex = (currentPage - 1) * postsPerPage;
 	const currentPosts = Posts?.slice(startIndex, startIndex + postsPerPage);
 
+	const pinnedBlogs = Array.isArray(currentPosts) ? currentPosts.filter((blog) => blog.pin) : [];
+	const allBlogs = Array.isArray(currentPosts) ? currentPosts : [];
+	// Combine pinned blogs first, then the rest, avoiding duplicates
+	const combinedBlogs = [...pinnedBlogs, ...allBlogs.filter((blog) => !pinnedBlogs.includes(blog))];
 	if (isLoading) {
 		return <DashboardLoader />;
 	}
@@ -28,7 +34,8 @@ export default function BlogGridPage() {
 		<div className="demo-one">
 			{/* Header */}
 			<HeaderFive />
-
+			<BottomCategory />
+			<DeskCategory />
 			{/* Separator */}
 			<div className="section-seperator bg_light-1">
 				<div className="container">
@@ -40,7 +47,7 @@ export default function BlogGridPage() {
 			<div className="rts-blog-area rts-section-gap bg_white bg_gradient-tranding-items">
 				<div className="container">
 					<div className="row g-5">
-						{currentPosts.map((post: IBlog, index: number) => (
+						{combinedBlogs?.map((post: IBlog, index: number) => (
 							<div key={index} className="col-xl-3 col-lg-4 col-md-6 col-sm-12 col-12">
 								<div className="single-blog-style-card-border">
 									<BlogGridMain

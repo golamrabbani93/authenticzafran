@@ -6,14 +6,16 @@ import {useAppSelector} from '@/redux/hooks';
 import {selectLanguage} from '@/redux/features/language/languageSlice';
 import FAQ from '@/components/FAQ/FAQ';
 import BottomNav from '@/components/BottomNav/BottomNav';
-
+import BottomCategory from '@/components/bottom-category/BottomCategory';
+import DeskCategory from '@/components/bottom-category/DeskCategory';
 export default function Home() {
 	const language = useAppSelector(selectLanguage);
 
 	return (
 		<div className="demo-one">
 			<HeaderFive />
-
+			<BottomCategory />
+			<DeskCategory />
 			<>
 				{/* rts contact main wrapper */}
 				<div className="rts-contact-main-wrapper-banner bg_image">

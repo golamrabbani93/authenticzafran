@@ -16,24 +16,24 @@ import BestVideos from '@/components/product/BestVideos';
 import HomePageAd from '@/components/banner/HomePageAd';
 import BottomNav from '@/components/BottomNav/BottomNav';
 import {
+	getProductsSSR,
 	prefetchBanners,
 	prefetchBottomBanners,
-	prefetchProducts,
 	prefetchVideos,
 	prefetchWebsiteTitles,
 } from '@/lib/serverPrefetch';
+import BottomCategory from '@/components/bottom-category/BottomCategory';
+import DeskCategory from '@/components/bottom-category/DeskCategory';
 export default async function Home() {
 	const banner = await prefetchBanners();
-	const product = await prefetchProducts();
 	const bottomBanner = await prefetchBottomBanners();
 	const video = await prefetchVideos();
 	const title = await prefetchWebsiteTitles();
 	const bannerState = banner?.baseApi?.queries?.['getAllBanners("")']?.data ?? [];
-	const productState = product?.baseApi?.queries?.['getAllProducts("")']?.data ?? [];
 	const bottomBannerState = bottomBanner?.baseApi?.queries?.['getAllBottomBanners("")']?.data ?? [];
 	const videoState = video?.baseApi?.queries?.['getAllVideos("")']?.data ?? [];
 	const titleState = title?.baseApi?.queries?.['getAllWebsiteTitles("")']?.data ?? [];
-
+	const productData = await getProductsSSR();
 	return (
 		<ThemeProvider>
 			<WishlistProvider>
@@ -41,11 +41,13 @@ export default async function Home() {
 					<div className="index-five">
 						<ToastContainer position="top-right" autoClose={3000} />
 						<HeaderFive />
+						<BottomCategory />
+						<DeskCategory />
 						<BannerFive data={bannerState} />
 						<FeatureCard />
 						<HomePageAd data={Array.isArray(bottomBannerState) ? bottomBannerState : []} />
 						<BestPickForYou
-							data={Array.isArray(productState) ? productState : []}
+							data={productData}
 							title={Array.isArray(titleState) ? titleState : []}
 						/>
 						<BestVideos
@@ -54,9 +56,10 @@ export default async function Home() {
 						/>
 						{/* <FeatureCategory /> */}
 						{/* <BestDiscount /> */}
+
 						<BestSellingWrap
 							head={true}
-							data={Array.isArray(productState) ? productState : []}
+							data={productData}
 							title={Array.isArray(titleState) ? titleState : []}
 						/>
 						{/* <RecentlyAddedTwo /> */}

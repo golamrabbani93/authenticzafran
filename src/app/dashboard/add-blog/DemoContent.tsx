@@ -13,10 +13,13 @@ import {useCreateProductMutation} from '@/redux/features/product/productApi';
 import {blogSchema} from '@/schemas/blog.schema';
 import {useCreateBlogMutation} from '@/redux/features/blog/blogApi';
 import {catchAsync} from '@/utils/catchAsync';
+import TextEditor from '@/components/TextEditor/TextEditor';
 
 const AddProductPage = () => {
 	const [uploadedImages, setUploadedImages] = useState<UploadedImage[]>([]);
 	const [authorImage, setAuthorImage] = useState<UploadedImage[]>([]);
+	const [content, setContent] = useState('');
+
 	const [createBlog, {isLoading}] = useCreateBlogMutation();
 	const handleSubmit = async (data: FieldValues) => {
 		// get images name images like : image1:file1 , image2:file2
@@ -43,13 +46,12 @@ const AddProductPage = () => {
 			title: data.title,
 			slug: slug,
 			author_name: data.author_name,
-			content: data.content,
+			content: content,
 			author_image: data.author_image,
 			cover_image: data.image1,
 			meta_title: data.title,
 			meta_description: data.title,
 			b_title: data.b_title,
-			b_content: data.b_content,
 		};
 
 		const formData = new FormData();
@@ -101,11 +103,7 @@ const AddProductPage = () => {
 
 									<div className="single-input">
 										<label htmlFor="productName">English Blog Content</label>
-										<ZTextArea name="content" />
-									</div>
-									<div className="single-input">
-										<label htmlFor="productName">Bangla Blog Content</label>
-										<ZTextArea name="b_content" />
+										<TextEditor value={content} onChange={setContent} />
 									</div>
 
 									<div className="row">

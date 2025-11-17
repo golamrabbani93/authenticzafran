@@ -24,7 +24,6 @@ export const productManagementApi = baseApi.injectEndpoints({
 			invalidatesTags: ['product'],
 			transformResponse: (response) => {
 				if (response) {
-					toast.success('Product updated successfully');
 					return response;
 				}
 			},

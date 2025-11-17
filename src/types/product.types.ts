@@ -19,8 +19,11 @@ export interface IProduct {
 	weight: string;
 	category?: string;
 	type: string;
+	faqs?: any[];
 	product_details?: string;
 	description: string;
 	reviews?: any[];
+	views?: number;
+	pin?: boolean;
 	system_date?: string;
 }

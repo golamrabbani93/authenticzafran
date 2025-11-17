@@ -36,8 +36,26 @@ export const videoManagementApi = baseApi.injectEndpoints({
 				}
 			},
 		}),
+		updateVideo: builder.mutation({
+			query: ({id, ...data}) => ({
+				url: `Zafran3Video/${id}`,
+				method: 'PUT',
+				body: data,
+			}),
+			invalidatesTags: ['video'],
+			transformResponse: (response) => {
+				if (response) {
+					toast.success('Video Pin successfully');
+					return response;
+				}
+			},
+		}),
 	}),
 });
 
-export const {useGetAllVideosQuery, useDeleteVideoMutation, useCreateVideoMutation} =
-	videoManagementApi;
+export const {
+	useGetAllVideosQuery,
+	useDeleteVideoMutation,
+	useCreateVideoMutation,
+	useUpdateVideoMutation,
+} = videoManagementApi;

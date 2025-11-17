@@ -7,8 +7,8 @@ const HomePageAd = ({data}: {data: any[]}) => {
 	return (
 		<div className="container  rounded-lg overflow-hidden p-xl-0">
 			<Image
-				src={data?.[0]?.image || '/assets/images/ad-banner.png'}
-				alt="Home Page Ad"
+				src={data?.[0]?.image}
+				alt={data?.[0]?.name || 'Home Page Ad'}
 				layout="responsive"
 				width={1200}
 				height={600}

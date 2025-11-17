@@ -19,6 +19,7 @@ import {
 import {catchAsync} from '@/utils/catchAsync';
 import {useParams, useRouter} from 'next/navigation';
 import DashboardLoader from '@/components/Loader/DashboardLoader/DashboardLoader';
+import TextEditor from '@/components/TextEditor/TextEditor';
 
 const AddProductPage = () => {
 	const {id} = useParams();
@@ -27,13 +28,13 @@ const AddProductPage = () => {
 	const [authorImage, setAuthorImage] = useState<UploadedImage[]>([]);
 	const {data: blogData, isLoading: blogLoading} = useGetSingleBlogQuery(id);
 	const [updateBlog, {isLoading}] = useUpdateBlogMutation();
-
+	const [content, setContent] = useState('Start writing...');
 	useEffect(() => {
 		const fetchImages = async () => {
 			if (blogData) {
 				const imageUrl = blogData[`cover_image`];
 				const authorImageUrl = blogData[`author_image`];
-
+				setContent(blogData.content || '');
 				if (imageUrl) {
 					try {
 						const response = await fetch(imageUrl);
@@ -98,13 +99,12 @@ const AddProductPage = () => {
 			title: data.title,
 			slug: slug,
 			author_name: data.author_name,
-			content: data.content,
+			content: content,
 			author_image: data.author_image,
 			cover_image: data.image1,
 			meta_title: data.title,
 			meta_description: data.title,
 			b_title: data.b_title,
-			b_content: data.b_content,
 		};
 
 		const formData = new FormData();
@@ -162,11 +162,7 @@ const AddProductPage = () => {
 
 									<div className="single-input">
 										<label htmlFor="productName">English Blog Content</label>
-										<ZTextArea name="content" />
-									</div>
-									<div className="single-input">
-										<label htmlFor="productName">Bangla Blog Content</label>
-										<ZTextArea name="b_content" />
+										<TextEditor value={content} onChange={setContent} />
 									</div>
 
 									<div className="row">

@@ -2,7 +2,11 @@
 
 import DeleteModal from '@/components/DeleteModal/DeleteModal';
 import DashboardLoader from '@/components/Loader/DashboardLoader/DashboardLoader';
-import {useDeleteVideoMutation, useGetAllVideosQuery} from '@/redux/features/video/videoApi';
+import {
+	useDeleteVideoMutation,
+	useGetAllVideosQuery,
+	useUpdateVideoMutation,
+} from '@/redux/features/video/videoApi';
 import React, {useState} from 'react';
 import DataTable, {TableColumn} from 'react-data-table-component';
 
@@ -12,12 +16,20 @@ interface Video {
 	slug: string;
 	thumbnail: string;
 	video_id: string;
+	pin?: boolean;
 }
 
 const VideoTable = () => {
 	// Example static data (replace with API query if you have one)
 	const {data: videos, isLoading} = useGetAllVideosQuery(undefined);
 	const [deleteVideo] = useDeleteVideoMutation();
+	const [updateVideo, {isLoading: videoUpdating}] = useUpdateVideoMutation();
+	const [id, setId] = useState<number | null>(null);
+	const handlePinVideo = (row: Video) => {
+		// Implement pin video logic here
+		setId(row.id);
+		updateVideo({id: row.id, pin: row?.pin ? false : true, title: row.title});
+	};
 
 	const [isModalOpen, setModalOpen] = useState(false);
 	const [selectedVideoId, setSelectedVideoId] = useState<number | null>(null);
@@ -59,13 +71,29 @@ const VideoTable = () => {
 		{
 			name: 'Action',
 			cell: (row) => (
-				<button
-					onClick={() => openDeleteModal(row.id)}
-					className="delete-button btn btn-danger"
-					style={{height: '36px', width: '100px', fontSize: '14px'}}
-				>
-					Delete
-				</button>
+				<>
+					{/* add edit button  */}
+					<button
+						onClick={() => handlePinVideo(row)}
+						className="edit-button btn btn-primary"
+						style={{height: '36px', width: '140px', fontSize: '14px', marginRight: '8px'}}
+					>
+						{row?.pin
+							? id === row.id && videoUpdating
+								? 'Unpinning...'
+								: 'Unpin Video'
+							: id === row.id && videoUpdating
+							? 'Pinning...'
+							: 'Pin Video'}
+					</button>
+					<button
+						onClick={() => openDeleteModal(row.id)}
+						className="delete-button btn btn-danger"
+						style={{height: '36px', width: '100px', fontSize: '14px'}}
+					>
+						Delete
+					</button>
+				</>
 			),
 		},
 	];

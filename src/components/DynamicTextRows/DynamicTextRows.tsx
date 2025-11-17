@@ -46,7 +46,6 @@ const DynamicTextRows = ({
 			{rows.map((row) => (
 				<div key={row.id} className="dynamic-row">
 					<span className="row-id">{row.id}.</span>
-
 					<div className="col">
 						<textarea
 							placeholder="Enter Question (EN)"
@@ -64,7 +63,6 @@ const DynamicTextRows = ({
 							required={required}
 						></textarea>
 					</div>
-
 					<div className="col">
 						<textarea
 							placeholder="Enter Answer (EN)"
@@ -82,8 +80,7 @@ const DynamicTextRows = ({
 							required={required}
 						></textarea>
 					</div>
-
-					<button className="remove-btn" onClick={() => removeRow(row.id)}>
+					<button className="remove-btn-4" onClick={() => removeRow(row.id)}>
 						✕
 					</button>
 				</div>

@@ -8,13 +8,16 @@ import BestSellingWrap from '@/components/product/BestSellingWrap';
 import BottomNav from '@/components/BottomNav/BottomNav';
 import BestPickSkeleton from '@/components/Loader/Skeleton/BestPickSkeleton/BestPickSkeleton';
 import {useGetAllProductsQuery} from '@/redux/features/product/productApi';
+import BottomCategory from '@/components/bottom-category/BottomCategory';
+import DeskCategory from '@/components/bottom-category/DeskCategory';
 export default function Home() {
 	const language = useAppSelector(selectLanguage);
 	const {data: products, isLoading} = useGetAllProductsQuery('');
 	return (
 		<div className="demo-one">
 			<HeaderFive />
-
+			<BottomCategory />
+			<DeskCategory />
 			<>
 				{/* rts contact main wrapper */}
 				<div className="rts-contact-main-wrapper-banner bg_image">

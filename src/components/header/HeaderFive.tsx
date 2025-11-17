@@ -107,9 +107,12 @@ function HeaderFive() {
 												<Link className="me-3" href="/shop">
 													{language === 'en' ? 'PRODUCTS' : 'পণ্যসমূহ'}
 												</Link>
+												<Link className="me-3" href="/videos">
+													{language === 'en' ? 'VIDEOS' : 'ভিডিওসমূহ'}
+												</Link>
 												<Link
 													className="me-3"
-													href="https://api.whatsapp.com/send?phone=8801905050505&app_absent=0"
+													href="https://api.whatsapp.com/send?phone=8801601213141&app_absent=0"
 													target="_blank"
 												>
 													{language === 'en' ? 'WHATSAPP' : 'হোয়াটসঅ্যাপ'}
@@ -210,7 +213,7 @@ function HeaderFive() {
 																				width: '100%',
 																				maxHeight: '350px',
 																				overflowY: 'auto',
-																				zIndex: 1000,
+																				zIndex: 7000,
 																				listStyleType: 'none',
 																				padding: 0,
 																				borderRadius: '4px',
@@ -328,7 +331,7 @@ function HeaderFive() {
 												width: '100%',
 												maxHeight: '300px',
 												overflowY: 'auto',
-												zIndex: 1000,
+												zIndex: 7000,
 												listStyleType: 'none',
 												padding: 0,
 												borderRadius: '4px',

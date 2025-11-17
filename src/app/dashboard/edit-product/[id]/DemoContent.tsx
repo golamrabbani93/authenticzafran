@@ -20,7 +20,7 @@ import DashboardLoader from '@/components/Loader/DashboardLoader/DashboardLoader
 import {useRouter} from 'next/navigation';
 import {useGetAllCategoriesQuery} from '@/redux/features/category/categoryApi';
 import ZMultiSelect from '@/components/form/ZMultiSelect';
-
+import DynamicTextRows from '@/components/DynamicTextRows/DynamicTextRows';
 const AddProductPage = () => {
 	const {id} = useParams();
 	const router = useRouter();
@@ -28,6 +28,9 @@ const AddProductPage = () => {
 	const [uploadedImages, setUploadedImages] = useState<UploadedImage[]>([]);
 	const [updateProduct, {isLoading}] = useUpdateProductMutation();
 	const [defaultValues, setDefaultValues] = useState({});
+	const [rows, setRows] = useState([
+		{id: 1, question: '', b_question: '', answer: '', b_answer: ''},
+	]);
 	//set images link to uploaded images and update images
 	const {data: categories} = useGetAllCategoriesQuery('');
 	const options =
@@ -61,6 +64,10 @@ const AddProductPage = () => {
 				name: `image${index + 1}.jpg`,
 			}));
 		setUploadedImages(images);
+		//set faq to rows
+		if (getSingleProduct.faqs && getSingleProduct.faqs.length > 0) {
+			setRows(getSingleProduct.faqs);
+		}
 	}, [getSingleProduct]);
 
 	const handleSubmit = async (data: FieldValues) => {
@@ -73,7 +80,7 @@ const AddProductPage = () => {
 			toast.error('You can upload maximum 4 images');
 			return;
 		}
-
+		data.faqs = JSON.stringify(rows);
 		//make slug from name
 		const slug = data.name
 			.toLowerCase()
@@ -95,6 +102,7 @@ const AddProductPage = () => {
 		}
 		const result = await updateProduct({id, data: formData});
 		if (result.data?.id) {
+			toast.success('Product updated successfully');
 			router.push('/dashboard/product-list');
 		}
 	};
@@ -177,6 +185,12 @@ const AddProductPage = () => {
 										<div className="single-input ol-12">
 											<label htmlFor="productName">Product Tags</label>
 											<ZInput label="Product Tags" name="tags" type="text" />
+										</div>
+										<div className="row">
+											<label className="fw-bold" style={{color: '#000'}}>
+												Enter FAQ Question And Answer
+											</label>
+											<DynamicTextRows rows={rows} setRows={setRows} />
 										</div>
 									</div>
 									<div className="button-area-botton-wrapper-p-list">

@@ -34,6 +34,7 @@ function BannerFive({data}: {data: any}) {
 											disableOnInteraction: false,
 										}}
 										speed={1000}
+										style={{position: 'relative', zIndex: '-1'}}
 									>
 										{bannerSliders?.map((slider: {img: string}, index: number) => (
 											<SwiperSlide key={index}>

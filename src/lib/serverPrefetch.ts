@@ -9,7 +9,7 @@ import {videoManagementApi} from '@/redux/features/video/videoApi';
 export async function prefetchBanners() {
 	// Create a new store instance
 	const dispatch = store.dispatch;
-	await dispatch(bannerManagementApi.endpoints.getAllBanners.initiate(''));
+	await dispatch(bannerManagementApi.endpoints.getAllBanners.initiate('', {forceRefetch: true}));
 	return store.getState(); // the state will contain the banners
 }
 
@@ -18,7 +18,7 @@ export async function prefetchBanners() {
 export async function prefetchProducts() {
 	// Create a new store instance
 	const dispatch = store.dispatch;
-	await dispatch(productManagementApi.endpoints.getAllProducts.initiate(''));
+	await dispatch(productManagementApi.endpoints.getAllProducts.initiate('', {forceRefetch: true}));
 	return store.getState(); // the state will contain the products
 }
 
@@ -26,7 +26,11 @@ export async function prefetchProducts() {
 export async function prefetchBottomBanners() {
 	// Create a new store instance
 	const dispatch = store.dispatch;
-	await dispatch(bottomBannerManagementApi.endpoints.getAllBottomBanners.initiate(''));
+	await dispatch(
+		bottomBannerManagementApi.endpoints.getAllBottomBanners.initiate('', {
+			forceRefetch: true,
+		}),
+	);
 	return store.getState(); // the state will contain the banners
 }
 
@@ -34,7 +38,11 @@ export async function prefetchBottomBanners() {
 export async function prefetchWebsiteTitles() {
 	// Create a new store instance
 	const dispatch = store.dispatch;
-	await dispatch(websiteTitleManagementApi.endpoints.getAllWebsiteTitles.initiate(undefined));
+	await dispatch(
+		websiteTitleManagementApi.endpoints.getAllWebsiteTitles.initiate('', {
+			forceRefetch: true,
+		}),
+	);
 	return store.getState(); // the state will contain the website titles
 }
 
@@ -43,6 +51,15 @@ export async function prefetchWebsiteTitles() {
 export async function prefetchVideos() {
 	// Create a new store instance
 	const dispatch = store.dispatch;
-	await dispatch(videoManagementApi.endpoints.getAllVideos.initiate(''));
+	await dispatch(videoManagementApi.endpoints.getAllVideos.initiate('', {forceRefetch: true}));
 	return store.getState(); // the state will contain the videos
+}
+
+//use next js fetch for prefetch products
+export async function getProductsSSR() {
+	const res = await fetch(`https://fitback.shop/Zafran3Product/`, {
+		cache: 'no-store', // Disable caching for SSR
+		next: {revalidate: 0}, // Ensure no revalidation
+	});
+	return res.json();
 }
