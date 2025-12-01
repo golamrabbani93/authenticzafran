@@ -155,7 +155,7 @@ const CompareElements: React.FC = () => {
 													</p>
 													<span
 														className="product-price mb--15 d-block"
-														style={{color: '#DC2626', fontWeight: 600}}
+														style={{color: 'var(--color-body)', fontWeight: 800}}
 													>
 														{blogPost.discount_price > 0
 															? blogPost.discount_price
@@ -261,7 +261,9 @@ const CompareElements: React.FC = () => {
 								<div className="tab-content" id="myTabContent">
 									<div>
 										<div className="single-tab-content-shop-details md-mt-5 pt-5">
-											<h2>{language === 'en' ? 'Description' : 'বিবরণ'}</h2>
+											{blogPost.b_meta_description || blogPost.meta_description ? (
+												<h2>{language === 'en' ? 'Description' : 'বিবরণ'}</h2>
+											) : null}
 											<p className="disc">
 												{language === 'bn'
 													? blogPost.b_meta_description
@@ -269,14 +271,14 @@ const CompareElements: React.FC = () => {
 											</p>
 										</div>
 									</div>
-									<div className="container md-mt-5 pt-5">
+									{/* <div className="container md-mt-5 pt-5">
 										<h2>{language === 'en' ? 'Frequently Asked Questions' : 'সাধারণ জিজ্ঞাসা'}</h2>
 										<ProductFAQ data={blogPost} />
-									</div>
+									</div> */}
 								</div>
 							</div>
 
-							<div className="col-xl-3 col-lg-4 col-md-12 offset-xl-1  rts-sticky-column-item">
+							{/* <div className="col-xl-3 col-lg-4 col-md-12 offset-xl-1  rts-sticky-column-item">
 								<div className="theiaStickySidebar">
 									<div className="shop-sight-sticky-sidevbar mb--20">
 										<h6 className="title">
@@ -319,12 +321,9 @@ const CompareElements: React.FC = () => {
 											</div>
 										</div>
 									</div>
-									{/* <div className="our-payment-method">
-										<h5 className="title">Guaranteed Safe Checkout</h5>
-										<img src="/assets/images/shop/03.png" alt="" />
-									</div> */}
+									
 								</div>
-							</div>
+							</div> */}
 						</div>
 					</div>
 				</div>
