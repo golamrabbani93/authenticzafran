@@ -17,7 +17,7 @@ const FAQ = () => {
 		return <MainLoader />;
 	}
 	return (
-		<div className="container">
+		<div className="container d-none">
 			<div className="accordion-container">
 				{faqData.map((product: FAQCategory, index: number) => (
 					<div key={index} className="accordion-item">
