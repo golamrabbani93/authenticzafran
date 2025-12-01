@@ -158,9 +158,9 @@ const CartMain = () => {
 										</p>
 									)}
 								</form> */}
-								<button onClick={clearCart} className="rts-btn btn-primary mr--50">
+								{/* <button onClick={clearCart} className="btn-soft btn-primary mr--50">
 									{language === 'en' ? 'Clear Cart' : 'কার্ট পরিষ্কার করুন'}
-								</button>
+								</button> */}
 							</div>
 						</div>
 					</div>
