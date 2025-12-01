@@ -13,17 +13,28 @@ const AddProductPage = () => {
 	const [createVideo, {isLoading}] = useCreateVideoMutation();
 	const handleSubmit = async (data: FieldValues) => {
 		//my url https://www.youtube.com/watch?v=v9bOWjwdTlg&t=15346s
+		// Extract video_id for both regular videos and Shorts
+		let videoId = '';
+		if (data.url.includes('/shorts/')) {
+			// For Shorts: https://www.youtube.com/shorts/{video_id}
+			videoId = data.url.split('/shorts/')[1].split('?')[0]; // Handle potential query params
+		} else {
+			// For regular videos: https://www.youtube.com/watch?v={video_id}&...
+			videoId = data.url.split('v=')[1]?.split('&')[0];
+		}
 
+		if (!videoId) {
+			toast.error('Invalid YouTube URL');
+			return;
+		}
 		const modifyData = {
 			title: data.title,
-			video_id: data.url.split('v=')[1].split('&')[0],
+			video_id: videoId,
 			slug: data.title
 				.toLowerCase()
 				.replace(/ /g, '-')
 				.replace(/[^\w-]+/g, ''),
-			thumbnail: `https://img.youtube.com/vi/${
-				data.url.split('v=')[1].split('&')[0]
-			}/hqdefault.jpg`,
+			thumbnail: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`,
 		};
 
 		try {
