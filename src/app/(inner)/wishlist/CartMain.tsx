@@ -177,11 +177,11 @@ const CartMain = () => {
 							))}
 
 							{/* Coupon + Clear */}
-							<div className="bottom-cupon-code-cart-area">
-								<button onClick={clearCart} className="rts-btn btn-primary mr--50">
+							{/* <div className="bottom-cupon-code-cart-area">
+								<button onClick={clearCart} className="btn-soft btn-primary mr--50">
 									{language === 'en' ? 'Clear Wishlist' : 'ইচ্ছেতালিকা পরিষ্কার করুন'}
 								</button>
-							</div>
+							</div> */}
 						</div>
 					</div>
 				</div>
