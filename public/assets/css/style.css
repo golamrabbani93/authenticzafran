@@ -48,25 +48,44 @@
 @import url('https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
 :root {
-  --color-primary: #1e88e5;
-  --color-secondary: #0d1b2a;
-  --color-body: #778da9;
-  --color-heading-1: #1b263b;
-  --color-white: #f5f7fa;
-  --color-success: #3eb75e;
-  --color-danger: #dc2626;
-  --color-warning: #ff8f3c;
-  --color-info: #1ba2db;
-  --color-facebook: #3b5997;
-  --color-twitter: #1ba1f2;
-  --color-youtube: #ed4141;
-  --color-linkedin: #0077b5;
-  --color-pinterest: #e60022;
-  --color-instagram: #c231a1;
-  --color-vimeo: #00adef;
-  --color-twitch: #6441a3;
-  --color-discord: #7289da;
-  --color-border: #d1e3f0;
+  --color-primary: linear-gradient(135deg, #0F3D2E 0%, #082417 100%);
+  /* Deep forest blend */
+  --color-secondary: #082417;
+  /* Dark evergreen */
+  --color-body: #0F3D2E;
+  /* Moss green */
+  --color-heading-1: #145139;
+  /* Deep jade forest */
+  --color-white: #F2FFF8;
+  /* Soft mint white */
+  --color-success: #3EAF62;
+  /* Fresh nature green */
+  --color-danger: #9B2F2F;
+  /* Deep earthy red */
+  --color-warning: #C6A452;
+  /* Muted golden leaf */
+  --color-info: #4E7F6A;
+  /* Teal-forest mix */
+  --color-facebook: #103528;
+  /* Muted pine */
+  --color-twitter: #557F6B;
+  /* Soft moss green */
+  --color-youtube: #7A2F2F;
+  /* Forest red */
+  --color-linkedin: #355A48;
+  /* Woodland green */
+  --color-pinterest: #5E2A20;
+  /* Bark brown */
+  --color-instagram: #2E6F47;
+  /* Emerald dusk */
+  --color-vimeo: #4B5E55;
+  /* Faded pine */
+  --color-twitch: #2F4A3A;
+  /* Mossy charcoal */
+  --color-discord: #5C6A63;
+  /* Misty grey-green */
+  --color-border: #CFE5D8;
+  /* Light mint border */
   --p-light: 300;
   --p-regular: 400;
   --p-medium: 500;
@@ -18577,7 +18596,7 @@ li.with-megamenu:hover .rts-megamenu {
   height: 180px !important;
   transition: 0.3s;
   transform: scale(1.01);
-  object-fit: contain;
+  object-fit: cover;
 }
 
 @media only screen and (max-width: 321px) {
@@ -18698,8 +18717,8 @@ li.with-megamenu:hover .rts-megamenu {
 }
 
 .single-shopping-card-one .body-content .price-area .current {
-  font-weight: 600;
-  color: var(--color-danger);
+  font-weight: 800;
+  color: var(--color-body);
   font-size: 18px;
   margin-bottom: 0;
 }
@@ -28938,7 +28957,7 @@ header.header-three .sub-dropdown .submenu.third-lvl.base {
   border-radius: 9999px;
   display: flex;
   align-items: center;
-  border: 1px solid var(--color-primary);
+  border: 1px solid var(--color-body);
   /* Assuming primary color is blue-500 with 50% opacity */
   cursor: pointer;
   font-size: 15px;
@@ -28951,25 +28970,25 @@ header.header-three .sub-dropdown .submenu.third-lvl.base {
 
 .bn {
   border-radius: 9999px 0 0 9999px;
-  color: var(--color-primary);
+  color: var(--color-body);
   /* Primary color */
   background-color: white;
 }
 
 .en {
   border-radius: 0 9999px 9999px 0;
-  color: var(--color-primary);
+  color: var(--color-body);
   /* Primary color */
   background-color: white;
 }
 
 .not-active-bn:hover {
-  background-color: rgba(240, 98, 146, 0.3);
+  background-color: rgba(33, 37, 41, 0.3);
   border-radius: 9999px 0 0 9999px;
 }
 
 .not-active-en:hover {
-  background-color: rgba(240, 98, 146, 0.3);
+  background-color: rgba(33, 37, 41, 0.3);
   border-radius: 0 9999px 9999px 0;
 }
 
@@ -28977,7 +28996,7 @@ header.header-three .sub-dropdown .submenu.third-lvl.base {
   border-radius: 0 9999px 9999px 0;
   font-weight: bold;
   color: white;
-  background-color: var(--color-primary);
+  background-color: var(--color-body);
   /* Primary color */
 }
 
@@ -28985,7 +29004,7 @@ header.header-three .sub-dropdown .submenu.third-lvl.base {
   border-radius: 9999px 0 0 9999px;
   font-weight: bold;
   color: white;
-  background-color: var(--color-primary);
+  background-color: var(--color-body);
   /* Primary color */
 }
 
