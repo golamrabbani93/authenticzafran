@@ -65,9 +65,6 @@ const AddProductPage = () => {
 			}));
 		setUploadedImages(images);
 		//set faq to rows
-		if (getSingleProduct.faqs && getSingleProduct.faqs.length > 0) {
-			setRows(getSingleProduct.faqs);
-		}
 	}, [getSingleProduct]);
 
 	const handleSubmit = async (data: FieldValues) => {
@@ -80,7 +77,7 @@ const AddProductPage = () => {
 			toast.error('You can upload maximum 4 images');
 			return;
 		}
-		data.faqs = JSON.stringify(rows);
+		data.faqs = null;
 		//make slug from name
 		const slug = data.name
 			.toLowerCase()
@@ -88,8 +85,9 @@ const AddProductPage = () => {
 			.replace(/[^\w-]+/g, '');
 		data.slug = slug;
 		const tag = data.tags as string;
-		data.tags = JSON.stringify(tag.split(','));
-		data.categories = JSON.stringify(data.type);
+		data.pin = getSingleProduct?.pin;
+		data.tags = tag ? JSON.stringify(tag.split(',')) : JSON.stringify([]);
+		data.categories = data?.type ? JSON.stringify(data.type) : JSON.stringify([]);
 		// append images to data
 		uploadedImages.forEach((image, index) => {
 			if (!image.file) return;
@@ -124,7 +122,7 @@ const AddProductPage = () => {
 							<div className="input-main-wrapper">
 								<ZForm
 									onSubmit={handleSubmit}
-									resolver={zodResolver(productSchema)}
+									// resolver={zodResolver(productSchema)}
 									defaultValues={defaultValues}
 								>
 									<div className="row">
@@ -186,12 +184,12 @@ const AddProductPage = () => {
 											<label htmlFor="productName">Product Tags</label>
 											<ZInput label="Product Tags" name="tags" type="text" />
 										</div>
-										<div className="row">
+										{/* <div className="row">
 											<label className="fw-bold" style={{color: '#000'}}>
 												Enter FAQ Question And Answer
 											</label>
 											<DynamicTextRows rows={rows} setRows={setRows} />
-										</div>
+										</div> */}
 									</div>
 									<div className="button-area-botton-wrapper-p-list">
 										<button type="submit" className="rts-btn btn-primary" disabled={isLoading}>
