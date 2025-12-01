@@ -189,7 +189,7 @@ export default function Home() {
 				</div>
 				{/* rts contact-form area end */}
 			</>
-			<div className="container">
+			<div className="container d-none">
 				<h2>{language === 'en' ? 'Frequently Asked Questions' : 'সাধারণ জিজ্ঞাসা'}</h2>
 				<FAQ />
 			</div>
