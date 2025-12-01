@@ -5,9 +5,9 @@ import VideoCard from './VideoCard';
 import {useGetAllVideosQuery} from '@/redux/features/video/videoApi';
 import BestPickSkeleton from '../Loader/Skeleton/BestPickSkeleton/BestPickSkeleton';
 import {IVideo} from '@/types/video.types';
-import {useGetAllWebsiteTitlesQuery} from '@/redux/features/companyTitle/companyTitle';
 import {useAppSelector} from '@/redux/hooks';
 import {selectLanguage} from '@/redux/features/language/languageSlice';
+import Link from 'next/link';
 
 const BestVideos = ({data, title}: {data: IVideo[]; title: any[]}) => {
 	const language = useAppSelector(selectLanguage);
@@ -23,7 +23,14 @@ const BestVideos = ({data, title}: {data: IVideo[]; title: any[]}) => {
 									<div className="col-lg-12 p-xl-0">
 										<div className="title-area-between">
 											<h2 className="title-left m-0 mb-lg-4">
-												{language === 'en' ? title?.[1]?.title : title?.[1]?.b_title}
+												{language === 'en' ? title?.[1]?.title : title?.[1]?.b_title}{' '}
+												<Link
+													href="/videos"
+													className="mt-2 d-block text-decoration-underline"
+													style={{fontSize: '14px'}}
+												>
+													{language === 'en' ? 'See All Videos' : 'সব ভিডিও দেখুন'}
+												</Link>
 											</h2>
 											<div className="next-prev-swiper-wrapper pt-4">
 												<div className="swiper-button-prev border border-1">
