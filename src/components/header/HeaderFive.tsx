@@ -17,8 +17,10 @@ import LanguageDropdown from './LanguageDropdown';
 import {toast} from 'react-toastify';
 import {removeToken} from '@/services/token/getToken';
 import LanguageSwitcher from './LanguageSwitcher';
+import {useGetSingleCompanyContactQuery} from '@/redux/features/companyContact/companyContact';
 
 function HeaderFive() {
+	const {data: companyData} = useGetSingleCompanyContactQuery('2');
 	const [user, setUser] = useState<any>(null);
 	const userdata = useAppSelector(selectUser);
 	const {data: products} = useGetAllProductsQuery(undefined);
@@ -112,7 +114,7 @@ function HeaderFive() {
 												</Link>
 												<Link
 													className="me-3"
-													href="https://api.whatsapp.com/send?phone=8801601213141&app_absent=0"
+													href={companyData?.whatsapp || 'https://wa.me/+'}
 													target="_blank"
 												>
 													{language === 'en' ? 'WHATSAPP' : 'হোয়াটসঅ্যাপ'}
@@ -124,9 +126,9 @@ function HeaderFive() {
 												<Link className="me-3" href="/blog">
 													{language === 'en' ? 'BLOGS' : 'ব্লগ'}
 												</Link>
-												<Link className="me-3" href="/faq">
+												{/* <Link className="me-3" href="/faq">
 													{language === 'en' ? 'FAQ' : 'প্রশ্নাবলী'}
-												</Link>
+												</Link> */}
 												{user?.id ? (
 													<Link className="me-3" href="#" onClick={() => handleLogOut()}>
 														{language === 'en' ? 'LOGOUT' : 'লগআউট'}
