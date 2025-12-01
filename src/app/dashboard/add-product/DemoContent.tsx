@@ -35,8 +35,8 @@ const AddProductPage = () => {
 			toast.error('You can upload maximum 4 images');
 			return;
 		}
-		data.categories = JSON.stringify(data.type);
-		data.faqs = JSON.stringify(rows);
+		data.categories = data.categories = data?.type ? JSON.stringify(data.type) : JSON.stringify([]);
+		data.faqs = null;
 		//make slug from name
 		const slug = data.name
 			.toLowerCase()
@@ -44,7 +44,7 @@ const AddProductPage = () => {
 			.replace(/[^\w-]+/g, '');
 		data.slug = slug;
 		const tag = data.tags as string;
-		data.tags = JSON.stringify(tag.split(','));
+		data.tags = tag ? JSON.stringify(tag?.split(',')) : JSON.stringify([]);
 		// append images to data
 		uploadedImages.forEach((image, index) => {
 			data[`image${index + 1}`] = image.file;
@@ -79,7 +79,11 @@ const AddProductPage = () => {
 							</div>
 
 							<div className="input-main-wrapper">
-								<ZForm onSubmit={handleSubmit} resolver={zodResolver(productSchema)}>
+								<ZForm
+									onSubmit={handleSubmit}
+
+									// resolver={zodResolver(productSchema)}
+								>
 									<div className="row">
 										<div className="single-input col-md-6 col-12">
 											<label htmlFor="productName">Product English Name</label>
@@ -141,12 +145,12 @@ const AddProductPage = () => {
 											<ZInput label="Product Tags" name="tags" type="text" />
 										</div>
 									</div>
-									<div className="row">
+									{/* <div className="row">
 										<label className="fw-bold" style={{color: '#000'}}>
 											Enter FAQ Question And Answer
 										</label>
 										<DynamicTextRows rows={rows} setRows={setRows} />
-									</div>
+									</div> */}
 
 									<div className="button-area-botton-wrapper-p-list">
 										<button type="submit" className="rts-btn btn-primary" disabled={isLoading}>
