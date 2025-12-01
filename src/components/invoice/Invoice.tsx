@@ -93,10 +93,7 @@ const Invoice: React.FC<InvoiceProps> = ({id}) => {
 				{/* Header */}
 				<div className={styles.header}>
 					<img src="/assets/images/logo/zafran-logo.png" alt="" />
-					<p>
-						98/A, 3rd Colony, Mazar Road, Mirpur, Dhaka 1216, Bangladesh | Phone: +8801711113039 |
-						Email: zafranoil@yahoo.com
-					</p>
+					<p>Dhaka, Bangladesh | Phone: +8801601213141 | Email: zafranoil@yahoo.com</p>
 				</div>
 
 				{/* Invoice Details */}
