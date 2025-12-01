@@ -33,7 +33,7 @@ function FooterThree() {
 													? 'Have Question? Call Us 24/7'
 													: 'প্রশ্ন আছে? আমাদের কল করুন 24/7'}
 											</span>
-											<a href="#" className="number">
+											<a href="#" className="number" style={{color: '#FFFFFF'}}>
 												{isLoading
 													? 'Loading...'
 													: language === 'en'
@@ -97,6 +97,14 @@ function FooterThree() {
 									<div className="footer-nav">
 										<ul>
 											<li>
+												<Link href="/shop">
+													{language === 'en' ? 'All Products' : 'সব প্রোডাক্ট'}
+												</Link>
+											</li>
+											<li>
+												<Link href="/videos">{language === 'en' ? 'All Videos' : 'সব ভিডিও'}</Link>
+											</li>
+											<li>
 												<a href="/cart">{language === 'en' ? 'Cart' : 'কার্ট'}</a>
 											</li>
 											<li>
@@ -123,18 +131,20 @@ function FooterThree() {
 											<>
 												Help Line Number:{' '}
 												<Link
-													href={'https://api.whatsapp.com/send?phone=8801601213141&app_absent=0'}
+													href={companyContact && !isLoading ? companyContact[1]?.whatsapp : '#'}
 												>
-													+8801601213141
+													{companyContact && !isLoading ? companyContact[1]?.phone : 'Loading...'}
 												</Link>
 											</>
 										) : (
 											<>
 												হেল্প লাইন নম্বর:{' '}
 												<Link
-													href={'https://api.whatsapp.com/send?phone=8801601213141&app_absent=0'}
+													href={companyContact && !isLoading ? companyContact[1]?.whatsapp : '#'}
 												>
-													+8801601213141
+													{companyContact && !isLoading
+														? companyContact[1]?.b_phone
+														: 'লোড হচ্ছে...'}
 												</Link>
 											</>
 										)}
@@ -182,8 +192,11 @@ function FooterThree() {
 											</a>
 										</li>
 										<li>
-											<a href="https://twitter.com/zafran_hair" target="_blank">
-												<i className="fa-brands fa-twitter" />
+											<a
+												href={companyContact && !isLoading ? companyContact[1]?.facebook : '#'}
+												target="_blank"
+											>
+												<i className="fa-brands fa-facebook" />
 											</a>
 										</li>
 										<li>
@@ -196,7 +209,7 @@ function FooterThree() {
 										</li>
 										<li>
 											<a
-												href={companyContact && !isLoading ? companyContact[1]?.facebook : '#'}
+												href={companyContact && !isLoading ? companyContact[1]?.whatsapp : '#'}
 												target="_blank"
 											>
 												<i className="fa-brands fa-whatsapp" />
@@ -204,10 +217,10 @@ function FooterThree() {
 										</li>
 										<li>
 											<a
-												href={companyContact && !isLoading ? companyContact[1]?.linkedin : '#'}
+												href={companyContact && !isLoading ? companyContact[1]?.tiktok : '#'}
 												target="_blank"
 											>
-												<i className="fa-brands fa-pinterest" />
+												<i className="fa-brands fa-tiktok" />
 											</a>
 										</li>
 									</ul>
