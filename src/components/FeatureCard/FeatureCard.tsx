@@ -4,13 +4,15 @@ import Link from 'next/link';
 import SingleCard from './SingleCard';
 import {useAppSelector} from '@/redux/hooks';
 import {selectLanguage} from '@/redux/features/language/languageSlice';
+import {useGetSingleCompanyContactQuery} from '@/redux/features/companyContact/companyContact';
 
 const FeatureCard = () => {
+	const {data: companyData} = useGetSingleCompanyContactQuery('2');
 	const language = useAppSelector(selectLanguage);
 	const features = [
 		{
 			imgSrc: '/assets/images/feature-card/brand.png', // LazMall logo or similar
-			title: language === 'en' ? 'Zafran Brands' : 'জাফরান ব্র্যান্ডস',
+			title: language === 'en' ? 'Zafran Brand' : 'জাফরান ব্র্যান্ড',
 			description: language === 'en' ? '100% Authentic Brands' : '১০০% খাঁটি ব্র্যান্ড',
 		},
 		{
@@ -27,14 +29,15 @@ const FeatureCard = () => {
 	];
 
 	return (
-		<div className="container my-4 d-none d-lg-block  p-xl-0">
+		<div className="container my-4 d-none d-lg-block p-xl-0">
 			<div className="row">
 				{features.map((feature, index) => (
 					<div key={index} className="col-lg-4 mb-3">
-						{feature.title === 'Order via WhatsApp' ? (
+						{feature.title === 'Order via WhatsApp ' ||
+						feature.title === 'হোয়াটসঅ্যাপে অর্ডার করুন' ? (
 							<Link
 								className="d-flex"
-								href="https://api.whatsapp.com/send?phone=8801905050505&app_absent=0"
+								href={companyData?.whatsapp || 'https://wa.me/+'}
 								target="_blank"
 							>
 								<SingleCard
